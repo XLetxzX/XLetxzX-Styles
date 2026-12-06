@@ -25,6 +25,9 @@ public abstract class LayerAlphaMixin {
 
     @Inject(method = "method_65614", at = @At("HEAD"), require = 0)
     private void xletxzx$head(PoseStack pose, SubmitNodeCollector nodes, int light, int overlay, int outline, CallbackInfo ci) {
+        // fast way out for almost every item: normal opacity and no item was ever made see-through
+        // (this runs for every item layer that is drawn - inventory, hands, dropped items ...)
+        if (ThirdItem.alpha >= 100 && !ThirdItem.anyExt) return;
         try {
             ItemStackRenderState.LayerRenderState me = (ItemStackRenderState.LayerRenderState) (Object) this;
             if (!xletxzx$searched) {
@@ -47,6 +50,7 @@ public abstract class LayerAlphaMixin {
                 int[] n = java.util.Arrays.copyOf(t, t.length + 1);
                 xletxzx$tintField.set(me, n);
                 ThirdItem.EXT.put(n, Boolean.TRUE);
+                ThirdItem.anyExt = true;
                 t = n;
             }
             int a = Math.max(0, Math.min(255, al * 255 / 100));

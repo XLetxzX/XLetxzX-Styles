@@ -8,7 +8,8 @@ import net.minecraft.resources.Identifier;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
@@ -27,11 +28,12 @@ public abstract class GuiOpacityMixin {
         return xletxzx$pumpkin ? a * Config.get().opac.pumpkin / 100f : a;
     }
 
-    @Redirect(method = "method_1759", at = @At(value = "INVOKE",
+    // (no @Redirect: with MixinExtras 0.5.4 - Modrinth / plain Fabric - @Redirects crashed the game start)
+    @WrapOperation(method = "method_1759", at = @At(value = "INVOKE",
         target = "Lnet/minecraft/class_332;method_52706(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/class_2960;IIII)V"), require = 0)
-    private void xletxzx$hotbar(GuiGraphics g, RenderPipeline p, Identifier id, int x, int y, int w, int h) {
+    private void xletxzx$hotbar(GuiGraphics g, RenderPipeline p, Identifier id, int x, int y, int w, int h, Operation<Void> original) {
         int o = Config.get().opac.hotbar;
-        if (o >= 100) g.blitSprite(p, id, x, y, w, h);
+        if (o >= 100) original.call(g, p, id, x, y, w, h);
         else if (o > 0) g.blitSprite(p, id, x, y, w, h, ((int) (o * 2.55f) << 24) | 0xFFFFFF);
     }
 }

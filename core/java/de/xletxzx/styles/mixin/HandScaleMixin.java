@@ -13,12 +13,14 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** CPvP: small held items (first person). */
+/**
+ * CPvP: small held items (first person). The size is only remembered here; LayerScaleMixin applies it around the
+ * middle of the item, so the item stays exactly where it is and only gets bigger or smaller.
+ */
 @Mixin(ItemInHandRenderer.class)
 public abstract class HandScaleMixin {
     @Inject(method = "method_3233", at = @At("HEAD"), require = 0)
     private void xletxzx$head(LivingEntity e, ItemStack st, ItemDisplayContext ctx, PoseStack pose, SubmitNodeCollector nodes, int light, CallbackInfo ci) {
-        pose.pushPose();
         ThirdItem.alpha = ThirdItem.alphaOf(st);
         Config.Cpvp c = Config.get().cpvp;
         float s = 1f;
@@ -27,12 +29,12 @@ public abstract class HandScaleMixin {
             Integer v = c.itemSizes.get(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(st.getItem()).getPath());
             if (v != null) s = v / 100f;
         }
-        if (s != 1f) pose.scale(s, s, s);
+        ThirdItem.first = s;
     }
 
     @Inject(method = "method_3233", at = @At("RETURN"), require = 0)
     private void xletxzx$tail(LivingEntity e, ItemStack st, ItemDisplayContext ctx, PoseStack pose, SubmitNodeCollector nodes, int light, CallbackInfo ci) {
-        pose.popPose();
+        ThirdItem.first = 1f;
         ThirdItem.alpha = 100;
     }
 }

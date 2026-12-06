@@ -16,10 +16,13 @@ public abstract class EntityCullMixin {
     @Inject(method = "shouldRender", at = @At("HEAD"), cancellable = true)
     private void xletxzx$cull(Entity entity, Frustum frustum, double x, double y, double z, CallbackInfoReturnable<Boolean> cir) {
         Config.Perf p = Config.get().perf;
-        if (!p.cullEntities) return;
+        if (!p.cullEntities && !p.itemCull) return;
         Minecraft mc = Minecraft.getInstance();
         if (entity == mc.player || entity == mc.getCameraEntity()) return;
+        double dist = entity.distanceToSqr(x, y, z);
+        if (p.itemCull && entity instanceof net.minecraft.world.entity.item.ItemEntity && dist > (double) p.itemDist * p.itemDist) { cir.setReturnValue(false); return; }
+        if (!p.cullEntities) return;
         double d = p.cullDist;
-        if (entity.distanceToSqr(x, y, z) > d * d) cir.setReturnValue(false);
+        if (dist > d * d) cir.setReturnValue(false);
     }
 }
