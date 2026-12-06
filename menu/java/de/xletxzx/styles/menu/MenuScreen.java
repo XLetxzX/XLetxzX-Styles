@@ -3476,6 +3476,13 @@ public class MenuScreen extends Screen {
             String[] log = {
                 "v" + VERSION + " - XLetxzX Styles",
                 "* Version 1.5",
+                "+ Cosmetics: big extra pack - 22 hats (jester, samurai, astronaut, knight, UFO, burger, snowman, pumpkin, unicorn, antlers, dino hood ...), 8 face items, 7 above-head items, 6 back items, 4 neck items and 6 more shoulder animals",
+                "+ Cosmetics: sections - Capes, Wings, Hats, Face, Above Head, Back, Neck, Shoulders, Auras, Effects, Pets, My Files",
+                "+ Cosmetics: own place for Wings with 12 new wings (phoenix, ice, rainbow, golden, raven, crystal, cupid, galaxy, bat, mech, fairy, bee)",
+                "+ Extras > Aura: a trail behind you while you walk - 24 looks (colour dust, sparkles, rainbow ring, flames, hearts, notes, snow ...), colours, amount, size, shape",
+                "+ Cosmetics: body effects over your skin - Creeper Charge, Wither Shield, Wind, Enchanted Shine (colour, strength, speed)",
+                "+ Cosmetics: 20 new hats (sombrero, gift box, cake, chimney, pyramids, wolf head, pirate hat, mushroom ...), a beard and 13 auras around you (rings, orbs, fire, hearts, snow, vortex, rune circle ...)",
+                "! Cosmetics: every choice is now a picture tile with a 3D picture of the cosmetic (it turns when you point at it) - names only as a small tooltip",
                 "! Cosmetics: shoulder animals now sit on the left / right shoulder and halo, star, cloud ... float above the head (both were stuck in the middle)",
                 "+ Armor HUD: warning at the top right when a piece is almost broken (which piece + durability left) with a quiet warning sound",
                 "! Pets: animals that walk stay on the ground when you fly up (only flying pets follow you into the air)",
