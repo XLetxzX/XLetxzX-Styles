@@ -445,7 +445,14 @@ final class HudRenderer {
         Config.Hud h = Config.get().hud.get(key);
         switch (key) {
             case "keystrokes": { int[] d = keyLayout(null); return new int[]{d[0], d[1]}; }
-            case "armor": return new int[]{58, 4 * 18 + 4};
+            case "armor": {
+                Config.ArmorHud a = Config.get().armorHud;
+                int n = 0;
+                for (boolean b : a.show) if (b) n++;
+                n = Math.max(1, n);
+                if (a.horizontal) return new int[]{n * 26 + 2, a.dura == 3 ? 22 : a.dura == 2 ? 26 : 32};
+                return new int[]{a.dura == 3 ? 22 : a.dura == 2 ? 44 : 58, n * 18 + 4};
+            }
             case "session": {
                 int w = 0;
                 for (String[] r : sessionRows()) w = Math.max(w, f.width(Tr.t(r[0]) + " " + r[1]));
@@ -498,18 +505,30 @@ final class HudRenderer {
         } else if (key.equals("armor")) {
             box(g, sz[0], sz[1], h);
             if (mc.player != null) {
+                Config.ArmorHud a = Config.get().armorHud;
+                int slot = 0;
                 for (int i = 0; i < 4; i++) {
+                    if (!a.show[i]) continue;
                     ItemStack st = mc.player.getItemBySlot(ARMOR[i]);
-                    int ry = 2 + i * 18;
+                    int px = a.horizontal ? 2 + slot * 26 + 3 : 2, ry = a.horizontal ? 2 : 2 + slot * 18;
+                    slot++;
                     if (st.isEmpty()) continue;
-                    // plain armour icon: no enchantment glint
                     ItemStack plain = st.copy();
-                    plain.set(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE, false);
-                    g.renderItem(plain, 2, ry);
-                    if (st.isDamageableItem()) {
-                        String v = String.valueOf(st.getMaxDamage() - st.getDamageValue());
-                        g.drawString(f, v, 22, ry + 5, h.chroma ? Ui.rainbow(i * 30) : durColor(st), h.shadow);
+                    if (!a.glint) plain.set(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE, false);
+                    if (!a.trims) plain.remove(net.minecraft.core.component.DataComponents.TRIM);
+                    g.renderItem(plain, px, ry);
+                    if (!st.isDamageableItem() || a.dura == 3) continue;
+                    int max = st.getMaxDamage(), left = max - st.getDamageValue();
+                    int tc = a.ownColor[i] ? a.color[i] : h.chroma ? Ui.rainbow(i * 30) : durColor(st);
+                    if (a.dura == 2) {   // bar
+                        int bw = a.horizontal ? 16 : 20, bx = a.horizontal ? px : 22, by = a.horizontal ? ry + 18 : ry + 7;
+                        g.fill(bx, by, bx + bw, by + 3, 0xFF000000);
+                        g.fill(bx, by, bx + Math.max(1, Math.round(bw * left / (float) Math.max(1, max))), by + 2, tc);
+                        continue;
                     }
+                    String v = a.dura == 1 ? Math.round(left * 100f / Math.max(1, max)) + "%" : String.valueOf(left);
+                    if (a.horizontal) g.drawString(f, v, px + 8 - f.width(v) / 2, ry + 19, tc, h.shadow);
+                    else g.drawString(f, v, 22, ry + 5, tc, h.shadow);
                 }
             }
         } else if (key.equals("session")) {

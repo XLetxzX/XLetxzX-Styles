@@ -55,6 +55,8 @@ final class Presets {
             case ExtrasPanel.SCORE: return new String[]{"sb"};
             case ExtrasPanel.DURA: return new String[]{"dur"};
             case ExtrasPanel.PARTS: return new String[]{"parts"};
+            case ExtrasPanel.ARMORT: return new String[]{"armorHud"};
+            case ExtrasPanel.GLOWT: return new String[]{"glow"};
             case ExtrasPanel.ITEMHL: return new String[]{"ihl"};
             case ExtrasPanel.SHIELD: return new String[]{"shield"};
             case ExtrasPanel.PHYS: return new String[]{"phys"};

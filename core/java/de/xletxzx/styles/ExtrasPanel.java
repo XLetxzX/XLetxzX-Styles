@@ -15,11 +15,11 @@ import java.util.Set;
 
 /** EXTRAS content of the XLetxzX menu (drawn inside the menu window). */
 final class ExtrasPanel {
-    static final int HUD = 1, FEATURES = 2, TWEAKS = 3, PERF = 4, PACKLIST = 5, BLOCK = 6, FONTS = 7, CROSS = 8, HIT = 9, NICK = 10, ITEMHL = 11, SCORE = 12, SHIELD = 13, PHYS = 14, BLUR = 15, SATU = 16, CPVP = 17, OPAC = 18, VIEWMODEL = 19, SPOTIFY = 20, KILL = 21, POP = 22, SKY = 23, HAND = 24, CHAMS = 25, SFIX = 26, SHADE = 27, FULLB = 28, NAMES = 29, DURA = 30, PARTS = 31;
-    static final int[] SIDE_TABS = {HUD, FEATURES, SPOTIFY, KILL, SKY, TWEAKS, PERF, CPVP, HAND, DURA, PARTS, POP, CHAMS, VIEWMODEL, BLOCK, CROSS, HIT, SHIELD, SFIX, SHADE, FULLB, PHYS, BLUR, SATU, OPAC, NICK, NAMES, SCORE, ITEMHL, FONTS};
-    private static final String[] TABS = {"", "HUD Modules", "Features", "Tweaks", "Performance", "Pack list", "Block Highlight", "Fonts", "Crosshair", "Hit Color", "Nick", "Item Highlighter", "Scoreboard", "Shield Status", "Item Physics", "Motion Blur", "Colour Saturation", "CPvP", "Opacity Editor", "View Model", "Spotify HUD + Lyrics", "Kill Animation", "Pop Counter", "Skys", "Small Handheld Items", "Pop Chams", "🛡 Shield Fixes", "Simply No Shading", "Fullbright", "Names", "Durability Guard", "Particles"};
-    private static final String[] GLYPH = {"","@crafting_table","@nether_star","@comparator","@firework_rocket","@bookshelf","@glowstone","@spectral_arrow","@diamond_sword","@name_tag","@spyglass","@oak_sign","@writable_book","@shield","@dropper","@ender_eye","@red_dye","@end_crystal","@glass","@armor_stand","@music_disc_cat","@wither_skeleton_skull","@totem_of_undying","@daylight_detector","@iron_sword","@ghast_tear","@shield","@white_concrete","@glowstone","@player_head","@anvil","@blaze_powder"};
-    private static final int[] GCOL = {0, 0xFF3D8BFF, 0xFFFFB02E, 0xFFFF5C5C, 0xFFFF8A3D, 0xFFB07CFF, 0xFF3DD5FF, 0xFFFF4FA3, 0xFF3DDC84, 0xFFFF5C5C, 0xFFFFB02E, 0xFF3DD5FF, 0xFFB07CFF, 0xFF3D8BFF, 0xFFFFB02E, 0xFF3DD5FF, 0xFFFF4FA3, 0xFFFF5C5C, 0xFFB07CFF, 0xFF3DDC84, 0xFF1DB954, 0xFFFF4040, 0xFFFFB02E, 0xFF3DD5FF, 0xFF3DDC84, 0xFFB07CFF, 0xFF3D8BFF, 0xFF9A9CB8, 0xFFFFC83D, 0xFF3DD5FF, 0xFFFF8A3D, 0xFFFFB02E};
+    static final int HUD = 1, FEATURES = 2, TWEAKS = 3, PERF = 4, PACKLIST = 5, BLOCK = 6, FONTS = 7, CROSS = 8, HIT = 9, NICK = 10, ITEMHL = 11, SCORE = 12, SHIELD = 13, PHYS = 14, BLUR = 15, SATU = 16, CPVP = 17, OPAC = 18, VIEWMODEL = 19, SPOTIFY = 20, KILL = 21, POP = 22, SKY = 23, HAND = 24, CHAMS = 25, SFIX = 26, SHADE = 27, FULLB = 28, NAMES = 29, DURA = 30, PARTS = 31, ARMORT = 32, GLOWT = 33;
+    static final int[] SIDE_TABS = {HUD, ARMORT, GLOWT, FEATURES, SPOTIFY, KILL, SKY, TWEAKS, PERF, CPVP, HAND, DURA, PARTS, POP, CHAMS, VIEWMODEL, BLOCK, CROSS, HIT, SHIELD, SFIX, SHADE, FULLB, PHYS, BLUR, SATU, OPAC, NICK, NAMES, SCORE, ITEMHL, FONTS};
+    private static final String[] TABS = {"", "HUD Modules", "Features", "Tweaks", "Performance", "Pack list", "Block Highlight", "Fonts", "Crosshair", "Hit Color", "Nick", "Item Highlighter", "Scoreboard", "Shield Status", "Item Physics", "Motion Blur", "Colour Saturation", "CPvP", "Opacity Editor", "View Model", "Spotify HUD + Lyrics", "Kill Animation", "Pop Counter", "Skys", "Small Handheld Items", "Pop Chams", "🛡 Shield Fixes", "Simply No Shading", "Fullbright", "Names", "Durability Guard", "Particles", "Armor HUD", "Glow Items"};
+    private static final String[] GLYPH = {"","@crafting_table","@nether_star","@comparator","@firework_rocket","@bookshelf","@glowstone","@spectral_arrow","@diamond_sword","@name_tag","@spyglass","@oak_sign","@writable_book","@shield","@dropper","@ender_eye","@red_dye","@end_crystal","@glass","@armor_stand","@music_disc_cat","@wither_skeleton_skull","@totem_of_undying","@daylight_detector","@iron_sword","@ghast_tear","@shield","@white_concrete","@glowstone","@player_head","@anvil","@blaze_powder","@diamond_chestplate","@glow_ink_sac"};
+    private static final int[] GCOL = {0, 0xFF3D8BFF, 0xFFFFB02E, 0xFFFF5C5C, 0xFFFF8A3D, 0xFFB07CFF, 0xFF3DD5FF, 0xFFFF4FA3, 0xFF3DDC84, 0xFFFF5C5C, 0xFFFFB02E, 0xFF3DD5FF, 0xFFB07CFF, 0xFF3D8BFF, 0xFFFFB02E, 0xFF3DD5FF, 0xFFFF4FA3, 0xFFFF5C5C, 0xFFB07CFF, 0xFF3DDC84, 0xFF1DB954, 0xFFFF4040, 0xFFFFB02E, 0xFF3DD5FF, 0xFF3DDC84, 0xFFB07CFF, 0xFF3D8BFF, 0xFF9A9CB8, 0xFFFFC83D, 0xFF3DD5FF, 0xFFFF8A3D, 0xFFFFB02E, 0xFF3DD5FF, 0xFF3DDC84};
     private static final String[] MODES = {"Text", "Border", "Background"};
     static final int SIDE = 130;
 
@@ -98,6 +98,8 @@ final class ExtrasPanel {
                 case SCORE: end = scoreTab(cx, py, cw); break;
                 case DURA: end = duraTab(cx, py, cw); break;
                 case PARTS: end = partsTab(cx, py, cw); break;
+                case ARMORT: end = armorTab(cx, py, cw); break;
+                case GLOWT: end = glowTab(cx, py, cw); break;
                 case ITEMHL: end = items(cx, py, cw); break;
                 case SHIELD: end = shieldTab(cx, py, cw); break;
                 case PHYS: end = physTab(cx, py, cw); break;
@@ -206,7 +208,7 @@ final class ExtrasPanel {
                 y += 16;
             }
             String count = i == HUD ? hudOn + "/" + listedHud()
-                : i == FEATURES ? featuresOn() + "/2" : i == KILL ? (Config.get().kill.on ? "on" : "off") : i == POP ? (Config.get().cpvp.popCounter ? "on" : "off") : i == SKY ? String.valueOf(Skys.found.size()) : i == SPOTIFY ? ((Config.get().hud.get("spotify").on ? 1 : 0) + (Config.get().hud.get("lyrics").on ? 1 : 0)) + "/2" : i == TWEAKS ? tweaksOn() + "/5" : i == BLOCK ? blockOn() + "/4" : i == CROSS ? (Config.get().cross.on ? "on" : "off") : i == HIT ? (Config.get().hit.on ? "on" : "off") : i == NICK ? (Config.get().nick.on ? "on" : "off") : i == NAMES ? (Config.get().names.own ? "on" : "off") : i == SCORE ? (Config.get().sb.replace ? "on" : "off") : i == DURA ? (Config.get().dur.on ? "on" : "off") : i == PARTS ? String.valueOf(partsOff()) :i == ITEMHL ? (Config.get().ihl.on ? "on" : "off") : i == SHIELD ? (Config.get().shield.on ? "on" : "off") : i == PHYS ? (Config.get().phys.on ? "on" : "off") : i == BLUR ? (Config.get().post.blurOn ? "on" : "off") : i == SATU ? (Config.get().post.satOn ? "on" : "off") : i == CPVP ? cpvpOn() + "/7" : i == CHAMS ? (Config.get().cpvp.popChams ? "on" : "off") : i == SFIX ? (Config.get().shieldFix.on ? "on" : "off") : i == SHADE ? (Config.get().light.noShade ? "on" : "off") : i == FULLB ? (Config.get().light.fullbright ? "on" : "off") : i == HAND ? handOn() + "/6" : i == OPAC ? (Config.get().opac.any() ? "on" : "off") : i == VIEWMODEL ? (Config.get().vm.on ? "on" : "off") : "";
+                : i == FEATURES ? featuresOn() + "/2" : i == KILL ? (Config.get().kill.on ? "on" : "off") : i == POP ? (Config.get().cpvp.popCounter ? "on" : "off") : i == SKY ? String.valueOf(Skys.found.size()) : i == SPOTIFY ? ((Config.get().hud.get("spotify").on ? 1 : 0) + (Config.get().hud.get("lyrics").on ? 1 : 0)) + "/2" : i == TWEAKS ? tweaksOn() + "/5" : i == BLOCK ? blockOn() + "/4" : i == CROSS ? (Config.get().cross.on ? "on" : "off") : i == HIT ? (Config.get().hit.on ? "on" : "off") : i == NICK ? (Config.get().nick.on ? "on" : "off") : i == NAMES ? (Config.get().names.own ? "on" : "off") : i == SCORE ? (Config.get().sb.replace ? "on" : "off") : i == DURA ? (Config.get().dur.on ? "on" : "off") : i == ARMORT ? (Config.get().hud.get("armor").on ? "on" : "off") : i == GLOWT ? (Config.get().hud.get("glow").on ? "on" : "off") :i == PARTS ? String.valueOf(partsOff()) :i == ITEMHL ? (Config.get().ihl.on ? "on" : "off") : i == SHIELD ? (Config.get().shield.on ? "on" : "off") : i == PHYS ? (Config.get().phys.on ? "on" : "off") : i == BLUR ? (Config.get().post.blurOn ? "on" : "off") : i == SATU ? (Config.get().post.satOn ? "on" : "off") : i == CPVP ? cpvpOn() + "/7" : i == CHAMS ? (Config.get().cpvp.popChams ? "on" : "off") : i == SFIX ? (Config.get().shieldFix.on ? "on" : "off") : i == SHADE ? (Config.get().light.noShade ? "on" : "off") : i == FULLB ? (Config.get().light.fullbright ? "on" : "off") : i == HAND ? handOn() + "/6" : i == OPAC ? (Config.get().opac.any() ? "on" : "off") : i == VIEWMODEL ? (Config.get().vm.on ? "on" : "off") : "";
             if (y + 19 > top - 2 && y < bot && navRow(i, x0 + 4, y, SIDE - 8, 19, count)) { setTab(i); query = ""; }
             y += 20;
         }
@@ -418,8 +420,10 @@ final class ExtrasPanel {
     private static final String[] HUD_GLYPH = {"@redstone","@lead","@clock","@map","@compass","@sugar","@lever","@clock","@writable_book","@redstone_lamp","@repeater","@observer","@torch","@ender_chest","@apple","@cooked_beef","@experience_bottle","@daylight_detector","@potion","@netherite_sword","@diamond_sword","@anvil","@diamond_chestplate","@totem_of_undying","@end_crystal","@golden_apple","@ender_pearl","@splash_potion","@arrow","@chest","@comparator","@music_disc_cat","@paper","@glowstone"};
     private static final int[] CAT_COL = {0xFF3D8BFF, 0xFFFF5C5C, 0xFFFFB02E, 0xFF3DDC84, 0xFFB07CFF, 0xFF3D8BFF, 0xFF9A9CB8, 0xFFFFC83D};
 
-    /** Spotify HUD and lyrics are set on their own page "Spotify HUD + Lyrics", not in the HUD Modules list. */
-    static boolean inHudList(String key) { return !key.equals("spotify") && !key.equals("lyrics"); }
+    /** Spotify HUD + lyrics, Armor HUD and Glow Items have their own pages, not in the HUD Modules list. */
+    static boolean inHudList(String key) {
+        return !key.equals("spotify") && !key.equals("lyrics") && !key.equals("armor") && !key.equals("glow");
+    }
 
     static int listedHud() {
         int n = 0;
@@ -486,13 +490,25 @@ final class ExtrasPanel {
     }
 
     private int hudSettings(int rx, int py, int rw) {
+        if (!inHudList(hudSel)) hudSel = "fps";   // a module that has its own page now
         Config.Hud sh = Config.get().hud.get(hudSel);
         int idx = HudRenderer.indexOf(hudSel);
         Ui.text(HudRenderer.LABELS[idx], rx, py, Ui.accent());
         py += 15;
         sh.on = tog("Enabled", rx, py, rw, sh.on);
         py += 20;
-        if (hudSel.equals("glow")) return glowSettings(rx, py, rw);
+        return hudLook(hudSel, rx, py, rw);
+    }
+
+    /** Colour, size, position ... of one HUD module (also used by the Armor HUD page). */
+    private int hudLook(String key, int rx, int py, int rw) {
+        String keep = hudSel;
+        hudSel = key;
+        try { return hudLook0(rx, py, rw); } finally { hudSel = keep; }
+    }
+
+    private int hudLook0(int rx, int py, int rw) {
+        Config.Hud sh = Config.get().hud.get(hudSel);
         if (hudSel.equals("coords")) {
             sh.cx = tog("Show X", rx, py, rw, sh.cx); py += 20;
             sh.cy = tog("Show Y", rx, py, rw, sh.cy); py += 20;
@@ -1129,6 +1145,7 @@ final class ExtrasPanel {
         {"Shadows", "4", "Performance"}, {"Particles", "4", "Performance"}, {"Clouds", "4", "Performance"}, {"Cull entities", "4", "Performance"}, {"Engine boost", "4", "Performance"},
         {"Background FPS", "4", "Performance"}, {"Particle limit", "4", "Performance"}, {"Far particles", "4", "Performance"}, {"Hide far chests", "4", "Performance"}, {"Far players simple", "4", "Performance"}, {"Dropped items", "4", "Performance"},
         {"Names", "29", "Names"}, {"Own name in F5", "29", "Names"},
+        {"Armor HUD", "32", "Armor HUD"}, {"Armor glint", "32", "Armor HUD"}, {"Armor trims", "32", "Armor HUD"}, {"Glow Items", "33", "Glow Items"},
         {"Durability Guard", "30", "Durability Guard"}, {"Durability", "30", "Durability Guard"}, {"Particles", "31", "Particles"}, {"Mace particles", "31", "Particles"}, {"Hit particles", "31", "Particles"}, {"Scoreboard", "12", "Scoreboard"}, {"Replace server scoreboard", "12", "Scoreboard"},
         {"Block Highlight outline", "6", "Block Highlight"}, {"Block Highlight layers", "6", "Block Highlight"}, {"Block Highlight fill", "6", "Block Highlight"},
         {"Block Highlight shape", "6", "Block Highlight"}, {"Block Highlight rainbow", "6", "Block Highlight"},
@@ -1317,6 +1334,57 @@ final class ExtrasPanel {
         y += 18;
         if (Ui.button("Reset scoreboard", x, y, w, 16, false)) { Config.get().sb = new Config.Sb(); toast("Scoreboard reset."); }
         return y + 28;
+    }
+
+    // ================================================================ ARMOR HUD
+    private static final String[] PIECES = {"Helmet", "Chestplate", "Leggings", "Boots"};
+    private static final String[] PIECE_ITEM = {"diamond_helmet", "diamond_chestplate", "diamond_leggings", "diamond_boots"};
+    private static final String[] DURA_MODES = {"Number", "Percent", "Bar", "Nothing"};
+
+    private int armorTab(int x, int y, int w) {
+        Config.Hud h = Config.get().hud.get("armor");
+        Config.ArmorHud a = Config.get().armorHud;
+        Ui.text("Armor HUD", x, y, Ui.text());
+        y += 16;
+        h.on = togD("Enabled", "Shows your armour and how much durability is left.", x, y, w, h.on); y += 32;
+
+        y = section("Icons", x, y, w);
+        a.glint = togD("Enchantment glint", "Off = the armour icons do not shine.", x, y, w, a.glint); y += 30;
+        a.trims = togD("Armor trims", "Off = the icons are shown without their trim pattern.", x, y, w, a.trims); y += 30;
+        a.horizontal = togD("Side by side", "Pieces in a row instead of below each other.", x, y, w, a.horizontal); y += 32;
+
+        y = section("Durability", x, y, w);
+        int mw = (w - 9) / 4;
+        for (int i = 0; i < DURA_MODES.length; i++) if (Ui.button(DURA_MODES[i], x + i * (mw + 3), y, mw, 16, a.dura == i)) a.dura = i;
+        y += 24;
+
+        y = section("Pieces", x, y, w);
+        for (int i = 0; i < 4; i++) {
+            net.minecraft.world.item.Item it = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.withDefaultNamespace(PIECE_ITEM[i]));
+            if (it != null) Ui.g.renderItem(new net.minecraft.world.item.ItemStack(it), x + 2, y + 1);
+            Ui.text(PIECES[i], x + 24, y + 5, Ui.text());
+            if (Ui.button(a.show[i] ? "Shown" : "Hidden", x + w - 138, y + 1, 62, 16, a.show[i])) a.show[i] = !a.show[i];
+            if (Ui.button(a.ownColor[i] ? "Own colour" : "Auto colour", x + w - 72, y + 1, 72, 16, a.ownColor[i])) a.ownColor[i] = !a.ownColor[i];
+            y += 22;
+            if (a.ownColor[i] && a.show[i]) {
+                if (fold("arc" + i, PIECES[i] + " colour", x, y, w, a.color[i])) { y += 22; a.color[i] = Ui.colorEditor("arcol" + i, x, y, w, a.color[i]); y += 130; } else y += 24;
+            }
+        }
+        y += 6;
+        Ui.text("Auto colour = green when new, red when almost broken.", x, y, Ui.muted());
+        y += 18;
+        y = section("Look", x, y, w);
+        y = hudLook("armor", x, y, w);
+        return y + 6;
+    }
+
+    // ================================================================ GLOW ITEMS
+    private int glowTab(int x, int y, int w) {
+        Config.Hud h = Config.get().hud.get("glow");
+        Ui.text("Glow Items", x, y, Ui.text());
+        y += 16;
+        h.on = togD("Enabled", "Items lying on the ground glow, so you see them from far away.", x, y, w, h.on); y += 32;
+        return glowSettings(x, y, w);
     }
 
     // ================================================================ DURABILITY GUARD

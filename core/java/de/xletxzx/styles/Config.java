@@ -177,6 +177,18 @@ public class Config {
     }
     public Parts parts = new Parts();
 
+    /** Armor HUD page: what the armour HUD shows. Pieces: 0 helmet, 1 chestplate, 2 leggings, 3 boots. */
+    public static class ArmorHud {
+        public boolean glint = false;        // enchantment glint on the icons
+        public boolean trims = true;         // armour trims on the icons
+        public boolean horizontal = false;   // pieces side by side instead of below each other
+        public int dura = 0;                 // 0 number, 1 percent, 2 bar, 3 nothing
+        public boolean[] show = {true, true, true, true};
+        public boolean[] ownColor = {false, false, false, false};
+        public int[] color = {0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF};
+    }
+    public ArmorHud armorHud = new ArmorHud();
+
     /** Custom scoreboard (sidebar). */
     public static class Sb {
         public boolean on = false, numbers = true, bg = true, shadow = true, title = true, customColor = false;
@@ -607,6 +619,10 @@ public class Config {
         if (dur == null) dur = new DurGuard();
         if (dur.items == null) dur.items = new LinkedHashMap<>();
         if (parts == null) parts = new Parts();
+        if (armorHud == null) armorHud = new ArmorHud();
+        if (armorHud.show == null || armorHud.show.length != 4) armorHud.show = new boolean[]{true, true, true, true};
+        if (armorHud.ownColor == null || armorHud.ownColor.length != 4) armorHud.ownColor = new boolean[4];
+        if (armorHud.color == null || armorHud.color.length != 4) armorHud.color = new int[]{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF};
         if (parts.hidden == null) parts.hidden = new LinkedHashMap<>();
         if (perf.bgFpsLimit < 1) perf.bgFpsLimit = 30;
         // the first engine-boost build had "lower FPS in the background" on by itself: it could also slow the
