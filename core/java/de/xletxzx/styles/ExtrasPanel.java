@@ -15,11 +15,11 @@ import java.util.Set;
 
 /** EXTRAS content of the XLetxzX menu (drawn inside the menu window). */
 final class ExtrasPanel {
-    static final int HUD = 1, FEATURES = 2, TWEAKS = 3, PERF = 4, PACKLIST = 5, BLOCK = 6, FONTS = 7, CROSS = 8, HIT = 9, NICK = 10, ITEMHL = 11, SCORE = 12, SHIELD = 13, PHYS = 14, BLUR = 15, SATU = 16, CPVP = 17, OPAC = 18, VIEWMODEL = 19, SPOTIFY = 20, KILL = 21, POP = 22, SKY = 23, HAND = 24, CHAMS = 25, SFIX = 26, SHADE = 27, FULLB = 28, NAMES = 29, DURA = 30, PARTS = 31, ARMORT = 32, GLOWT = 33, CHATK = 34;
-    static final int[] SIDE_TABS = {HUD, ARMORT, GLOWT, FEATURES, CHATK, SPOTIFY, KILL, SKY, TWEAKS, PERF, CPVP, HAND, DURA, PARTS, POP, CHAMS, VIEWMODEL, BLOCK, CROSS, HIT, SHIELD, SFIX, SHADE, FULLB, PHYS, BLUR, SATU, OPAC, NICK, NAMES, SCORE, ITEMHL, FONTS};
-    private static final String[] TABS = {"", "HUD Modules", "Features", "Tweaks", "Performance", "Pack list", "Block Highlight", "Fonts", "Crosshair", "Hit Color", "Nick", "Item Highlighter", "Scoreboard", "Shield Status", "Item Physics", "Motion Blur", "Colour Saturation", "CPvP", "Opacity Editor", "View Model", "Spotify HUD + Lyrics", "Kill Animation", "Pop Counter", "Skys", "Small Handheld Items", "Pop Chams", "🛡 Shield Fixes", "Simply No Shading", "Fullbright", "Names", "Durability Guard", "Particles", "Armor HUD", "Glow Items", "Chat Hotkeys"};
-    private static final String[] GLYPH = {"","@crafting_table","@nether_star","@comparator","@firework_rocket","@bookshelf","@glowstone","@spectral_arrow","@diamond_sword","@name_tag","@spyglass","@oak_sign","@writable_book","@shield","@dropper","@ender_eye","@red_dye","@end_crystal","@glass","@armor_stand","@music_disc_cat","@wither_skeleton_skull","@totem_of_undying","@daylight_detector","@iron_sword","@ghast_tear","@shield","@white_concrete","@glowstone","@player_head","@anvil","@blaze_powder","@diamond_chestplate","@glow_ink_sac","@writable_book"};
-    private static final int[] GCOL = {0, 0xFF3D8BFF, 0xFFFFB02E, 0xFFFF5C5C, 0xFFFF8A3D, 0xFFB07CFF, 0xFF3DD5FF, 0xFFFF4FA3, 0xFF3DDC84, 0xFFFF5C5C, 0xFFFFB02E, 0xFF3DD5FF, 0xFFB07CFF, 0xFF3D8BFF, 0xFFFFB02E, 0xFF3DD5FF, 0xFFFF4FA3, 0xFFFF5C5C, 0xFFB07CFF, 0xFF3DDC84, 0xFF1DB954, 0xFFFF4040, 0xFFFFB02E, 0xFF3DD5FF, 0xFF3DDC84, 0xFFB07CFF, 0xFF3D8BFF, 0xFF9A9CB8, 0xFFFFC83D, 0xFF3DD5FF, 0xFFFF8A3D, 0xFFFFB02E, 0xFF3DD5FF, 0xFF3DDC84, 0xFFFFB02E};
+    static final int HUD = 1, FEATURES = 2, TWEAKS = 3, PERF = 4, PACKLIST = 5, BLOCK = 6, FONTS = 7, CROSS = 8, HIT = 9, NICK = 10, ITEMHL = 11, SCORE = 12, SHIELD = 13, PHYS = 14, BLUR = 15, SATU = 16, CPVP = 17, OPAC = 18, VIEWMODEL = 19, SPOTIFY = 20, KILL = 21, POP = 22, SKY = 23, HAND = 24, CHAMS = 25, SFIX = 26, SHADE = 27, FULLB = 28, NAMES = 29, DURA = 30, PARTS = 31, ARMORT = 32, GLOWT = 33, CHATK = 34, COS = 35;
+    static final int[] SIDE_TABS = {HUD, COS, ARMORT, GLOWT, FEATURES, CHATK, SPOTIFY, KILL, SKY, TWEAKS, PERF, CPVP, HAND, DURA, PARTS, POP, CHAMS, VIEWMODEL, BLOCK, CROSS, HIT, SHIELD, SFIX, SHADE, FULLB, PHYS, BLUR, SATU, OPAC, NICK, NAMES, SCORE, ITEMHL, FONTS};
+    private static final String[] TABS = {"", "HUD Modules", "Features", "Tweaks", "Performance", "Pack list", "Block Highlight", "Fonts", "Crosshair", "Hit Color", "Nick", "Item Highlighter", "Scoreboard", "Shield Status", "Item Physics", "Motion Blur", "Colour Saturation", "CPvP", "Opacity Editor", "View Model", "Spotify HUD + Lyrics", "Kill Animation", "Pop Counter", "Skys", "Small Handheld Items", "Pop Chams", "🛡 Shield Fixes", "Simply No Shading", "Fullbright", "Names", "Durability Guard", "Particles", "Armor HUD", "Glow Items", "Chat Hotkeys", "Cosmetics"};
+    private static final String[] GLYPH = {"","@crafting_table","@nether_star","@comparator","@firework_rocket","@bookshelf","@glowstone","@spectral_arrow","@diamond_sword","@name_tag","@spyglass","@oak_sign","@writable_book","@shield","@dropper","@ender_eye","@red_dye","@end_crystal","@glass","@armor_stand","@music_disc_cat","@wither_skeleton_skull","@totem_of_undying","@daylight_detector","@iron_sword","@ghast_tear","@shield","@white_concrete","@glowstone","@player_head","@anvil","@blaze_powder","@diamond_chestplate","@glow_ink_sac","@writable_book","@elytra"};
+    private static final int[] GCOL = {0, 0xFF3D8BFF, 0xFFFFB02E, 0xFFFF5C5C, 0xFFFF8A3D, 0xFFB07CFF, 0xFF3DD5FF, 0xFFFF4FA3, 0xFF3DDC84, 0xFFFF5C5C, 0xFFFFB02E, 0xFF3DD5FF, 0xFFB07CFF, 0xFF3D8BFF, 0xFFFFB02E, 0xFF3DD5FF, 0xFFFF4FA3, 0xFFFF5C5C, 0xFFB07CFF, 0xFF3DDC84, 0xFF1DB954, 0xFFFF4040, 0xFFFFB02E, 0xFF3DD5FF, 0xFF3DDC84, 0xFFB07CFF, 0xFF3D8BFF, 0xFF9A9CB8, 0xFFFFC83D, 0xFF3DD5FF, 0xFFFF8A3D, 0xFFFFB02E, 0xFF3DD5FF, 0xFF3DDC84, 0xFFFFB02E, 0xFFFF4FA3};
     private static final String[] MODES = {"Text", "Border", "Background"};
     static final int SIDE = 130;
 
@@ -101,6 +101,7 @@ final class ExtrasPanel {
                 case ARMORT: end = armorTab(cx, py, cw); break;
                 case GLOWT: end = glowTab(cx, py, cw); break;
                 case CHATK: end = chatKeysTab(cx, py, cw); break;
+                case COS: end = cosTab(cx, py, cw); break;
                 case ITEMHL: end = items(cx, py, cw); break;
                 case SHIELD: end = shieldTab(cx, py, cw); break;
                 case PHYS: end = physTab(cx, py, cw); break;
@@ -219,7 +220,7 @@ final class ExtrasPanel {
                 y += 16;
             }
             String count = i == HUD ? hudOn + "/" + listedHud()
-                : i == FEATURES ? featuresOn() + "/2" : i == KILL ? (Config.get().kill.on ? "on" : "off") : i == POP ? (Config.get().cpvp.popCounter ? "on" : "off") : i == SKY ? String.valueOf(Skys.found.size()) : i == SPOTIFY ? ((Config.get().hud.get("spotify").on ? 1 : 0) + (Config.get().hud.get("lyrics").on ? 1 : 0)) + "/2" : i == TWEAKS ? tweaksOn() + "/5" : i == BLOCK ? blockOn() + "/4" : i == CROSS ? (Config.get().cross.on ? "on" : "off") : i == HIT ? (Config.get().hit.on ? "on" : "off") : i == NICK ? (Config.get().nick.on ? "on" : "off") : i == NAMES ? (Config.get().names.own ? "on" : "off") : i == SCORE ? (Config.get().sb.replace ? "on" : "off") : i == DURA ? (Config.get().dur.on ? "on" : "off") : i == ARMORT ? (Config.get().hud.get("armor").on ? "on" : "off") : i == CHATK ? Config.get().chatKeys.list.size() + "/10" :i == GLOWT ? (Config.get().hud.get("glow").on ? "on" : "off") :i == PARTS ? String.valueOf(partsOff()) :i == ITEMHL ? (Config.get().ihl.on ? "on" : "off") : i == SHIELD ? (Config.get().shield.on ? "on" : "off") : i == PHYS ? (Config.get().phys.on ? "on" : "off") : i == BLUR ? (Config.get().post.blurOn ? "on" : "off") : i == SATU ? (Config.get().post.satOn ? "on" : "off") : i == CPVP ? cpvpOn() + "/7" : i == CHAMS ? (Config.get().cpvp.popChams ? "on" : "off") : i == SFIX ? (Config.get().shieldFix.on ? "on" : "off") : i == SHADE ? (Config.get().light.noShade ? "on" : "off") : i == FULLB ? (Config.get().light.fullbright ? "on" : "off") : i == HAND ? handOn() + "/6" : i == OPAC ? (Config.get().opac.any() ? "on" : "off") : i == VIEWMODEL ? (Config.get().vm.on ? "on" : "off") : "";
+                : i == FEATURES ? featuresOn() + "/2" : i == KILL ? (Config.get().kill.on ? "on" : "off") : i == POP ? (Config.get().cpvp.popCounter ? "on" : "off") : i == SKY ? String.valueOf(Skys.found.size()) : i == SPOTIFY ? ((Config.get().hud.get("spotify").on ? 1 : 0) + (Config.get().hud.get("lyrics").on ? 1 : 0)) + "/2" : i == TWEAKS ? tweaksOn() + "/5" : i == BLOCK ? blockOn() + "/4" : i == CROSS ? (Config.get().cross.on ? "on" : "off") : i == HIT ? (Config.get().hit.on ? "on" : "off") : i == NICK ? (Config.get().nick.on ? "on" : "off") : i == NAMES ? (Config.get().names.own ? "on" : "off") : i == SCORE ? (Config.get().sb.replace ? "on" : "off") : i == DURA ? (Config.get().dur.on ? "on" : "off") : i == ARMORT ? (Config.get().hud.get("armor").on ? "on" : "off") : i == CHATK ? Config.get().chatKeys.list.size() + "/10" : i == COS ? cosOn() :i == GLOWT ? (Config.get().hud.get("glow").on ? "on" : "off") :i == PARTS ? String.valueOf(partsOff()) :i == ITEMHL ? (Config.get().ihl.on ? "on" : "off") : i == SHIELD ? (Config.get().shield.on ? "on" : "off") : i == PHYS ? (Config.get().phys.on ? "on" : "off") : i == BLUR ? (Config.get().post.blurOn ? "on" : "off") : i == SATU ? (Config.get().post.satOn ? "on" : "off") : i == CPVP ? cpvpOn() + "/7" : i == CHAMS ? (Config.get().cpvp.popChams ? "on" : "off") : i == SFIX ? (Config.get().shieldFix.on ? "on" : "off") : i == SHADE ? (Config.get().light.noShade ? "on" : "off") : i == FULLB ? (Config.get().light.fullbright ? "on" : "off") : i == HAND ? handOn() + "/6" : i == OPAC ? (Config.get().opac.any() ? "on" : "off") : i == VIEWMODEL ? (Config.get().vm.on ? "on" : "off") : "";
             if (y + 19 > top - 2 && y < bot && navRow(i, x0 + 4, y, SIDE - 8, 19, count)) { setTab(i); query = ""; }
             y += 20;
         }
@@ -1166,7 +1167,7 @@ final class ExtrasPanel {
         {"Shadows", "4", "Performance"}, {"Particles", "4", "Performance"}, {"Clouds", "4", "Performance"}, {"Cull entities", "4", "Performance"}, {"Engine boost", "4", "Performance"},
         {"Background FPS", "4", "Performance"}, {"Particle limit", "4", "Performance"}, {"Far particles", "4", "Performance"}, {"Hide far chests", "4", "Performance"}, {"Far players simple", "4", "Performance"}, {"Dropped items", "4", "Performance"},
         {"Names", "29", "Names"}, {"Own name in F5", "29", "Names"},
-        {"Chat Hotkeys", "34", "Chat Hotkeys"}, {"Hotkey", "34", "Chat Hotkeys"}, {"Command key", "34", "Chat Hotkeys"},
+        {"Cosmetics", "35", "Cosmetics"}, {"Cape", "35", "Cosmetics"}, {"Capes", "35", "Cosmetics"}, {"Pets", "35", "Cosmetics"}, {"Kuscheltiere", "35", "Cosmetics"}, {"Own cape picture", "35", "Cosmetics"}, {"Chat Hotkeys", "34", "Chat Hotkeys"}, {"Hotkey", "34", "Chat Hotkeys"}, {"Command key", "34", "Chat Hotkeys"},
         {"Armor HUD", "32", "Armor HUD"}, {"Armor glint", "32", "Armor HUD"}, {"Armor trims", "32", "Armor HUD"}, {"Glow Items", "33", "Glow Items"},
         {"Durability Guard", "30", "Durability Guard"}, {"Durability", "30", "Durability Guard"}, {"Particles", "31", "Particles"}, {"Mace particles", "31", "Particles"}, {"Hit particles", "31", "Particles"}, {"Scoreboard", "12", "Scoreboard"}, {"Replace server scoreboard", "12", "Scoreboard"},
         {"Block Highlight outline", "6", "Block Highlight"}, {"Block Highlight layers", "6", "Block Highlight"}, {"Block Highlight fill", "6", "Block Highlight"},
@@ -1463,6 +1464,105 @@ final class ExtrasPanel {
         Ui.text("Mode: Send = sent at once. Mode: Type = the chat opens with the text, you press Enter.", x, y, Ui.muted());
         y += 12;
         Ui.text("Click the key field and press a key (Esc = cancel). Click a text field to edit it.", x, y, Ui.muted());
+        return y + 24;
+    }
+
+    // ================================================================ COSMETICS
+    private String cosOn() {
+        Config.Cosmetics c = Config.get().cos;
+        int n = (c.cape != null && !c.cape.isEmpty() ? 1 : 0) + c.pets.size();
+        return n == 0 ? "off" : String.valueOf(n);
+    }
+
+    /** Draws a 10x16 cape picture, scale s per pixel. */
+    private static void capePic(int[] px, int x, int y, int s) {
+        for (int v = 0; v < 16; v++) for (int u = 0; u < 10; u++) Ui.fill(x + u * s, y + v * s, s, s, px[v * 10 + u]);
+    }
+
+    /** One cape tile; returns true when clicked. */
+    private boolean capeTile(int[] px, String name, boolean on, int x, int y, String[] hoverName) {
+        if (y + 48 < viewTop || y - 2 > viewBot) return false;   // off screen: not drawn
+        boolean hv = Ui.hover(x, y, 30, 44) && Ui.hover(x, viewTop, 30, viewBot - viewTop);
+        Ui.rrect(x - 2, y - 2, 34, 48, 3, on ? Ui.alpha(Ui.accent(), 160) : hv ? 0x33FFFFFF : 0x18FFFFFF);
+        capePic(px, x + 2, y + 2, 3);
+        if (hv) hoverName[0] = name;
+        if (hv && Ui.pressed) { Ui.pressed = false; return true; }
+        return false;
+    }
+
+    private int cosTab(int x, int y, int w) {
+        Config.Cosmetics c = Config.get().cos;
+        y = header("elytra", "Cosmetics", "Capes and pets - only you can see them", x, y, w);
+        Ui.rrect(x, y, w, 30, 4, 0x2232D27A);
+        Ui.text(Ui.fit("Only on your screen: other players never see this - not even other XLetxzX Styles users.", w - 16), x + 8, y + 5, 0xFF3DDC84);
+        Ui.text(Ui.fit("Cape not showing? Options > Skin Customization > Cape must be ON.", w - 16), x + 8, y + 17, Ui.muted());
+        y += 38;
+
+        // ---- capes
+        y = section("Cape", x, y, w);
+        if (Ui.button("No cape", x, y, 80, 16, c.cape == null || c.cape.isEmpty())) { c.cape = ""; Config.save(); }
+        String[] hn = {null};
+        int cols = Math.max(1, (w + 6) / 38), row = 0, col = 0;
+        int gy = y + 24;
+        for (Cosmetics.Cape cp : Cosmetics.CAPES) {
+            String key = "gen:" + cp.key;
+            if (capeTile(cp.thumb(), cp.name, key.equals(c.cape), x + 2 + col * 38, gy + row * 50, hn)) { c.cape = key; Config.save(); }
+            if (++col >= cols) { col = 0; row++; }
+        }
+        y = gy + (row + (col > 0 ? 1 : 0)) * 50;
+        String selName = "none";
+        if (c.cape != null && c.cape.startsWith("gen:")) { Cosmetics.Cape cp = Cosmetics.cape(c.cape.substring(4)); if (cp != null) selName = cp.name; }
+        else if (c.cape != null && c.cape.startsWith("file:")) selName = c.cape.substring(5);
+        Ui.text(Ui.fit(hn[0] != null ? hn[0] : "Selected: " + selName, w - 90), x + 90, gy - 20, hn[0] != null ? 0xFFFFFFFF : Ui.accent());
+        y += 6;
+
+        // ---- own pictures
+        y = section("Your own cape pictures", x, y, w);
+        Ui.text(Ui.fit("Put PNG or JPG pictures into the folder \"XLetxzX Capes\" - each one becomes a cape.", w), x, y, Ui.muted()); y += 12;
+        Ui.text(Ui.fit("Tall pictures look best (10 : 16). The middle of the picture is used.", w), x, y, Ui.muted()); y += 16;
+        if (Ui.button("Open folder", x, y, 90, 16, false)) { after = () -> OpenUtil.open(Cosmetics.folder()); }
+        if (Ui.button("Reload pictures", x + 96, y, 110, 16, false)) { after = () -> { Cosmetics.rescan(); toast(Cosmetics.pics.size() + " pictures found."); }; }
+        y += 24;
+        List<Cosmetics.Pic> pics = Cosmetics.pics();
+        if (pics.isEmpty()) { Ui.text("No pictures yet.", x, y + 2, Ui.muted()); y += 18; }
+        else {
+            String[] ph = {null};
+            row = 0; col = 0;
+            for (Cosmetics.Pic p : pics) {
+                String key = "file:" + p.file;
+                if (capeTile(p.thumb, p.file, key.equals(c.cape), x + 2 + col * 38, y + row * 50, ph)) { c.cape = key; Config.save(); }
+                if (++col >= cols) { col = 0; row++; }
+            }
+            y += (row + (col > 0 ? 1 : 0)) * 50;
+            if (ph[0] != null) Ui.text(Ui.fit(ph[0], w), x, y, 0xFFFFFFFF);
+            y += 14;
+        }
+        y += 6;
+
+        // ---- pets
+        y = section("Pets", x, y, w);
+        Ui.text(Ui.fit("Up to " + Cosmetics.MAX_PETS + " animals follow you everywhere. Click one to add or remove it.", w), x, y, Ui.muted()); y += 14;
+        Ui.text(c.pets.size() + "/" + Cosmetics.MAX_PETS + " chosen", x, y + 2, Ui.accent());
+        if (!c.pets.isEmpty() && Ui.button("Remove all", x + w - 80, y - 2, 80, 16, false)) { c.pets.clear(); Config.save(); }
+        y += 18;
+        int pw = 96, pcols = Math.max(1, (w + 4) / (pw + 4));
+        row = 0; col = 0;
+        for (String[] p : Cosmetics.PETS) {
+            boolean on = c.pets.contains(p[0]);
+            int bx = x + col * (pw + 4), by = y + row * 22;
+            if (Ui.button("      " + p[1], bx, by, pw, 20, on)) {
+                if (on) c.pets.remove(p[0]);
+                else if (c.pets.size() >= Cosmetics.MAX_PETS) toast("At most " + Cosmetics.MAX_PETS + " pets - remove one first.");
+                else c.pets.add(p[0]);
+                Config.save();
+            }
+            badge("@" + p[0] + "_spawn_egg", 0xFFFF4FA3, bx + 3, by + 2);
+            if (++col >= pcols) { col = 0; row++; }
+        }
+        y += (row + (col > 0 ? 1 : 0)) * 22 + 8;
+        c.babies = togD("Baby animals", "Pets are small and cute (when the animal has a baby).", x, y, w, c.babies); y += 30;
+        c.petDist = sl("cpd", "Distance behind you", c.petDist + " blocks", x, y, w, c.petDist, 1, 6); y += 28;
+        Ui.text("Pets can not be hit, do not push you and make no sounds.", x, y + 2, Ui.muted()); y += 16;
         return y + 24;
     }
 

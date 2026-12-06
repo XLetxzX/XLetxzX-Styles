@@ -201,6 +201,15 @@ public class Config {
     }
     public ChatKeys chatKeys = new ChatKeys();
 
+    /** Cosmetics: only you see them, on your own screen. */
+    public static class Cosmetics {
+        public String cape = "";                       // "" = none, "gen:<name>" = built-in, "file:<file name>" = own picture
+        public List<String> pets = new ArrayList<>();  // entity ids, up to 3
+        public boolean babies = true;                  // pets as cute babies (when the animal has one)
+        public int petDist = 2;                        // blocks behind you
+    }
+    public Cosmetics cos = new Cosmetics();
+
     /** Custom scoreboard (sidebar). */
     public static class Sb {
         public boolean on = false, numbers = true, bg = true, shadow = true, title = true, customColor = false;
@@ -633,6 +642,9 @@ public class Config {
         if (dur.items == null) dur.items = new LinkedHashMap<>();
         if (parts == null) parts = new Parts();
         if (armorHud == null) armorHud = new ArmorHud();
+        if (cos == null) cos = new Cosmetics();
+        if (cos.cape == null) cos.cape = "";
+        if (cos.pets == null) cos.pets = new ArrayList<>();
         if (chatKeys == null) chatKeys = new ChatKeys();
         if (chatKeys.list == null) chatKeys.list = new ArrayList<>();
         chatKeys.list.removeIf(k -> k == null);

@@ -58,6 +58,7 @@ final class Presets {
             case ExtrasPanel.ARMORT: return new String[]{"armorHud"};
             case ExtrasPanel.GLOWT: return new String[]{"glow"};
             case ExtrasPanel.CHATK: return new String[]{"chatKeys"};
+            case ExtrasPanel.COS: return new String[]{"cos"};
             case ExtrasPanel.ITEMHL: return new String[]{"ihl"};
             case ExtrasPanel.SHIELD: return new String[]{"shield"};
             case ExtrasPanel.PHYS: return new String[]{"phys"};
