@@ -1,4 +1,4 @@
 { "providers": [
-  { "type": "bitmap", "file": "xletxzx:font/modicon.png", "ascent": 8, "height": 9, "chars": [""] },
+  { "type": "bitmap", "file": "xletxzx:font/modicon.png", "ascent": 7, "height": 8, "chars": [""] },
   { "type": "space", "advances": { "": 1 } }
 ] }
