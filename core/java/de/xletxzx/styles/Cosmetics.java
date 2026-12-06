@@ -328,15 +328,21 @@ public final class Cosmetics {
         double side = (i - (n - 1) / 2.0) * 1.3;
         double back = Math.max(1, Config.get().cos.petDist);
         double x = pl.getX() - fx * back + rx * side, z = pl.getZ() - fz * back + rz * side;
-        double y = flyer(id) ? pl.getY() + 1.4 + Math.sin((pl.tickCount + i * 20) * 0.1) * 0.15 : ground(pl.level(), x, pl.getY(), z);
+        double y;
+        if (flyer(id)) y = pl.getY() + 1.4 + Math.sin((pl.tickCount + i * 20) * 0.1) * 0.15;
+        else { y = ground(pl.level(), x, pl.getY(), z); if (Double.isNaN(y)) y = pl.getY(); }
         return new Vec3(x, y, z);
     }
 
-    /** Top of the highest solid block under x/z near height y (or y when nothing is found). */
+    /**
+     * Top of the first solid block under x/z, searched from height y down (up to 128 blocks, so animals stay on the
+     * ground while you fly high). NaN when there is no ground (void).
+     */
     private static double ground(net.minecraft.world.level.Level lvl, double x, double y, double z) {
         int top = (int) Math.floor(y) + 2;
+        int bottom = Math.max(lvl.getMinY(), top - 128);
         BlockPos.MutableBlockPos bp = new BlockPos.MutableBlockPos();
-        for (int by = top; by > top - 8; by--) {
+        for (int by = top; by >= bottom; by--) {
             bp.set(Math.floor(x), by, Math.floor(z));
             BlockState st = lvl.getBlockState(bp);
             VoxelShape sh = st.getCollisionShape(lvl, bp);
@@ -345,7 +351,7 @@ public final class Cosmetics {
                 if (h <= y + 1.6) return h;
             }
         }
-        return y;
+        return Double.NaN;
     }
 
     private static void movePets(Minecraft mc) {
@@ -358,13 +364,19 @@ public final class Cosmetics {
             double dx = want.x - now.x, dz = want.z - now.z, d = Math.sqrt(dx * dx + dz * dz);
             Vec3 next;
             float yaw;
-            if (d > 20 || e.distanceToSqr(pl) > 30 * 30) {
+            // only the distance on the ground counts: flying high above does not pull ground animals up
+            if (d > 20 || (flyer(id) && e.distanceToSqr(pl) > 30 * 30)) {
                 next = want;
                 yaw = pl.getYRot();
             } else if (d > 0.25) {
                 double step = Math.min(d, 0.22 + d * 0.12);
                 double nx = now.x + dx / d * step, nz = now.z + dz / d * step;
-                double ny = flyer(id) ? now.y + (want.y - now.y) * 0.3 : ground(pl.level(), nx, Math.max(now.y, pl.getY()), nz);
+                double ny;
+                if (flyer(id)) ny = now.y + (want.y - now.y) * 0.3;
+                else {   // walk over the ground below them (start a bit above, so they can step up blocks)
+                    ny = ground(pl.level(), nx, Math.min(Math.max(now.y, pl.getY()), now.y + 1), nz);
+                    if (Double.isNaN(ny)) ny = now.y;
+                }
                 next = new Vec3(nx, ny, nz);
                 yaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
             } else {
