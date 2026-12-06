@@ -228,6 +228,23 @@ final class Presets {
         }
     }
 
+    /**
+     * "All Presets": your whole current setup of the mod as one code (XSP1), without the TXT textures
+     * (texture choices, installed packs and favourite tiles are left out).
+     */
+    static String allCode() {
+        try {
+            JsonObject o = wrap(0xFF8B3DFF, false);
+            JsonObject cfg = o.getAsJsonObject("config");
+            for (String k : new String[]{"mix", "installedPacks", "favTiles", "editPack", "presetLast", "presetDefault"}) cfg.remove(k);
+            ByteArrayOutputStream bo = new ByteArrayOutputStream();
+            try (GZIPOutputStream gz = new GZIPOutputStream(bo)) { gz.write(o.toString().getBytes(StandardCharsets.UTF_8)); }
+            return "XSP1:" + Base64.getUrlEncoder().withoutPadding().encodeToString(bo.toByteArray());
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
     /** Imports a share code or a preset file text; returns the new name or null. */
     static String importText(String text) {
         try {

@@ -86,7 +86,14 @@ final class PresetsPanel {
         int hw = (pw - 6) / 2;
         if (Ui.button("Import file", px, py, hw, 18, false)) importFile();
         if (Ui.button("Open folder", px + hw + 6, py, hw, 18, false)) OpenUtil.open(Presets.dir());
-        py += 28;
+        py += 24;
+        // the whole mod as you set it up (everything except the TXT textures) as one code
+        if (Ui.button("All Presets", px, py, pw, 20, true)) {
+            String all = Presets.allCode();
+            if (all != null) { Minecraft.getInstance().keyboardHandler.setClipboard(all); say("Your whole setup is copied as a code (no textures)."); }
+            else say("Could not make the code.");
+        }
+        py += 30;
         Ui.text("At game start, load", px, py, Ui.muted());
         py += 13;
         String[] modes = {"Nothing", "Last used", "Default"};
