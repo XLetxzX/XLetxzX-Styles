@@ -3476,6 +3476,8 @@ public class MenuScreen extends Screen {
             String[] log = {
                 "v" + VERSION + " - XLetxzX Styles",
                 "* Version 1.5",
+                "+ TXT: Fire is now also in Crystal PvP and in the Crystal (Vanilla) kit",
+                "! Kill Animation: a totem pop never plays the kill animation any more (also after pop messages in the chat or a pop a bit away from the spot) - the totem pop sound stays",
                 "! Durability Guard: choosing items works again; search shows every item",
                 "+ Durability Guard: Item in hand - also custom server items (kept with their name); durability of server items is also read from \"Durability: x / y\" in their text",
                 "+ Extras > Armor HUD: own page - glint on/off, armor trims on/off, side by side, durability as number / percent / bar / nothing, each piece shown or hidden with its own colour",
