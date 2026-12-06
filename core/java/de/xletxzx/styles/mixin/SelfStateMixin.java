@@ -23,13 +23,15 @@ public abstract class SelfStateMixin {
         boolean self = entity == Minecraft.getInstance().player;
         SelfArmor.mark(state, self);
         if (self && Bridge.menuPreview) {
-            // skin preview in the XLetxzX menu: always just the plain skin
+            // skin preview in the XLetxzX menu: always just the plain skin. "Hide armor" works here too -
+            // only the TXT glint preview shows the armour (that is what it is for)
+            if (Bridge.glintPreview) SelfArmor.mark(state, false);
             state.displayFireAnimation = false;
             state.nameTag = null;
             state.outlineColor = 0;
             state.isInvisible = false;
             state.isInvisibleToPlayer = false;
-            state.hasRedOverlay = false;
+            state.hasRedOverlay = Bridge.hitPreview;   // Hit Color page: shows the hit colour on your skin
             state.deathTime = 0;
             state.isFullyFrozen = false;
             if (state instanceof AvatarRenderState a) {
@@ -45,6 +47,24 @@ public abstract class SelfStateMixin {
                 state.nameTag = Component.literal(n.name);
                 state.nameTagAttachment = entity.getAttachments().getNullable(EntityAttachment.NAME_TAG, 0, entity.getYRot(partial));
             }
+            // Names: your own (real) name above your head in F5. The nick above wins when it is on.
+            Config.Names nm = Config.get().names;
+            net.minecraft.client.CameraType cam = Minecraft.getInstance().options.getCameraType();
+            if (nm.own && state.nameTag == null && !cam.isFirstPerson() && Minecraft.renderNames()
+                    && (nm.front || !cam.isMirrored()) && (nm.sneak || !entity.isDiscrete()) && !entity.isInvisible()) {
+                state.nameTag = entity.getDisplayName();
+                state.nameTagAttachment = entity.getAttachments().getNullable(EntityAttachment.NAME_TAG, 0, entity.getYRot(partial));
+            }
         }
+        // the XLetxzX Styles head right in front of the name: it is a letter of the name tag itself, so it has
+        // exactly the size, height and spacing of the name (NoRisk puts its own icon in front of it).
+        // Name tags made by servers (text displays, armor stands) are drawn by ModIcons.
+        try {
+            if (state.nameTag != null && entity instanceof net.minecraft.world.entity.player.Player p && !p.isCrouching()
+                    && Config.get().privacy.icons
+                    && (self || de.xletxzx.styles.OnlineCounter.isModUser(p.getGameProfile().name()))
+                    && de.xletxzx.styles.ModIcons.nameVisible(Minecraft.getInstance(), p, partial))   // not through walls
+                state.nameTag = Component.empty().append(de.xletxzx.styles.OnlineCounter.icon()).append(state.nameTag);
+        } catch (Throwable ignored) {}
     }
 }

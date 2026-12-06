@@ -27,7 +27,21 @@ public abstract class ShieldMixin {
         p.pushPose();
         try {
             Config.Tweaks t = Config.get().tweaks;
-            if (t.smallShield) {
+            // CPvP > Shield: own look for the hand, other players and yourself in F5
+            int view = -1;
+            if (c == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND || c == ItemDisplayContext.FIRST_PERSON_LEFT_HAND) view = 0;
+            else if (c == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND || c == ItemDisplayContext.THIRD_PERSON_LEFT_HAND) view = ThirdItem.self ? 2 : 1;
+            if (view >= 0) {
+                Config.ShieldView v = Config.get().cpvp.shieldViews[view];
+                if (v != null && v.on) {
+                    boolean left = c == ItemDisplayContext.FIRST_PERSON_LEFT_HAND || c == ItemDisplayContext.THIRD_PERSON_LEFT_HAND;
+                    p.translate((left ? -v.x : v.x) / 16f, v.y / 16f, -v.z / 16f);
+                    if (v.tilt != 0) p.mulPose(com.mojang.math.Axis.XP.rotationDegrees(v.tilt));
+                    float s = v.size / 100f;
+                    if (s != 1f) p.scale(s, s, s);
+                }
+            }
+            if (t.smallShield && view == 0) {
                 float s = t.shieldScale / 100f;
                 p.scale(s, s, s);
             }

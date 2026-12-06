@@ -15,9 +15,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /** Low Fire: lowers only the fire overlay of your own screen (world and enemy fire stay untouched). Also the fire and underwater opacity. */
 @Mixin(ScreenEffectRenderer.class)
 public abstract class FireMixin {
-    @Inject(method = "method_23070", at = @At("HEAD"))
+    @Inject(method = "method_23070", at = @At("HEAD"), cancellable = true)
     private static void xletxzx$fireDown(PoseStack ps, MultiBufferSource buf, TextureAtlasSprite sprite, CallbackInfo ci) {
         Config.Tweaks t = Config.get().tweaks;
+        // No fire in Ego: the fire overlay in first person is not drawn at all (you still burn, the world fire stays)
+        if (t.noFireEgo) { ci.cancel(); return; }
         if (!t.lowFire) return;
         ps.pushPose();
         ps.translate(0.0, -t.fireDrop / 16.0, 0.0);
@@ -37,6 +39,6 @@ public abstract class FireMixin {
 
     @Inject(method = "method_23070", at = @At("RETURN"))
     private static void xletxzx$fireUp(PoseStack ps, MultiBufferSource buf, TextureAtlasSprite sprite, CallbackInfo ci) {
-        if (Config.get().tweaks.lowFire) ps.popPose();
+        if (Config.get().tweaks.lowFire && !Config.get().tweaks.noFireEgo) ps.popPose();
     }
 }

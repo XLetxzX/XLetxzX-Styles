@@ -18,7 +18,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ThirdItemMixin {
     @Inject(method = "method_4192", at = @At("HEAD"), require = 0)
     private void xletxzx$head(ArmedEntityRenderState s, ItemStackRenderState r, ItemStack st, HumanoidArm a, PoseStack p, SubmitNodeCollector n, int l, CallbackInfo ci) {
-        ThirdItem.scale = ThirdItem.of(st);
+        boolean me = false;
+        try {
+            net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+            me = mc.player != null && s instanceof net.minecraft.client.renderer.entity.state.AvatarRenderState av && av.id == mc.player.getId();
+        } catch (Throwable ignored) {}
+        ThirdItem.self = me;
+        ThirdItem.scale = ThirdItem.of(st, me);   // "Me in F5" sizes for you, "Other players" sizes for everyone else
         ThirdItem.alpha = ThirdItem.alphaOf(st);
     }
 
@@ -26,5 +32,6 @@ public abstract class ThirdItemMixin {
     private void xletxzx$tail(ArmedEntityRenderState s, ItemStackRenderState r, ItemStack st, HumanoidArm a, PoseStack p, SubmitNodeCollector n, int l, CallbackInfo ci) {
         ThirdItem.scale = 1f;
         ThirdItem.alpha = 100;
+        ThirdItem.self = false;
     }
 }
