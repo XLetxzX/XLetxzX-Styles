@@ -47,6 +47,7 @@ public class Config {
     /** Tweaks that are applied through an auto-generated resource pack. */
     public static class Tweaks {
         public boolean lowFire;      public int fireDrop = 6;      // pixels of 16
+        public boolean noFireEgo;    // no fire overlay at all in first person (Ego view)
         public boolean lowShield;    public int shieldDrop = 4;    // model units
         public boolean lowTotem;     public int totemDrop = 3;     // model units
         public boolean lowTotemPop;  public int popScale = 60;     // percent

@@ -206,7 +206,7 @@ final class ExtrasPanel {
                 y += 16;
             }
             String count = i == HUD ? hudOn + "/" + listedHud()
-                : i == FEATURES ? featuresOn() + "/2" : i == KILL ? (Config.get().kill.on ? "on" : "off") : i == POP ? (Config.get().cpvp.popCounter ? "on" : "off") : i == SKY ? String.valueOf(Skys.found.size()) : i == SPOTIFY ? ((Config.get().hud.get("spotify").on ? 1 : 0) + (Config.get().hud.get("lyrics").on ? 1 : 0)) + "/2" : i == TWEAKS ? tweaksOn() + "/5" : i == BLOCK ? blockOn() + "/4" : i == CROSS ? (Config.get().cross.on ? "on" : "off") : i == HIT ? (Config.get().hit.on ? "on" : "off") : i == NICK ? (Config.get().nick.on ? "on" : "off") : i == NAMES ? (Config.get().names.own ? "on" : "off") : i == SCORE ? (Config.get().sb.replace ? "on" : "off") : i == DURA ? (Config.get().dur.on ? "on" : "off") : i == PARTS ? String.valueOf(partsOff()) :i == ITEMHL ? (Config.get().ihl.on ? "on" : "off") : i == SHIELD ? (Config.get().shield.on ? "on" : "off") : i == PHYS ? (Config.get().phys.on ? "on" : "off") : i == BLUR ? (Config.get().post.blurOn ? "on" : "off") : i == SATU ? (Config.get().post.satOn ? "on" : "off") : i == CPVP ? cpvpOn() + "/6" : i == CHAMS ? (Config.get().cpvp.popChams ? "on" : "off") : i == SFIX ? (Config.get().shieldFix.on ? "on" : "off") : i == SHADE ? (Config.get().light.noShade ? "on" : "off") : i == FULLB ? (Config.get().light.fullbright ? "on" : "off") : i == HAND ? handOn() + "/6" : i == OPAC ? (Config.get().opac.any() ? "on" : "off") : i == VIEWMODEL ? (Config.get().vm.on ? "on" : "off") : "";
+                : i == FEATURES ? featuresOn() + "/2" : i == KILL ? (Config.get().kill.on ? "on" : "off") : i == POP ? (Config.get().cpvp.popCounter ? "on" : "off") : i == SKY ? String.valueOf(Skys.found.size()) : i == SPOTIFY ? ((Config.get().hud.get("spotify").on ? 1 : 0) + (Config.get().hud.get("lyrics").on ? 1 : 0)) + "/2" : i == TWEAKS ? tweaksOn() + "/5" : i == BLOCK ? blockOn() + "/4" : i == CROSS ? (Config.get().cross.on ? "on" : "off") : i == HIT ? (Config.get().hit.on ? "on" : "off") : i == NICK ? (Config.get().nick.on ? "on" : "off") : i == NAMES ? (Config.get().names.own ? "on" : "off") : i == SCORE ? (Config.get().sb.replace ? "on" : "off") : i == DURA ? (Config.get().dur.on ? "on" : "off") : i == PARTS ? String.valueOf(partsOff()) :i == ITEMHL ? (Config.get().ihl.on ? "on" : "off") : i == SHIELD ? (Config.get().shield.on ? "on" : "off") : i == PHYS ? (Config.get().phys.on ? "on" : "off") : i == BLUR ? (Config.get().post.blurOn ? "on" : "off") : i == SATU ? (Config.get().post.satOn ? "on" : "off") : i == CPVP ? cpvpOn() + "/7" : i == CHAMS ? (Config.get().cpvp.popChams ? "on" : "off") : i == SFIX ? (Config.get().shieldFix.on ? "on" : "off") : i == SHADE ? (Config.get().light.noShade ? "on" : "off") : i == FULLB ? (Config.get().light.fullbright ? "on" : "off") : i == HAND ? handOn() + "/6" : i == OPAC ? (Config.get().opac.any() ? "on" : "off") : i == VIEWMODEL ? (Config.get().vm.on ? "on" : "off") : "";
             if (y + 19 > top - 2 && y < bot && navRow(i, x0 + 4, y, SIDE - 8, 19, count)) { setTab(i); query = ""; }
             y += 20;
         }
@@ -230,7 +230,7 @@ final class ExtrasPanel {
 
     private int tweaksOn() {
         Config.Tweaks t = Config.get().tweaks;
-        boolean[] b = {t.lowFire, t.lowShield, t.lowTotem, t.noVignette, Config.get().fx.hideMyArmor};
+        boolean[] b = {t.lowFire || t.noFireEgo, t.lowShield, t.lowTotem, t.noVignette, Config.get().fx.hideMyArmor};
         int n = 0;
         for (boolean v : b) if (v) n++;
         return n;
@@ -1124,7 +1124,7 @@ final class ExtrasPanel {
     private static final String[][] ITEMS = {
         {"Zoom", "2", "Features"}, {"Kill animation", "21", "Kill Animation"}, {"Shockwave", "21", "Kill Animation"}, {"Kill sound", "21", "Kill Animation"}, {"Spotify", "20", "Spotify HUD + Lyrics"}, {"Lyrics", "20", "Spotify HUD + Lyrics"},
         {"Opacity Editor", "18", "Extras"}, {"View Model", "19", "Extras"}, {"Hand position", "19", "View Model"}, {"Low Fire", "3", "Tweaks"}, {"Low Shield", "3", "Tweaks"}, {"Low Totem", "3", "Tweaks"}, {"Low Totem Pop", "17", "CPvP"}, {"Totem Pop Chams", "17", "CPvP"}, {"Pop Counter", "22", "Pop Counter"}, {"Shield Fixes", "26", "Shield Fixes"}, {"Simply No Shading", "27", "Simply No Shading"}, {"No shading", "27", "Simply No Shading"}, {"Fullbright", "28", "Fullbright"}, {"Brightness", "28", "Fullbright"}, {"Stuck shield", "26", "Shield Fixes"},
-        {"No Pumpkin overlay", "3", "Tweaks"}, {"No Vignette", "3", "Tweaks"}, {"Hide my armor", "3", "Tweaks"},
+        {"No Pumpkin overlay", "3", "Tweaks"}, {"No fire in Ego", "3", "Tweaks"}, {"No fire", "17", "CPvP"}, {"Fire", "17", "CPvP"}, {"No Vignette", "3", "Tweaks"}, {"Hide my armor", "3", "Tweaks"},
         {"Render distance", "4", "Performance"}, {"Simulation distance", "4", "Performance"}, {"VSync", "4", "Performance"}, {"Unlimited FPS", "4", "Performance"},
         {"Shadows", "4", "Performance"}, {"Particles", "4", "Performance"}, {"Clouds", "4", "Performance"}, {"Cull entities", "4", "Performance"}, {"Engine boost", "4", "Performance"},
         {"Background FPS", "4", "Performance"}, {"Particle limit", "4", "Performance"}, {"Far particles", "4", "Performance"}, {"Hide far chests", "4", "Performance"}, {"Far players simple", "4", "Performance"}, {"Dropped items", "4", "Performance"},
@@ -1564,7 +1564,7 @@ final class ExtrasPanel {
     // ================================================================ CPVP
     private int cpvpOn() {
         Config.Cpvp p = Config.get().cpvp; Config.Tweaks t = Config.get().tweaks;
-        return (t.lowTotemPop ? 1 : 0) + (p.noCrystalExpl ? 1 : 0) + (p.noTotemSnd ? 1 : 0) + (p.noCrystalSnd ? 1 : 0) + (p.noExpl ? 1 : 0) + (p.noBreakParticles ? 1 : 0);
+        return (t.lowTotemPop ? 1 : 0) + (t.lowFire || t.noFireEgo ? 1 : 0) + (p.noCrystalExpl ? 1 : 0) + (p.noTotemSnd ? 1 : 0) + (p.noCrystalSnd ? 1 : 0) + (p.noExpl ? 1 : 0) + (p.noBreakParticles ? 1 : 0);
     }
 
     private int handOn() {
@@ -1587,6 +1587,14 @@ final class ExtrasPanel {
         Ui.text("Small items, shield and item sizes in your hand: Extras > Small Handheld Items", x, y, Ui.muted()); y += 12;
         if (Ui.button("Open Small Handheld Items", x, y, w, 16, false)) { final int to = HAND; after = () -> setTab(to); }
         y += 26;
+        y = section("Fire", x, y, w);
+        t.noFireEgo = togD("No fire", "No fire on your screen in first person (Ego) - you still burn.", x, y, w, t.noFireEgo); y += 30;
+        if (!t.noFireEgo) {
+            t.lowFire = togD("Low fire", "The fire on your screen sits lower, so you see more.", x, y, w, t.lowFire); y += 30;
+            if (t.lowFire) { t.fireDrop = sl("cfd", "  Fire drop", t.fireDrop + " px", x, y, w, t.fireDrop, 1, 12); y += 28; }
+        }
+        Config.Opac o = Config.get().opac;
+        o.hideOwnFire = togD("No fire on my body", "Hides the flames on your own player in F5.", x, y, w, o.hideOwnFire); y += 34;
         y = section("Effects", x, y, w);
         return cpvpRest(p, x, y, w);
     }
@@ -2022,8 +2030,11 @@ final class ExtrasPanel {
         Ui.text("Tweaks", x, y, Ui.text());
         y += 18;
 
-        t.lowFire = tog("Low Fire (first person only)", x, y, w, t.lowFire); y += 20;
-        if (t.lowFire) { t.fireDrop = sl("fd", "  Fire drop", t.fireDrop + " px", x, y, w, t.fireDrop, 1, 12); y += 26; }
+        t.noFireEgo = tog("No fire in Ego", x, y, w, t.noFireEgo); y += 20;
+        if (!t.noFireEgo) {
+            t.lowFire = tog("Low Fire (first person only)", x, y, w, t.lowFire); y += 20;
+            if (t.lowFire) { t.fireDrop = sl("fd", "  Fire drop", t.fireDrop + " px", x, y, w, t.fireDrop, 1, 12); y += 26; }
+        }
         t.lowShield = twTog("Low Shield", x, y, w, t.lowShield); y += 20;
         if (t.lowShield) { t.shieldDrop = twSlider("sd", "  Shield drop", "", x, y, w, t.shieldDrop, 1, 10); y += 26; }
         t.lowTotem = twTog("Low Totem (offhand)", x, y, w, t.lowTotem); y += 20;
