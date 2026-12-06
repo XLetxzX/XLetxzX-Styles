@@ -1416,15 +1416,27 @@ final class ExtrasPanel {
         y += ((i + cols - 1) / cols) * cell + 8;
 
         y = section("Items and lowest durability", x, y, w);
-        ctx("dur", "Add an item...", x, y, w);
+        // the item you hold right now - also custom items of a server (they are remembered with their name)
+        net.minecraft.world.item.ItemStack held = minecraft.player == null ? net.minecraft.world.item.ItemStack.EMPTY : minecraft.player.getMainHandItem();
+        if (Ui.button("Item in hand" + (held.isEmpty() ? "" : ": " + Ui.fit(DurabilityGuard.name(held), w - 120)), x, y, w, 18, true)) {
+            if (held.isEmpty()) toast("Hold the item in your main hand first.");
+            else {
+                String k = DurabilityGuard.key(held);
+                int p = DurabilityGuard.percent(held);
+                d.items.putIfAbsent(k, 10);
+                toast(p < 0 ? "Added - but this item shows no durability, so it is never blocked."
+                    : "Added: " + DurabilityGuard.name(held) + " (" + p + "% left now)");
+            }
+        }
         y += 24;
-        String q = itemQ.trim().toLowerCase().replace(' ', '_');
-        if (!q.isEmpty() && "dur".equals(ctxId)) {
+        ctx("dur", "Search an item to add...", x, y, w);
+        y += 24;
+        String q = "dur".equals(ctxId) ? itemQ.trim().toLowerCase().replace(' ', '_') : "";
+        if (!q.isEmpty()) {
             List<String> hits = new ArrayList<>();
             for (net.minecraft.resources.Identifier id : net.minecraft.core.registries.BuiltInRegistries.ITEM.keySet()) {
                 String path = id.getPath();
-                net.minecraft.world.item.Item it = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(id);
-                if (path.contains(q) && new net.minecraft.world.item.ItemStack(it).isDamageableItem()) hits.add(path);
+                if (path.contains(q) && !path.equals("air")) hits.add(path);
             }
             java.util.Collections.sort(hits);
             int shown = 0;
@@ -1435,22 +1447,31 @@ final class ExtrasPanel {
                 if (Ui.button(has ? "Added" : "Add", x + w - 56, y + 1, 52, 18, has) && !has) { d.items.put(path, 10); itemQ = ""; }
                 y += 24;
             }
-            if (hits.isEmpty()) { Ui.text("Nothing found (only items with durability).", x, y + 2, Ui.muted()); y += 20; }
+            if (hits.isEmpty()) { Ui.text("Nothing found.", x, y + 2, Ui.muted()); y += 20; }
         } else {
             String remove = null;
-            if (d.items.isEmpty()) { Ui.text("No items yet - click one above or search.", x, y + 2, Ui.muted()); y += 20; }
+            if (d.items.isEmpty()) { Ui.text("No items yet - Item in hand, click one above or search.", x, y + 2, Ui.muted()); y += 20; }
             for (java.util.Map.Entry<String, Integer> e : d.items.entrySet()) {
                 String key = e.getKey();
-                net.minecraft.world.item.Item it = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.withDefaultNamespace(key));
-                if (it != null) Ui.g.renderItem(new net.minecraft.world.item.ItemStack(it), x + 2, y + 2);
+                int bar = key.indexOf('|');
+                String id = bar < 0 ? key : key.substring(0, bar);
+                String label = bar < 0 ? id.replace('_', ' ') : key.substring(bar + 1);
+                try {
+                    net.minecraft.world.item.Item it = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.withDefaultNamespace(id));
+                    if (it != null) Ui.g.renderItem(new net.minecraft.world.item.ItemStack(it), x + 2, y + 2);
+                } catch (Throwable ignored) {}
                 int v = e.getValue() == null ? 10 : e.getValue();
-                int nv = Ui.slider("dur_" + key, key.replace('_', ' ') + ": stop at " + v + " %", "", x + 24, y, w - 24 - 40, v, 1, 50);
+                int nv = Ui.slider("dur_" + key, Ui.fit(label, w - 150) + ": stop at " + v + " %", "", x + 24, y, w - 24 - 40, v, 1, 50);
                 e.setValue(nv);
                 if (Ui.button("X", x + w - 36, y + 1, 36, 18, false)) remove = key;
                 y += 28;
             }
             if (remove != null) d.items.remove(remove);
         }
+        Ui.text("Items from \"Item in hand\" with their own name only count for that exact item.", x, y, Ui.muted());
+        y += 12;
+        Ui.text("Server items without normal durability: read from \"Durability: x / y\" in their text.", x, y, Ui.muted());
+        y += 12;
         y += 6;
         Ui.text("Example: 10 % = the item stops working when only 10 % durability is left.", x, y, Ui.muted());
         return y + 24;
