@@ -105,6 +105,8 @@ public class XLetxzXStyles implements ClientModInitializer {
             try { if (!overlay) onChat(msg.getString()); } catch (Throwable ignored) {}
         });
         ClientTickEvents.END_CLIENT_TICK.register(XLetxzXStyles::tick);
+        // Cosmetics: 3D hats, wings, shoulder animals ... on your own player
+        try { registerCosmeticLayer(); } catch (Throwable t) { System.out.println("[XLetxzX] cosmetics layer not available: " + t); }
         // save everything once more when the game closes, so nothing you changed is lost
         net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_STOPPING.register(client -> {
             try { Config.save(); System.out.println("[XLetxzX] settings saved on exit - " + Config.handInfo()); } catch (Throwable ignored) {}        });
@@ -116,6 +118,17 @@ public class XLetxzXStyles implements ClientModInitializer {
             .register((ctx, state) -> BlockHighlight.render(ctx, state));
         net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents.AFTER_ENTITIES
             .register(ctx -> { try { PopChams.render(ctx); } catch (Throwable ignored) {} });
+    }
+
+    /** Cosmetics: 3D hats, wings, shoulder animals ... drawn on your own player. */
+    private static void registerCosmeticLayer() {
+        net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback.EVENT.register((type, renderer, helper, ctx) -> {
+            if (renderer instanceof net.minecraft.client.renderer.entity.player.AvatarRenderer<?> ar) {
+                @SuppressWarnings({"unchecked", "rawtypes"})
+                net.minecraft.client.renderer.entity.RenderLayerParent<net.minecraft.client.renderer.entity.state.AvatarRenderState, net.minecraft.client.model.player.PlayerModel> p = (net.minecraft.client.renderer.entity.RenderLayerParent) ar;
+                helper.register(new CosmeticLayer(p));
+            }
+        });
     }
 
     private static void tick(Minecraft mc) {

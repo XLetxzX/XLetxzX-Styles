@@ -113,30 +113,45 @@ public final class Cosmetics {
     private static boolean scanned;
     private static final Map<String, int[]> PIC_PIX = new HashMap<>();   // file -> argb pixels (w,h first)
 
+    /** Folder for pictures AND 3D models (Blockbench .bbmodel / .json) for every cosmetic. */
+    static Path folder3d() { return FabricLoader.getInstance().getGameDir().resolve("XLetxzX Cosmetics"); }
+
     static void rescan() {
         scanned = true;
         List<Pic> out = new ArrayList<>();
         PIC_PIX.clear();
-        try {
-            Path dir = folder();
-            Files.createDirectories(dir);
-            try (var s = Files.list(dir)) {
-                for (Path p : s.sorted().toList()) {
-                    String n = p.getFileName().toString(), l = n.toLowerCase();
-                    if (!(l.endsWith(".png") || l.endsWith(".jpg") || l.endsWith(".jpeg") || l.endsWith(".bmp") || l.endsWith(".gif"))) continue;
-                    int[] px = load(p);
-                    if (px == null) continue;
-                    PIC_PIX.put(n, px);
-                    int[] t = new int[160];
-                    for (int v = 0; v < 16; v++) for (int u = 0; u < 10; u++) t[v * 10 + u] = samplePic(px, (u + 0.5f) / 10f, (v + 0.5f) / 16f);
-                    out.add(new Pic(n, t));
-                    if (out.size() >= 60) break;
+        for (Path dir : new Path[]{folder3d(), folder()}) {
+            try {
+                Files.createDirectories(dir);
+                try (var s = Files.list(dir)) {
+                    for (Path p : s.sorted().toList()) {
+                        String n = p.getFileName().toString(), l = n.toLowerCase();
+                        if (!(l.endsWith(".png") || l.endsWith(".jpg") || l.endsWith(".jpeg") || l.endsWith(".bmp") || l.endsWith(".gif"))) continue;
+                        if (PIC_PIX.containsKey(n)) continue;
+                        // a picture next to a .json model with the same name is that model's texture, not a picture to pick
+                        String base = n.substring(0, n.lastIndexOf('.'));
+                        if (Files.exists(dir.resolve(base + ".json"))) continue;
+                        int[] px = load(p);
+                        if (px == null) continue;
+                        PIC_PIX.put(n, px);
+                        int[] t = new int[160];
+                        for (int v = 0; v < 16; v++) for (int u = 0; u < 10; u++) t[v * 10 + u] = samplePic(px, (u + 0.5f) / 10f, (v + 0.5f) / 16f);
+                        out.add(new Pic(n, t));
+                        if (out.size() >= 80) break;
+                    }
                 }
-            }
-        } catch (Throwable ignored) {}
+            } catch (Throwable ignored) {}
+        }
         pics = out;
         dirty = true;
+        Cosmetics3D.reload();
     }
+
+    /** Pixels {w, h, argb...} of a picture from the folders, or null. */
+    static int[] picPixels(String file) { pics(); return PIC_PIX.get(file); }
+
+    /** Loads any picture file as {w, h, argb...}. */
+    static int[] loadFile(Path p) { return load(p); }
 
     static List<Pic> pics() { if (!scanned) rescan(); return pics; }
 
@@ -208,7 +223,8 @@ public final class Cosmetics {
         } else if (want.startsWith("file:")) {
             pics();
             int[] px = PIC_PIX.get(want.substring(5));
-            if (px != null) { s = (fu, fv) -> samplePic(px, fu, fv); k = 8; }
+            // as sharp as the picture allows (up to 16x the normal cape = 160 x 256 pixels on the back)
+            if (px != null) { s = (fu, fv) -> samplePic(px, fu, fv); k = Math.max(4, Math.min(16, Math.min(px[0] / 10, px[1] / 16))); }
         }
         if (s == null) return;
         try {

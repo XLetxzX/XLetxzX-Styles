@@ -207,6 +207,24 @@ public class Config {
         public List<String> pets = new ArrayList<>();  // entity ids, up to 3
         public boolean babies = true;                  // pets as cute babies (when the animal has one)
         public int petDist = 2;                        // blocks behind you
+        /** 3D cosmetics per place (hat, face, above, back, body): "gen:<key>" built-in or "model:<file>" imported. */
+        public java.util.Map<String, String> slot = new java.util.HashMap<>();
+        /** Own picture per place ("" = the normal colours). The cosmetic gets the picture as its look. */
+        public java.util.Map<String, String> slotPic = new java.util.HashMap<>();
+        public java.util.Map<String, Integer> slotScale = new java.util.HashMap<>();  // percent
+        public java.util.Map<String, Integer> slotY = new java.util.HashMap<>();      // pixels up/down
+        public java.util.Map<String, Integer> slotTurn = new java.util.HashMap<>();   // 0/90/180/270 degrees
+        public boolean hideUnderHelmet = true;
+        public boolean animate = true;
+        void fix() {
+            if (pets == null) pets = new ArrayList<>();
+            if (slot == null) slot = new java.util.HashMap<>(); else slot = new java.util.HashMap<>(slot);
+            if (slotPic == null) slotPic = new java.util.HashMap<>(); else slotPic = new java.util.HashMap<>(slotPic);
+            if (slotScale == null) slotScale = new java.util.HashMap<>(); else slotScale = new java.util.HashMap<>(slotScale);
+            if (slotY == null) slotY = new java.util.HashMap<>(); else slotY = new java.util.HashMap<>(slotY);
+            if (slotTurn == null) slotTurn = new java.util.HashMap<>(); else slotTurn = new java.util.HashMap<>(slotTurn);
+            if (cape == null) cape = "";
+        }
     }
     public Cosmetics cos = new Cosmetics();
 
@@ -394,6 +412,14 @@ public class Config {
         public boolean rainbow = false, pulse = false, all = true, outline = false, poof = true;
         public int power = 100;
         public Map<String, Boolean> items = new LinkedHashMap<>();
+        /** What glows: 0 every item, 1 only your list, 2 groups below (+ your list); -1 = not set yet (old settings). */
+        public int what = -1;
+        public boolean gValuable = true, gPvp = true, gEnchanted = true, gRare = true, gOres = false, gFood = false, xp = false;
+        /** Colour: 0 one colour, 1 rainbow, 2 like the item name (rarity), 3 one colour per group; -1 = not set yet. */
+        public int colorMode = -1;
+        /** Effects around the item. */
+        public boolean haze = true, sparkles = false, ring = false, beam = false, walls = false;
+        public int range = 40, size = 100, pulseSpeed = 50;
         public Glow() {
             items.put("totem_of_undying", true); items.put("golden_apple", true); items.put("enchanted_golden_apple", true);
         }
@@ -643,6 +669,7 @@ public class Config {
         if (parts == null) parts = new Parts();
         if (armorHud == null) armorHud = new ArmorHud();
         if (cos == null) cos = new Cosmetics();
+        cos.fix();
         if (cos.cape == null) cos.cape = "";
         if (cos.pets == null) cos.pets = new ArrayList<>();
         if (chatKeys == null) chatKeys = new ChatKeys();
@@ -702,6 +729,10 @@ public class Config {
         for (int i = 0; i < 3; i++) if (cpvp.shieldViews[i] == null) cpvp.shieldViews[i] = new ShieldView();
         if (glow == null) glow = new Glow();
         if (glow.items == null) glow.items = new LinkedHashMap<>();
+        if (glow.what < 0) glow.what = glow.all ? 0 : 1;              // old "Glow every item" switch
+        if (glow.colorMode < 0) glow.colorMode = glow.rainbow ? 1 : 0; // old "Rainbow glow" switch
+        if (glow.range < 8) glow.range = 40;
+        if (glow.size < 25) glow.size = 100;
         if (editPack == null) editPack = "";
         if (installedPacks == null) installedPacks = new ArrayList<>();
         if (mix == null) mix = new LinkedHashMap<>();

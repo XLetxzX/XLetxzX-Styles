@@ -134,6 +134,9 @@ public final class Bridge {
     public static int[] extrasSearchRect(int x, int y) { return new int[]{x + 6, y + 32, ExtrasPanel.SIDE - 12, 16}; }
     public static void setExtrasQuery(String q) { ExtrasPanel.query = q == null ? "" : q; }
     public static String extrasQuery() { return ExtrasPanel.query; }
+    /** Chat Hotkeys: a key is being chosen - the menu sends every key here instead of typing it into the search. */
+    public static boolean extrasKeyCapture() { return ExtrasPanel.keyCapture(); }
+    public static void extrasCaptureKey(int key) { ExtrasPanel.captureKey(key); }
 
     public static int[] extrasCtx() { return ExtrasPanel.ctxOn ? new int[]{ExtrasPanel.ctxX, ExtrasPanel.ctxY, ExtrasPanel.ctxW} : null; }
     public static String extrasCtxId() { return ExtrasPanel.ctxId; }
