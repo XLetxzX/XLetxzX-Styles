@@ -3476,6 +3476,8 @@ public class MenuScreen extends Screen {
             String[] log = {
                 "v" + VERSION + " - XLetxzX Styles",
                 "* Version 1.5",
+                "+ Extras > Armor HUD: own page - glint on/off, armor trims on/off, side by side, durability as number / percent / bar / nothing, each piece shown or hidden with its own colour",
+                "+ Extras > Glow Items: own page (Armor HUD and Glow Items are no longer in the HUD Modules list)",
                 "+ Tweaks: No fire in Ego - no fire on your screen in first person (you still burn)",
                 "+ CPvP: new Fire section - No fire, Low fire (with fire drop) and No fire on my body",
                 "! New Discord link: discord.gg/kwnCPZ4YKe (menu button, Discord status button and mod info)",
