@@ -264,7 +264,7 @@ Vanilla|Vanilla|Vanilla|Vanilla|Vanilla|Vanilla|Ванильный
 Default|Standard|Predeterminado|Domyślne|Par défaut|Predefinito|По умолчанию
 Texture Packs|Texturpakete|Paquetes de texturas|Paczki tekstur|Packs de textures|Pacchetti texture|Паки текстур
 Texture packs|Texturpakete|Paquetes de texturas|Paczki tekstur|Packs de textures|Pacchetti texture|Паки текстур
-Your TxT setup|Dein TxT-Setup|Tu configuración TxT|Twój zestaw TxT|Ta config TxT|La tua configurazione TxT|Ваша настройка TxT
+Your TXT setup|Dein TXT-Setup|Tu configuración TXT|Twój zestaw TXT|Ta config TXT|La tua configurazione TXT|Ваша настройка TXT
 Pixel Editor|Pixel-Editor|Editor de píxeles|Edytor pikseli|Éditeur de pixels|Editor di pixel|Пиксельный редактор
 Pixel editor|Pixel-Editor|Editor de píxeles|Edytor pikseli|Éditeur de pixels|Editor di pixel|Пиксельный редактор
 Make editable copy|Bearbeitbare Kopie erstellen|Crear copia editable|Utwórz edytowalną kopię|Créer une copie modifiable|Crea copia modificabile|Создать редактируемую копию

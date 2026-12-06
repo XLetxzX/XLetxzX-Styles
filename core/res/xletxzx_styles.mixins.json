@@ -3,6 +3,6 @@
   "minVersion": "0.8",
   "package": "de.xletxzx.styles.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["EntityCullMixin", "AnimMixin", "FireMixin", "SelfStateMixin", "ArmorMixin", "ContainerScreenAccess", "ShieldMixin", "ItemPhysMixin", "GameRendererAccess", "ParticleMixin", "SoundMixin", "GlowMixin", "HandScaleMixin", "BlockParticleMixin", "ThirdItemMixin", "ItemStateScaleMixin", "GuiOpacityMixin", "LayerAlphaMixin", "OwnFireMixin"],
+  "client": ["EntityCullMixin", "AnimMixin", "FireMixin", "SelfStateMixin", "ArmorMixin", "ContainerScreenAccess", "ShieldMixin", "ItemPhysMixin", "GameRendererAccess", "ParticleMixin", "SoundMixin", "GlowMixin", "HandScaleMixin", "BlockParticleMixin", "ThirdItemMixin", "ItemStateScaleMixin", "GuiOpacityMixin", "LayerAlphaMixin", "OwnFireMixin", "ViewModelMixin", "TabIconMixin", "PopEventMixin", "ShieldSyncMixin", "RenderWindowMixin", "WorldMatrixMixin", "LightMixin", "NoShadeMixin", "ScreenBgMixin", "BgFpsMixin", "ParticleAccess", "ParticleCapMixin", "BlockEntityCullMixin", "LayerLodMixin", "SidebarMixin", "NameBgMixin", "NameBgStorageMixin", "DurabilityMixin"],
   "injectors": { "defaultRequire": 0 }
 }
