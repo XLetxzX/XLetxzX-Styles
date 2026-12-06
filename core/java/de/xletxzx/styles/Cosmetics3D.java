@@ -40,8 +40,9 @@ public final class Cosmetics3D {
     // anchor point of each place (model pixels; y goes DOWN, -z is the front)
     static float[] anchor(String slot) {
         switch (slot) {
-            case "shoulderL": return new float[]{6, 0, 0.5f};
-            case "shoulderR": return new float[]{-6, 0, 0.5f};
+            // on top of the arm (arms are x 4..8, top at y 0); a little higher so the sleeve does not cut the feet
+            case "shoulderL": return new float[]{6, -0.4f, 0.3f};
+            case "shoulderR": return new float[]{-6, -0.4f, 0.3f};
             case "face": return new float[]{0, -4, -4.3f};
             case "above": return new float[]{0, -11, 0};
             case "back": return new float[]{0, 5, 2.1f};
@@ -502,6 +503,9 @@ public final class Cosmetics3D {
                 case "body": rz = s.maxZ; break;
                 default: break;
             }
+        } else if (kind(slot).equals("shoulder") || slot.equals("above")) {
+            // shoulder animals and "above head" things are built around their own (0,0,0): move that point to the place
+            rx = 0; ry = 0; rz = 0;
         } else { rx = a[0]; ry = a[1]; rz = a[2]; }
         float k = fit * scale;
         ps.translate(a[0] / 16f, (a[1] - up) / 16f, a[2] / 16f);
