@@ -996,7 +996,7 @@ public class MenuScreen extends Screen {
                 extrasSearch.setChangedListener(t -> Core.call("setExtrasQuery", t));
                 addDrawableChild(extrasSearch);
                 extrasCtx = new TextFieldWidget(textRenderer, r[0], r[1], 100, 16, lit("Input"));
-                extrasCtx.setMaxLength(32);
+                extrasCtx.setMaxLength(256);   // chat hotkeys can be long commands
                 extrasCtx.setVisible(false);
                 extrasCtx.setChangedListener(t -> Core.call("setExtrasCtxText", t));
                 addDrawableChild(extrasCtx);
@@ -3476,6 +3476,9 @@ public class MenuScreen extends Screen {
             String[] log = {
                 "v" + VERSION + " - XLetxzX Styles",
                 "* Version 1.5",
+                "+ Extras > Chat Hotkeys: up to 10 keys that send a message or command (e.g. Z = /rtp) - Mode Send (at once) or Type (chat opens with the text)",
+                "! Mod icon: head is 8x8 now (was 9x9) - in name tags, the tab list and server name tags",
+                "+ Lyrics: Words per second - Auto (fits the song) or a fixed 1 to 10 words per second",
                 "+ Presets: All Presets button - copies your whole setup of the mod (everything except the TXT textures) as one code",
                 "! Kill Animation + kill sound only when somebody really dies: no more for normal chat messages with \"by\" / \"von\" / \"gewonnen\", ender pearls, players who just walk away or vanish with hearts left, or when the player is still standing there alive",
                 "+ TXT: Fire is now also in Crystal PvP and in the Crystal (Vanilla) kit",
