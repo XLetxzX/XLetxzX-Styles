@@ -3476,6 +3476,7 @@ public class MenuScreen extends Screen {
             String[] log = {
                 "v" + VERSION + " - XLetxzX Styles",
                 "* Version 1.5",
+                "+ Extras > Cosmetics: 34 capes, your own pictures as capes (folder \"XLetxzX Capes\") and up to 3 pets that follow you - only you can see them",
                 "+ Extras > Chat Hotkeys: up to 10 keys that send a message or command (e.g. Z = /rtp) - Mode Send (at once) or Type (chat opens with the text)",
                 "! Mod icon: head is 8x8 now (was 9x9) - in name tags, the tab list and server name tags",
                 "+ Lyrics: Words per second - Auto (fits the song) or a fixed 1 to 10 words per second",
