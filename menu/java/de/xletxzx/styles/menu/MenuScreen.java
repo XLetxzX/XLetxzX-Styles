@@ -3476,6 +3476,7 @@ public class MenuScreen extends Screen {
             String[] log = {
                 "v" + VERSION + " - XLetxzX Styles",
                 "* Version 1.5",
+                "! Cosmetics: shoulder animals now sit on the left / right shoulder and halo, star, cloud ... float above the head (both were stuck in the middle)",
                 "+ Armor HUD: warning at the top right when a piece is almost broken (which piece + durability left) with a quiet warning sound",
                 "! Pets: animals that walk stay on the ground when you fly up (only flying pets follow you into the air)",
                 "+ Glow Items: choose what glows (every item, your list or groups: valuable, PvP, enchanted, rare, ores, food, XP orbs) and how (haze, sparkles, turning ring, light beam, outline)",
