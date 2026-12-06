@@ -167,9 +167,9 @@ final class PacksPanel {
     }
 
     static final Cat[] PVP = {
-        new Cat("Crystal PvP", "Crystals, obsidian, anchors, explosions and more", Items.END_CRYSTAL,
+        new Cat("Crystal PvP", "Crystals, obsidian, anchors, explosions, fire and more", Items.END_CRYSTAL,
             "crystal", "obsidian", "crying_obsidian", "anchor", "glowstone", "bedrock", "cobweb",
-            "explosion", "hit_particles", "crystal_beam", "totem", "gapple", "pearl", "xp"),
+            "explosion", "fire", "hit_particles", "crystal_beam", "totem", "gapple", "pearl", "xp"),
         new Cat("Totems & items", "Totems, gapples, pearls, potions and food", Items.TOTEM_OF_UNDYING,
             "totem", "gapple", "pearl", "xp", "potion", "wind_charge", "firework", "steak", "golden_carrot"),
         new Cat("Spear PvP", "Spears, mace, axes, wind charges and shields", Items.NETHERITE_SPEAR,
@@ -196,7 +196,7 @@ final class PacksPanel {
     /** Every PvP kit: all textures you see while playing that kit. */
     static final Cat[] KITS = {
         new Cat("Crystal (Vanilla)", "Crystals, obsidian, anchors, totems and netherite", Items.END_CRYSTAL,
-            "crystal", "obsidian", "anchor", "glowstone", "totem", "gapple", "pearl", "xp", "netherite_armor", "netherite_sword", "explosion", "crystal_beam", "hit_particles"),
+            "crystal", "obsidian", "anchor", "glowstone", "totem", "gapple", "pearl", "xp", "netherite_armor", "netherite_sword", "explosion", "fire", "crystal_beam", "hit_particles"),
         new Cat("Sword", "Diamond sword and armour", Items.DIAMOND_SWORD,
             "diamond_sword", "diamond_armor", "hit_particles"),
         new Cat("Axe", "Axe, sword, shield, bow and crossbow", Items.DIAMOND_AXE,

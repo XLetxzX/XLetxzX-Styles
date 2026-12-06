@@ -100,7 +100,7 @@ public final class KillFx {
     /** True when this entity popped a totem in the last 2 seconds. */
     static boolean poppedRecently(int id) {
         long[] t = POPPED.get(id);
-        return t != null && System.currentTimeMillis() - t[0] < 2000;
+        return t != null && System.currentTimeMillis() - t[0] < 3000;
     }
 
     /** True when a totem was popped right at this spot in the last 2 seconds. */

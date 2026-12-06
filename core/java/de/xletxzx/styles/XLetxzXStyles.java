@@ -260,6 +260,15 @@ public class XLetxzXStyles implements ClientModInitializer {
         PENDING.add(new double[]{lastPos[0], lastPos[1], lastPos[2], lastPos[3], now});
     }
 
+    /** A player near this spot (you too) popped a totem just now and is still alive: that was a pop, no death. */
+    private static boolean popAround(Minecraft mc, double[] p) {
+        for (net.minecraft.world.entity.player.Player pl : mc.level.players()) {
+            if (KillFx.poppedRecently(pl.getId()) && pl.isAlive() && !pl.isDeadOrDying() && pl.getHealth() > 0f
+                    && pl.distanceToSqr(p[0], p[1], p[2]) < 10 * 10) return true;
+        }
+        return false;
+    }
+
     /** Deaths right where a totem was popped: checked again after a moment. */
     private static final java.util.List<double[]> PENDING = new java.util.ArrayList<>();
 
@@ -271,21 +280,13 @@ public class XLetxzXStyles implements ClientModInitializer {
         while (it.hasNext()) {
             double[] p = it.next();
             if (now - (long) p[4] < 300) continue;   // the totem signal may come a moment after the hit
-            boolean pop = KillFx.popNear(p[0], p[1], p[2]);
+            boolean pop = KillFx.popNear(p[0], p[1], p[2]) || popAround(mc, p);
             if (pop && now - (long) p[4] < 700) continue;   // after a pop: wait a bit longer, then look who is alive
             it.remove();
-            if (!pop) {
-                System.out.println("[XLetxzX] kill detected - playing " + KillFx.ANIMS[Math.max(0, Math.min(KillFx.ANIMS.length - 1, Config.get().kill.anim))]);
-                KillFx.playAt(mc, p[0], p[1], p[2], p[3]);
-                continue;
-            }
-            boolean survived = false;
-            for (net.minecraft.world.entity.player.Player pl : mc.level.players()) {
-                if (KillFx.poppedRecently(pl.getId()) && pl.isAlive() && !pl.isDeadOrDying() && pl.getHealth() > 0f
-                        && pl.distanceToSqr(p[0], p[1], p[2]) < 8 * 8) { survived = true; break; }
-            }
-            if (survived) { System.out.println("[XLetxzX] totem pop - no kill animation"); continue; }
-            System.out.println("[XLetxzX] kill detected after a pop - playing");
+            // a totem pop is never a kill: a player (or you) near the spot who popped and is still alive -> no animation
+            // (the totem pop sound is played by itself, it is not touched here)
+            if (popAround(mc, p)) { System.out.println("[XLetxzX] totem pop - no kill animation"); continue; }
+            System.out.println("[XLetxzX] kill detected - playing " + KillFx.ANIMS[Math.max(0, Math.min(KillFx.ANIMS.length - 1, Config.get().kill.anim))]);
             KillFx.playAt(mc, p[0], p[1], p[2], p[3]);
         }
     }
@@ -402,6 +403,8 @@ public class XLetxzXStyles implements ClientModInitializer {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
         String t = text.toLowerCase(java.util.Locale.ROOT);
+        // "XY popped a totem by ...", "XY hat ein Totem verbraucht": a totem pop is never a kill
+        if (t.contains("totem") || t.contains(" pop") || t.contains("popped")) return;
         String me = mc.player.getName().getString().toLowerCase(java.util.Locale.ROOT);
         // "Any death": every death message about a player near you (not normal chat lines)
         Config.Kill kk = Config.get().kill;
