@@ -1,0 +1,9 @@
+﻿Fonts in this folder and their licenses (all free to use and to pass on):
+
+SIL Open Font License 1.1 (see OFL.txt):
+  Poppins, Fira Sans, Comic Relief, Anonymous Pro, Anton, Archivo Black, Crimson Text,
+  Fira Code (c) The Fira Code Project Authors, JetBrains Mono (c) The JetBrains Mono Project Authors,
+  Inter Tight (c) The Inter Project Authors
+
+Apache License 2.0 (see APACHE-2.0.txt):
+  Roboto (c) Google, Droid Sans / Droid Serif (c) Google Corporation
