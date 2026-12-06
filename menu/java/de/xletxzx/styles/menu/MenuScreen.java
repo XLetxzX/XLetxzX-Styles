@@ -3476,6 +3476,7 @@ public class MenuScreen extends Screen {
             String[] log = {
                 "v" + VERSION + " - XLetxzX Styles",
                 "* Version 1.5",
+                "! Kill Animation + kill sound only when somebody really dies: no more for normal chat messages with \"by\" / \"von\" / \"gewonnen\", ender pearls, players who just walk away or vanish with hearts left, or when the player is still standing there alive",
                 "+ TXT: Fire is now also in Crystal PvP and in the Crystal (Vanilla) kit",
                 "! Kill Animation: a totem pop never plays the kill animation any more (also after pop messages in the chat or a pop a bit away from the spot) - the totem pop sound stays",
                 "! Durability Guard: choosing items works again; search shows every item",
