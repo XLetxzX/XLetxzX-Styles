@@ -1,6 +1,6 @@
 # XLetxzX Styles 1.0 (Minecraft 1.21.11 / Fabric)
 
-One mod file: `XLetxzX-Styles-1.0-1.21.11.jar` (needs Fabric API).
+One mod file: `XLetxzX-Styles-1.5-1.21.11.jar` (needs Fabric API).
 Menu key: Right Shift, zoom: C (change both under Options > Controls > Key Binds > XLetxzX Styles).
 
 ## Parts
@@ -10,7 +10,7 @@ Menu key: Right Shift, zoom: C (change both under Options > Controls > Key Binds
 
 ## Build
 Double click `BUILD.bat` (one folder up), or run `gradlew mergeJars`.
-Result: `build/libs/XLetxzX-Styles-1.0-1.21.11.jar`.
+Result: `build/libs/XLetxzX-Styles-1.5-1.21.11.jar`.
 
 
 ## License

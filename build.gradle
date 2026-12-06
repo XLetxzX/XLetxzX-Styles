@@ -1,5 +1,5 @@
 // XLetxzX Styles: two parts (core = Mojang names, menu = Yarn names) merged into ONE mod jar.
-// Build: gradlew mergeJars  ->  build/libs/XLetxzX-Styles-1.0-1.21.11.jar
+// Build: gradlew mergeJars  ->  build/libs/XLetxzX-Styles-1.5-1.21.11.jar
 plugins {
     id 'fabric-loom' version '1.14-SNAPSHOT' apply false
 }
@@ -14,10 +14,10 @@ String newest(String url, String prefix, String suffix, String fallback) {
     return fallback
 }
 
-ext.fabricApi = newest('https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml',
-        '', '+' + project.minecraft_version, project.fabric_version)
-ext.yarn = newest('https://maven.fabricmc.net/net/fabricmc/yarn/maven-metadata.xml',
-        project.minecraft_version + '+build.', '', project.yarn_mappings)
+// fixed versions: a brand-new Fabric API release can be listed before all its files are online,
+// which broke the build (2026-12-04). Change these two lines to update on purpose.
+ext.fabricApi = '0.141.6+1.21.11'
+ext.yarn = '1.21.11+build.6'
 println 'Fabric API: ' + ext.fabricApi + '   Yarn: ' + ext.yarn
 
 subprojects {
