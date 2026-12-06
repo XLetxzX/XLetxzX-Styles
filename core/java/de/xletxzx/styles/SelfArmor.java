@@ -14,6 +14,8 @@ public final class SelfArmor {
         if (mine) MINE.add(state); else MINE.remove(state);
     }
 
+    public static boolean isMine(Object state) { return MINE.contains(state); }
+
     public static boolean hide(Object state) {
         return Config.get().fx.hideMyArmor && MINE.contains(state);
     }

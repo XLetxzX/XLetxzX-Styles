@@ -21,7 +21,46 @@ final class Crosshair {
             if (mc.options.hideGui || !mc.options.getCameraType().isFirstPerson()
                 || mc.screen != null && !(mc.screen instanceof HudEditorScreen)) return;
             draw(ctx, c);
+            if (c.cooldown) cooldownBar(ctx, mc);
         });
+    }
+
+    /**
+     * With the normal Minecraft crosshair the same switch turns Minecraft's own attack indicator
+     * (Options > Accessibility) on or off.
+     */
+    static void syncVanillaIndicator() {
+        try {
+            Minecraft mc = Minecraft.getInstance();
+            var opt = mc.options.attackIndicator();
+            boolean on = Config.get().cross.cooldown;
+            if (on && opt.get() == net.minecraft.client.AttackIndicatorStatus.OFF) opt.set(net.minecraft.client.AttackIndicatorStatus.CROSSHAIR);
+            if (!on && opt.get() == net.minecraft.client.AttackIndicatorStatus.CROSSHAIR) opt.set(net.minecraft.client.AttackIndicatorStatus.OFF);
+            mc.options.save();
+        } catch (Throwable ignored) {}
+    }
+
+    private static final net.minecraft.resources.Identifier BAR_FULL = net.minecraft.resources.Identifier.withDefaultNamespace("hud/crosshair_attack_indicator_full");
+    private static final net.minecraft.resources.Identifier BAR_BG = net.minecraft.resources.Identifier.withDefaultNamespace("hud/crosshair_attack_indicator_background");
+    private static final net.minecraft.resources.Identifier BAR_PROGRESS = net.minecraft.resources.Identifier.withDefaultNamespace("hud/crosshair_attack_indicator_progress");
+
+    /** Same bar as Minecraft draws under its crosshair, for the custom crosshair. */
+    private static void cooldownBar(GuiGraphics g, Minecraft mc) {
+        if (mc.player == null) return;
+        float f = mc.player.getAttackStrengthScale(0.0F);
+        int x = g.guiWidth() / 2 - 8, y = g.guiHeight() / 2 - 7 + 16;
+        boolean full = false;
+        if (mc.crosshairPickEntity instanceof net.minecraft.world.entity.LivingEntity && f >= 1.0F) {
+            full = mc.player.getCurrentItemAttackStrengthDelay() > 5.0F && mc.crosshairPickEntity.isAlive();
+        }
+        var pipe = net.minecraft.client.renderer.RenderPipelines.CROSSHAIR;
+        if (full) {
+            g.blitSprite(pipe, BAR_FULL, x, y, 16, 16);
+        } else if (f < 1.0F) {
+            int w = (int) (f * 17.0F);
+            g.blitSprite(pipe, BAR_BG, x, y, 16, 4);
+            g.blitSprite(pipe, BAR_PROGRESS, 16, 4, 0, 0, x, y, w, 4);
+        }
     }
 
     private static void draw(GuiGraphics g, Config.Cross c) {

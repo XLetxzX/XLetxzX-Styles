@@ -75,6 +75,10 @@ final class PacksPanel {
         t("pearl", "Pearl", Items.ENDER_PEARL, "item/ender_pearl");
         t("xp", "XP Bottle", Items.EXPERIENCE_BOTTLE, "item/experience_bottle");
         t("glint", "Glint", Items.ENCHANTED_BOOK, "misc/enchanted_glint_item", "misc/enchanted_glint_armor");
+        // the three glints of a texture pack, each on its own
+        t("glint_item", "Item Glint", Items.ENCHANTED_BOOK, "misc/enchanted_glint_item");
+        t("glint_armor", "Armor Glint", Items.NETHERITE_CHESTPLATE, "misc/enchanted_glint_armor");
+        t("glint_entity", "Entity Glint", Items.TRIDENT, "misc/enchanted_glint_entity");
         t("cobweb", "Cobweb", Items.COBWEB, "block/cobweb");
         t("ender_chest", "Ender Chest", Items.ENDER_CHEST, "entity/chest/ender");
         t("shulker", "Shulker", Items.SHULKER_BOX, "block/shulker_box", "entity/shulker/shulker");
@@ -156,6 +160,10 @@ final class PacksPanel {
         cube("iron_block");
         t("ice", "Ice", Items.PACKED_ICE, "block/packed_ice");
         cube("ice");
+        // for the kits (UHC ...)
+        t("water_bucket", "Water Bucket", Items.WATER_BUCKET, "item/water_bucket");
+        t("lava_bucket", "Lava Bucket", Items.LAVA_BUCKET, "item/lava_bucket");
+        t("fishing_rod", "Fishing Rod", Items.FISHING_ROD, "item/fishing_rod", "item/fishing_rod_cast");
     }
 
     static final Cat[] PVP = {
@@ -169,19 +177,47 @@ final class PacksPanel {
         new Cat("Swords & axes", "Swords, axes and the mace", Items.NETHERITE_SWORD,
             "netherite_sword", "diamond_sword", "netherite_axe", "diamond_axe", "mace"),
         new Cat("Armor", "Netherite, diamond, elytra, shield and glint", Items.NETHERITE_CHESTPLATE,
-            "netherite_armor", "diamond_armor", "elytra", "shield", "glint"),
+            "netherite_armor", "diamond_armor", "elytra", "shield", "glint_item", "glint_armor"),
         new Cat("Bows", "Bow, crossbow and arrows", Items.BOW,
             "bow", "crossbow", "arrow"),
         new Cat("Cart PvP", "TNT carts, rails and fire", Items.TNT_MINECART,
             "tnt_cart", "tnt", "rail", "activator_rail", "flint", "fire"),
     };
     static final Cat[] ALL = {
+        new Cat("Glints", "Item glint, armor glint and entity glint", Items.ENCHANTED_BOOK,
+            "glint_item", "glint_armor", "glint_entity"),
         new Cat("Chests & shulkers", "Ender chest and shulker boxes", Items.ENDER_CHEST,
             "ender_chest", "shulker"),
         new Cat("HUD & screen", "Hearts, hunger, hotbar, inventory and crosshair", Items.FILLED_MAP,
             "hearts", "hunger", "armor_bar", "hotbar", "inventory", "crosshair", "xp_bar", "buttons", "air", "jump_bar", "effects", "boss_bar", "crafting", "furnace", "anvil", "enchanting"),
         new Cat("Blocks", "Grass, bedrock, stone, blackstone and more", Items.GRASS_BLOCK,
             "grass", "dirt", "stone", "cobblestone", "bedrock", "blackstone", "deepslate", "netherrack", "end_stone", "sand", "gravel", "oak_planks", "netherite_block", "diamond_block", "gold_block", "iron_block", "ice"),
+    };
+    /** Every PvP kit: all textures you see while playing that kit. */
+    static final Cat[] KITS = {
+        new Cat("Crystal (Vanilla)", "Crystals, obsidian, anchors, totems and netherite", Items.END_CRYSTAL,
+            "crystal", "obsidian", "anchor", "glowstone", "totem", "gapple", "pearl", "xp", "netherite_armor", "netherite_sword", "explosion", "crystal_beam", "hit_particles"),
+        new Cat("Sword", "Diamond sword and armour", Items.DIAMOND_SWORD,
+            "diamond_sword", "diamond_armor", "hit_particles"),
+        new Cat("Axe", "Axe, sword, shield, bow and crossbow", Items.DIAMOND_AXE,
+            "diamond_axe", "diamond_sword", "shield", "bow", "crossbow", "arrow", "diamond_armor", "hit_particles"),
+        new Cat("UHC", "Sword, axe, bows, buckets, rod, gapples and blocks", Items.LAVA_BUCKET,
+            "diamond_sword", "diamond_axe", "bow", "crossbow", "arrow", "shield", "water_bucket", "lava_bucket", "fishing_rod",
+            "gapple", "cobweb", "cobblestone", "oak_planks", "diamond_armor"),
+        new Cat("Pot", "Diamond gear, splash potions and food", Items.SPLASH_POTION,
+            "diamond_sword", "diamond_armor", "potion", "steak", "golden_carrot", "pearl"),
+        new Cat("NethOP", "Netherite gear, potions, totems and gapples", Items.NETHERITE_SWORD,
+            "netherite_sword", "netherite_armor", "potion", "totem", "gapple", "pearl", "xp", "golden_carrot"),
+        new Cat("SMP", "Netherite gear, shield, totems, pearls and cobwebs", Items.NETHERITE_CHESTPLATE,
+            "netherite_sword", "netherite_axe", "netherite_armor", "shield", "totem", "gapple", "pearl", "xp", "potion", "cobweb", "wind_charge"),
+        new Cat("Diamond SMP", "Diamond gear, shield, gapples and pearls", Items.DIAMOND_CHESTPLATE,
+            "diamond_sword", "diamond_axe", "diamond_armor", "shield", "gapple", "pearl", "xp", "potion", "cobweb"),
+        new Cat("Mace", "Mace, wind charges, elytra and fireworks", Items.MACE,
+            "mace", "wind_charge", "elytra", "firework", "netherite_sword", "netherite_armor", "shield", "totem", "pearl", "cobweb"),
+        new Cat("Spear", "Spears, mace, wind charges and shield", Items.NETHERITE_SPEAR,
+            "netherite_spear", "diamond_spear", "iron_spear", "mace", "wind_charge", "shield", "elytra", "netherite_armor"),
+        new Cat("Cart", "TNT carts, rails, fire and bows", Items.TNT_MINECART,
+            "tnt_cart", "tnt", "rail", "activator_rail", "flint", "fire", "bow", "crossbow", "arrow"),
     };
     private static final String[] FILTERS = {"All", "Yours", "★"};
     private static final String[] PACK_FILTERS = {"All", "Active", "Off"};
@@ -265,8 +301,12 @@ final class PacksPanel {
                     Set<String> entries = new HashSet<>();
                     if (p.dir) {
                         for (Tile t : TILES.values())
-                            for (String tp : t.paths)
-                                if (Files.exists(f.resolve(pre + "assets/minecraft/" + tp))) entries.add("assets/minecraft/" + tp);
+                            for (String tp : t.paths) {
+                                String full = "assets/minecraft/" + tp;
+                                if (Files.exists(f.resolve(pre + full))) { entries.add(full); continue; }
+                                for (String alt : PackFiles.aliases(full))
+                                    if (Files.exists(f.resolve(pre + alt))) { entries.add(full); break; }
+                            }
                     } else {
                         try (ZipFile z = PackManager.openZip(f)) {
                             Enumeration<? extends ZipEntry> en = z.entries();
@@ -279,7 +319,12 @@ final class PacksPanel {
                     }
                     for (Tile t : TILES.values()) {
                         List<String> have = new ArrayList<>();
-                        for (String tp : t.paths) if (entries.contains("assets/minecraft/" + tp)) have.add("assets/minecraft/" + tp);
+                        for (String tp : t.paths) {
+                            String full = "assets/minecraft/" + tp;
+                            boolean ok = entries.contains(full);
+                            if (!ok) for (String alt : PackFiles.aliases(full)) if (entries.contains(alt)) { ok = true; break; }
+                            if (ok) have.add(full);   // saved under the new 1.21.11 name
+                        }
                         if (!have.isEmpty()) found.put(t.id, have);
                     }
                 } catch (Exception ignored) {}
@@ -293,6 +338,7 @@ final class PacksPanel {
             scanning = false;
         }, "XLetxzX-PackScan");
         th.setDaemon(true);
+        th.setPriority(Thread.MIN_PRIORITY);   // never takes CPU away from the game
         th.start();
     }
 
@@ -321,6 +367,25 @@ final class PacksPanel {
         Ui.g.pose().popMatrix();
     }
 
+    /**
+     * Front of model textures (64 x 64 skins): {tile, texture file, parts {u, v, w, h, dx, dy}..., width, height}.
+     * The parts are where Minecraft's models take their front faces from.
+     */
+    private static final Object[][] MODEL_FRONTS = {
+        // shield plate: 12 x 22, front face starts at (1, 1)
+        {"shield", "entity/shield_base_nopattern.png", new int[]{1, 1, 12, 22, 0, 0}, 12, 22},
+        {"shield", "entity/shield_base.png", new int[]{1, 1, 12, 22, 0, 0}, 12, 22},
+        // chest: lid front (14 x 5) on top of the base front (14 x 10), lock (2 x 4) in the middle
+        {"ender_chest", "entity/chest/ender.png", new int[]{14, 14, 14, 5, 0, 0, 14, 33, 14, 10, 0, 5, 1, 1, 2, 4, 6, 3}, 14, 15},
+        // shulker: shell front (16 x 12) on top of the base front (16 x 8)
+        {"shulker", "entity/shulker/shulker.png", new int[]{16, 16, 16, 12, 0, 0, 16, 44, 16, 8, 0, 12}, 16, 20},
+        // armour worn by a player (64 x 32 layer): helmet, chest plate and both arms seen from the front
+        {"netherite_armor", "entity/equipment/humanoid/netherite.png", new int[]{8, 8, 8, 8, 4, 0, 20, 20, 8, 12, 4, 8, 44, 20, 4, 12, 0, 8, 44, 20, 4, 12, 12, 8}, 16, 20},
+        {"diamond_armor", "entity/equipment/humanoid/diamond.png", new int[]{8, 8, 8, 8, 4, 0, 20, 20, 8, 12, 4, 8, 44, 20, 4, 12, 0, 8, 44, 20, 4, 12, 12, 8}, 16, 20},
+        // elytra (64 x 32): the outer face of the wing, twice side by side
+        {"elytra", "entity/equipment/wings/elytra.png", new int[]{24, 2, 10, 20, 0, 0, 24, 2, 10, 20, 10, 0}, 20, 20},
+    };
+
     /** Draws the texture a pack has for a tile (3D block, animated). Falls back to the item. */
     private void drawPreview(Tile t, String pack, int cx, int cy, int size) {
         size = Math.max(16, size / 16 * 16);
@@ -333,6 +398,23 @@ final class PacksPanel {
                 if (have != null) for (String hp : have) if (hp.endsWith("entity/end_crystal/end_crystal.png")) ent = hp;
             }
             if (Gfx.crystalScene(Ui.g, ent == null ? null : pack, ent, cx, cy, size)) return;
+        }
+        // shield, ender chest, shulker: packs only have the unwrapped model skin - show its front like the model does
+        if (pack != null) {
+            Map<String, List<String>> m = index.get(pack);
+            List<String> have = m == null ? null : m.get(t.id);
+            if (have != null) {
+                boolean hasItem = false;
+                for (String hp : have) if (hp.contains("textures/item/")) { hasItem = true; break; }
+                for (Object[] view : MODEL_FRONTS) {
+                    if (!t.id.equals(view[0])) continue;
+                    // armour / elytra: the pack's own item picture is nicer - the model front only when there is none
+                    if (hasItem && ((String) view[1]).startsWith("entity/equipment/")) continue;
+                    String ent = null;
+                    for (String hp : have) if (hp.endsWith((String) view[1])) { ent = hp; break; }
+                    if (ent != null && Gfx.parts(Ui.g, pack, ent, (int[]) view[2], (int) view[3], (int) view[4], cx, cy, size)) return;
+                }
+            }
         }
         if (pack == null && t.cube) {
             // vanilla block: same 3D look as the pack blocks
@@ -354,7 +436,8 @@ final class PacksPanel {
                     // only flat item / block textures; entity textures (shield, elytra ...) are unwrapped model skins
                     String flat = null;
                     for (String hp : have) if (hp.contains("textures/item/") || hp.contains("textures/block/") || hp.contains("textures/gui/")
-                            || hp.contains("textures/particle/") || hp.endsWith("end_crystal_beam.png")) { flat = hp; break; }
+                            || hp.contains("textures/particle/") || hp.contains("textures/misc/") || hp.contains("textures/entity/projectiles/")
+                            || hp.endsWith("end_crystal_beam.png")) { flat = hp; break; }
                     if (flat != null) {
                         int[] d = flat.contains("textures/gui/") ? pngSize(pack, flat) : null;
                         if (d != null && d[0] > 0 && d[1] > 0 && d[0] != d[1]) {
@@ -443,6 +526,7 @@ final class PacksPanel {
     void render(GuiGraphics g, int x0, int y0, int W, int H, int mx, int my, String search) {
         this.search = search == null ? "" : search;
         if (!scannedOnce) rescanPacks();
+        if (picking == null || !picking.startsWith("glint")) GlintPreview.restore();   // glint preview only while the glint is open
         sideX = x0; sideW = 142;
         sidebar(x0, y0, sideW, H);
         int cx = x0 + sideW + 10, cw = W - sideW - 10;
@@ -460,22 +544,25 @@ final class PacksPanel {
         Set<String> all = new HashSet<>();
         for (Cat c : PVP) Collections.addAll(all, c.tiles);
         for (Cat c : ALL) Collections.addAll(all, c.tiles);
+        for (Cat c : KITS) Collections.addAll(all, c.tiles);
         int ch = 0;
         for (String t : all) if (hasChoice(t)) ch++;
-        Ui.text("Your TxT setup", x + 9, y + 8, 0xFFFFFFFF);
+        Ui.text("Your TXT setup", x + 9, y + 8, 0xFFFFFFFF);
         Ui.text(ch + " / " + all.size() + " changed", x + 9, y + 19, Ui.accent());
         int bw = w - 18;
         Ui.fill(x + 9, y + 30, bw, 2, 0x22FFFFFF);
         Ui.fill(x + 9, y + 30, bw * ch / Math.max(1, all.size()), 2, Ui.accent());
 
         int listTop = y + 38, bottomH = 3 * 18 + 16, listH = h - (listTop - y) - bottomH;
-        int rows = 2 * 13 + (PVP.length + ALL.length) * 19;
+        int rows = 3 * 13 + (KITS.length + PVP.length + ALL.length) * 19;
         sideMax = Math.max(0, rows - listH);
         sideScroll = Math.max(0, Math.min(sideMax, sideScroll));
         Ui.clip(x + 1, listTop, w - 2, listH);
         int ry = listTop - sideScroll;
         Ui.text("COMBAT", x + 9, ry + 2, Ui.dim()); ry += 13;
         for (Cat c : PVP) { catRow(c, x + 4, ry, w - 8); ry += 19; }
+        Ui.text("KITS", x + 9, ry + 2, Ui.dim()); ry += 13;
+        for (Cat c : KITS) { catRow(c, x + 4, ry, w - 8); ry += 19; }
         Ui.text("MORE", x + 9, ry + 2, Ui.dim()); ry += 13;
         for (Cat c : ALL) { catRow(c, x + 4, ry, w - 8); ry += 19; }
         Ui.unclip();
@@ -551,7 +638,7 @@ final class PacksPanel {
 
     private void status(int x, int y, int w) {
         String s = scanning ? "Reading packs " + scanDone + "/" + scanTotal
-            : PackManager.packs.size() + " packs  ·  " + index.size() + " with textures for TxT";
+            : PackManager.packs.size() + " packs  ·  " + index.size() + " with textures for TXT";
         int sw = font.width(s);
         Ui.text(s, x + w - sw, y, Ui.dim());
         if (scanning && scanTotal > 0) {
@@ -712,7 +799,7 @@ final class PacksPanel {
             String d = descs.getOrDefault(p.file, "");
             Ui.text(Ui.fit(d.isEmpty() ? PackManager.sizeText(p) : d, cw - 86), px + 46, py + 22, Ui.dim());
             if (p.nested()) {
-                Ui.text("\u25B8 " + Ui.fit(p.folder.isEmpty() ? "TxT only" : p.folder, cw - 140), px + 46, py + 33, Ui.dim());
+                Ui.text("\u25B8 " + Ui.fit(p.folder.isEmpty() ? "TXT only" : p.folder, cw - 140), px + 46, py + 33, Ui.dim());
                 if (p.movable() && Ui.button("Use", px + cw - 44, py + 15, 38, 15, false)) {
                     PackManager.Pack fp = p;
                     boolean copy = fp.external || fp.virtual;
@@ -748,6 +835,8 @@ final class PacksPanel {
      */
     private void skinPreview(Tile t, int x, int y, int w, int h) {
         Ui.card(x, y, w, h, false, false);
+        if (t.id.startsWith("glint")) { glintPreview(t, x, y, w, h); return; }
+        GlintPreview.restore();
         if (PENDING.containsKey(t.id)) {
             String f = PENDING.get(t.id);
             int size = Math.max(32, Math.min(w - 16, h - 56));
@@ -783,6 +872,57 @@ final class PacksPanel {
         Ui.textC("In your hand now", x + w / 2, y + h - 13, Ui.dim());
     }
 
+    /**
+     * Glint: your skin in enchanted netherite armour with an enchanted netherite sword, so you see how the glint
+     * looks. A previewed (not applied) glint is swapped in for the preview only.
+     */
+    /** What the preview shows for one glint: the previewed pack (or VANILLA), else KEEP. */
+    private static String glintSpec(String... tiles) {
+        for (String id : tiles) if (PENDING.containsKey(id)) { String f = PENDING.get(id); return f == null ? GlintPreview.VANILLA : f; }
+        return GlintPreview.KEEP;
+    }
+
+    private void glintPreview(Tile t, int x, int y, int w, int h) {
+        boolean pending = PENDING.containsKey(t.id);
+        // armour glint and item glint can be previewed on their own; the old "Glint" tile sets both
+        GlintPreview.show(glintSpec("glint_armor", "glint"), glintSpec("glint_item", "glint"));
+        net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+        net.minecraft.client.player.LocalPlayer pl = mc.player;
+        if (pl == null) return;
+        net.minecraft.world.entity.EquipmentSlot[] slots = {
+            net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.entity.EquipmentSlot.CHEST,
+            net.minecraft.world.entity.EquipmentSlot.LEGS, net.minecraft.world.entity.EquipmentSlot.FEET,
+            net.minecraft.world.entity.EquipmentSlot.MAINHAND, net.minecraft.world.entity.EquipmentSlot.OFFHAND};
+        net.minecraft.world.item.Item[] gear = {Items.NETHERITE_HELMET, Items.NETHERITE_CHESTPLATE, Items.NETHERITE_LEGGINGS,
+            Items.NETHERITE_BOOTS, Items.NETHERITE_SWORD, null};
+        ItemStack[] old = new ItemStack[slots.length];
+        try {
+            for (int i = 0; i < slots.length; i++) {
+                old[i] = pl.getItemBySlot(slots[i]);
+                ItemStack st = gear[i] == null ? ItemStack.EMPTY : new ItemStack(gear[i]);
+                if (!st.isEmpty()) st.set(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+                pl.setItemSlot(slots[i], st);
+            }
+            Bridge.menuPreview = true;   // plain skin: no fire, name tag ...
+            Bridge.glintPreview = true;  // armour visible even with "Hide armor"
+            int sc = Math.max(24, Math.min((int) ((h - 30) * 0.46f), (int) (w * 0.62f)));
+            Ui.g.enableScissor(x + 1, y + 1, x + w - 1, y + h - 1);
+            net.minecraft.client.gui.screens.inventory.InventoryScreen.renderEntityInInventoryFollowsMouse(
+                Ui.g, x + 2, y + 4, x + w - 2, y + h - 20, sc, 0.0625f, (float) Ui.mx, (float) Ui.my, pl);
+            Ui.g.disableScissor();
+        } catch (Throwable ignored) {
+        } finally {
+            Bridge.menuPreview = false;
+            Bridge.glintPreview = false;
+            for (int i = 0; i < slots.length; i++) if (old[i] != null) pl.setItemSlot(slots[i], old[i]);
+        }
+        String f = choice(t.id);
+        Ui.textC(Ui.fit(f == null ? "Vanilla" : packName(f), w - 8), x + w / 2, y + h - 24, 0xFFFFFFFF);
+        String sub = t.id.equals("glint_entity") ? "Only used by older versions"
+            : pending ? "Preview - Apply to use it" : t.name + " in use now";
+        Ui.textC(Ui.fit(sub, w - 8), x + w / 2, y + h - 13, pending ? Ui.accent() : Ui.dim());
+    }
+
     // ---------------------------------------------------------------- build the mix pack
     /** After the texture choices were replaced from outside (presets). */
     static void syncMix() { applied = null; }
@@ -791,7 +931,10 @@ final class PacksPanel {
 
     /** Copies the chosen textures into the generated pack folder. */
     static void copyMix(Path out) throws Exception {
-        for (Map.Entry<String, String> e : currentMix().entrySet()) {
+        // the old combined "glint" tile first, so the single glints (item / armor) win
+        List<Map.Entry<String, String>> order = new ArrayList<>(currentMix().entrySet());
+        order.sort(Comparator.comparingInt(e -> e.getKey().equals("glint") ? 0 : 1));
+        for (Map.Entry<String, String> e : order) {
             Tile t = TILES.get(e.getKey());
             if (t == null) continue;
             for (String p : t.paths) {
@@ -820,6 +963,7 @@ final class PacksPanel {
 
     /** Closing the menu never uses previewed choices - only "Apply changes" does. */
     void closed() {
+        GlintPreview.restore();
         if (dirty && PENDING.isEmpty()) apply();
     }
 }

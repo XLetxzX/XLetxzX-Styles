@@ -9,6 +9,8 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
@@ -29,8 +31,39 @@ final class PackFiles {
         return p == null ? "" : p.prefix;
     }
 
-    /** path is relative to the pack root, e.g. "pack.png" or "assets/minecraft/textures/item/totem_of_undying.png". */
+    /**
+     * Older file names that mean the same texture: many packs still use the glint names from before 1.19.4 /
+     * 1.20.5. Minecraft 1.21.11 only loads the new names, so TXT reads the old ones and saves them under the new.
+     */
+    private static final Map<String, String[]> ALIASES = new HashMap<>();
+    static {
+        String m = "assets/minecraft/textures/misc/";
+        // old names: enchanted_item_glint (up to 1.19.3) was used for items AND armour;
+        // enchanted_entity_glint was the old name of enchanted_glint_entity
+        ALIASES.put(m + "enchanted_glint_armor.png", new String[]{m + "enchanted_glint_entity.png", m + "enchanted_item_glint.png"});
+        ALIASES.put(m + "enchanted_glint_item.png", new String[]{m + "enchanted_item_glint.png"});
+        ALIASES.put(m + "enchanted_glint_entity.png", new String[]{m + "enchanted_entity_glint.png"});
+        ALIASES.put(m + "enchanted_glint_armor.png.mcmeta", new String[]{m + "enchanted_glint_entity.png.mcmeta", m + "enchanted_item_glint.png.mcmeta"});
+        ALIASES.put(m + "enchanted_glint_item.png.mcmeta", new String[]{m + "enchanted_item_glint.png.mcmeta"});
+        ALIASES.put(m + "enchanted_glint_entity.png.mcmeta", new String[]{m + "enchanted_entity_glint.png.mcmeta"});
+    }
+
+    /** Other names the file can have in older packs (never null). */
+    static String[] aliases(String path) { return ALIASES.getOrDefault(path, new String[0]); }
+
+    /** path is relative to the pack root; also finds the file under an older name (see ALIASES). */
     static byte[] read(String pack, String path) {
+        byte[] b = readExact(pack, path);
+        if (b != null) return b;
+        for (String alt : aliases(path)) {
+            b = readExact(pack, alt);
+            if (b != null) return b;
+        }
+        return null;
+    }
+
+    /** path is relative to the pack root, e.g. "pack.png" or "assets/minecraft/textures/item/totem_of_undying.png". */
+    private static byte[] readExact(String pack, String path) {
         try {
             Path f = location(pack);
             String full = prefix(pack) + path;

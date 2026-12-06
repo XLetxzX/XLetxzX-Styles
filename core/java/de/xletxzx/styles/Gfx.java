@@ -13,7 +13,7 @@ import java.util.regex.Pattern;
 
 /**
  * Real pack textures in the GUI. Files are read in the background; the texture itself is
- * created and drawn by de.xletxzx.visuals.Tex (menu part) on the render thread.
+ * created and drawn by de.xletxzx.styles.menu.Tex (menu part) on the render thread.
  */
 final class Gfx {
     private static final Pattern FRAMETIME = Pattern.compile("\"frametime\"\\s*:\\s*(\\d+)");
@@ -24,7 +24,7 @@ final class Gfx {
     });
     private static final Set<String> requested = ConcurrentHashMap.newKeySet();
     private static final Map<String, Object[]> ready = new ConcurrentHashMap<>();
-    private static Method mHas, mLoad, mDraw, mCube, mCrystal, mScene;
+    private static Method mHas, mLoad, mDraw, mCube, mCrystal, mScene, mParts;
     static final String V_OBSIDIAN = "textures/block/obsidian.png";
     static final String V_CRYSTAL = "textures/entity/end_crystal/end_crystal.png";
     private static boolean broken;
@@ -35,16 +35,17 @@ final class Gfx {
         if (mHas != null) return true;
         if (broken) return false;
         try {
-            Class<?> c = Class.forName("de.xletxzx.visuals.Tex");
+            Class<?> c = Class.forName("de.xletxzx.styles.menu.Tex");
             for (Method m : c.getMethods()) {
                 switch (m.getName()) {
                     case "has": mHas = m; break;
                     case "load": mLoad = m; break;
                     case "draw": mDraw = m; break;
-                    case "cube": if (m.getParameterCount() == 8) mCube = m; break;   // the version with the top colour
+                    // the version with the top colour: (ctx, top, side, cx, cy, size, topTint) = 7 parameters
+                    case "cube": if (m.getParameterCount() == 7) mCube = m; break;
                     case "crystal": mCrystal = m; break;
                     case "crystalScene": mScene = m; break;
-                    default: break;
+                    case "parts": mParts = m; break;                    default: break;
                 }
             }
             return mHas != null;
@@ -101,7 +102,7 @@ final class Gfx {
     /** topTint = colour multiplied onto the top face (0xFFFFFFFF = none), e.g. green for grass. */
     static boolean cube(GuiGraphics g, String pack, String top, String side, int cx, int cy, int size, int topTint) {
         boolean a = ensure(pack, top), b = ensure(pack, side);
-        if (!a || !b) return false;
+        if (!a || !b || mCube == null) return false;
         try { return (Boolean) mCube.invoke(null, g, key(pack, top), key(pack, side), cx, cy, size, topTint); } catch (Throwable t) { return false; }
     }
 
@@ -145,6 +146,12 @@ final class Gfx {
         boolean ob = ensureVanilla(V_OBSIDIAN);
         if (!ok || !ob) return false;
         try { return (Boolean) mScene.invoke(null, g, ck, key("vanilla", V_OBSIDIAN), cx, cy, size); } catch (Throwable t) { return false; }
+    }
+
+    /** Front view of an entity model texture (see Tex.parts). */
+    static boolean parts(GuiGraphics g, String pack, String path, int[] parts, int w, int h, int cx, int cy, int size) {
+        if (!ensure(pack, path) || mParts == null) return false;
+        try { return (Boolean) mParts.invoke(null, g, key(pack, path), parts, w, h, cx, cy, size); } catch (Throwable t) { return false; }
     }
 
     static boolean crystal(GuiGraphics g, String pack, String path, int cx, int cy, int size) {

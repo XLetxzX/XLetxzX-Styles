@@ -4,7 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 
 /**
- * Link between the XLetxzX menu (de.xletxzx.visuals) and the features in this package.
+ * Link between the XLetxzX Styles menu (de.xletxzx.styles.menu) and the features in this package.
  * The menu calls these methods by name; the draw context is passed as a plain Object.
  */
 public final class Bridge {
@@ -38,8 +38,46 @@ public final class Bridge {
 
     public static void setMenuKey(int key) { menuKey = key; }
 
+    // ---------- updates ----------
+    public static Integer updState() { return Updater.state; }
+    public static void updCheck() { Updater.check(); }
+    public static void updDownload() { Updater.download(); }
+    public static Integer updProgress() { return Updater.progress; }
+    public static String updLocal() { return Updater.nice(Updater.localBuild()); }
+    public static String updRemote() { return Updater.nice(Updater.remoteBuild); }
+    public static String updNotes() { return Updater.notes == null ? "" : Updater.notes; }
+    public static String updError() { return Updater.error == null ? "" : Updater.error; }
+    public static String updChecked() {
+        long t = Updater.lastCheck;
+        return t == 0 ? "" : new java.text.SimpleDateFormat("HH:mm").format(new java.util.Date(t));
+    }
+    public static String updSize() { return mb(Updater.size); }
+    public static String updDone() { return mb(Updater.done); }
+    private static String mb(long b) { return b <= 0 ? "" : String.format(java.util.Locale.ROOT, "%.1f MB", b / 1048576.0); }
+    public static String updPublished() {
+        String p = Updater.published;
+        if (p == null || p.length() < 10) return "";
+        try { return Integer.parseInt(p.substring(8, 10)) + "." + Integer.parseInt(p.substring(5, 7)) + "." + p.substring(0, 4); }
+        catch (Exception e) { return p; }
+    }
+    public static String updMc() {
+        try { return net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer("minecraft").get().getMetadata().getVersion().getFriendlyString(); }
+        catch (Throwable t) { return "?"; }
+    }
+    public static Boolean updOwner() { return OnlineCounter.ownerBuild(); }
+    public static Boolean updAuto() { return Config.get().updAutoCheck; }
+    public static void setUpdAuto(boolean on) { Config.get().updAutoCheck = on; Config.save(); }
+    public static void updAutoCheck() { Updater.autoCheck(); }
+    public static void updOpenMods() { Updater.openModsFolder(); }
+    /** Closes Minecraft normally (same as "Quit Game"); the downloaded update is installed right after. */
+    public static void updQuit() { Minecraft.getInstance().stop(); }
+
     /** True while the menu draws your skin preview: then fire, name tags, arrows ... are left out. */
     public static volatile boolean menuPreview;
+    /** True while TXT shows the glint preview: armour is shown there even with "Hide armor" on. */
+    public static volatile boolean glintPreview;
+    /** True while the Hit Color page draws your skin "being hit". */
+    public static volatile boolean hitPreview;
 
     public static void setMenuPreview(boolean on) { menuPreview = on; }
 
@@ -55,6 +93,12 @@ public final class Bridge {
 
     /** Zoom key from older configs (only used once to move it into the Minecraft key binding). */
     public static int zoomKey() { return Config.get().fx.zoomKey; }
+
+    /** "Reset pop counter" key: every counter starts at 0 again. */
+    public static void resetPopCounter() { PopCounter.reset(); }
+
+    /** The old zoom key was taken over into the Minecraft key binding once: never again. */
+    public static void clearOldZoomKey() { Config.get().fx.zoomKey = 67; Config.save(); }
 
     public static void renderExtras(Object g, int x, int y, int w, int h, int mx, int my, int accent) {
         theme(accent);
@@ -114,6 +158,36 @@ public final class Bridge {
     }
 
     public static void rescanPacks() { PacksPanel.rescanPacks(); }
+
+    // ---- data protection / online counter
+    public static boolean privacyAsked() { return Config.get().privacy.asked; }
+    public static boolean onlineCounter() { return Config.get().privacy.online; }
+
+    public static boolean modIcons() { return Config.get().privacy.icons; }
+
+    /** The "show your icon?" question: new players, and players who said no in an older version, are asked once. */
+    public static boolean iconAskNeeded() {
+        Config.Privacy p = Config.get().privacy;
+        return !p.online && p.askedVer < 2;
+    }
+
+    public static void setModIcons(boolean on) { Config.get().privacy.icons = on; Config.save(); }
+
+    public static void setOnlineCounter(boolean on) {
+        Config.Privacy p = Config.get().privacy;
+        boolean was = p.online;
+        p.asked = true;
+        p.askedVer = 2;
+        p.online = on;
+        Config.save();
+        if (was && !on) OnlineCounter.forget();
+        if (!was && on) OnlineCounter.pingSoon();
+    }
+
+    public static boolean isOwner() { return OnlineCounter.isOwner(); }
+    public static int onlineCount() { return OnlineCounter.online(); }
+    public static int onlineTotal() { return OnlineCounter.total(); }
+    public static String onlineNames() { return String.join(", ", OnlineCounter.names()); }
 
     public static boolean discord() { return Config.get().fx.discord; }
 

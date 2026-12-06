@@ -31,11 +31,25 @@ public final class Cpvp {
             ANCH_NOW = new ArrayList<>();
             net.minecraft.core.BlockPos.MutableBlockPos mp = new net.minecraft.core.BlockPos.MutableBlockPos();
             int px = mc.player.getBlockX(), py = mc.player.getBlockY(), pz = mc.player.getBlockZ();
-            for (int dx = -8; dx <= 8; dx++) for (int dy = -6; dy <= 6; dy++) for (int dz = -8; dz <= 8; dz++) {
-                mp.set(px + dx, py + dy, pz + dz);
+            // FPS: only the 16x16x16 chunk sections that can contain a respawn anchor at all are searched (Minecraft
+            // knows which blocks a section has) - normally none, so almost no block is looked at any more
+            for (int scx = (px - 8) >> 4; scx <= (px + 8) >> 4; scx++)
+            for (int scz = (pz - 8) >> 4; scz <= (pz + 8) >> 4; scz++)
+            for (int scy = (py - 6) >> 4; scy <= (py + 6) >> 4; scy++) {
                 try {
-                    if (mc.level.getBlockState(mp).is(net.minecraft.world.level.block.Blocks.RESPAWN_ANCHOR))
-                        ANCH_NOW.add(new double[]{mp.getX() + 0.5, mp.getY() + 0.5, mp.getZ() + 0.5});
+                    net.minecraft.world.level.chunk.LevelChunk ch = mc.level.getChunk(scx, scz);
+                    int si = mc.level.getSectionIndexFromSectionY(scy);
+                    if (ch == null || si < 0 || si >= ch.getSections().length) continue;
+                    net.minecraft.world.level.chunk.LevelChunkSection sec = ch.getSections()[si];
+                    if (sec == null || sec.hasOnlyAir() || !sec.maybeHas(s -> s.is(net.minecraft.world.level.block.Blocks.RESPAWN_ANCHOR))) continue;
+                    int x0 = Math.max(px - 8, scx << 4), x1 = Math.min(px + 8, (scx << 4) + 15);
+                    int y0 = Math.max(py - 6, scy << 4), y1 = Math.min(py + 6, (scy << 4) + 15);
+                    int z0 = Math.max(pz - 8, scz << 4), z1 = Math.min(pz + 8, (scz << 4) + 15);
+                    for (int bx = x0; bx <= x1; bx++) for (int by = y0; by <= y1; by++) for (int bz = z0; bz <= z1; bz++) {
+                        mp.set(bx, by, bz);
+                        if (mc.level.getBlockState(mp).is(net.minecraft.world.level.block.Blocks.RESPAWN_ANCHOR))
+                            ANCH_NOW.add(new double[]{bx + 0.5, by + 0.5, bz + 0.5});
+                    }
                 } catch (Throwable ignored) {}
             }
         }
@@ -69,11 +83,20 @@ public final class Cpvp {
         }
     }
 
+    /** Totem pop sent by the server (entity event 35). */
+    public static void onTotemPop(net.minecraft.world.entity.Entity e) {
+        try { PopCounter.onPop(e); } catch (Throwable ignored) {}
+        try { PopChams.onPop(e); } catch (Throwable ignored) {}
+        try { KillFx.onPop(net.minecraft.client.Minecraft.getInstance(), e); } catch (Throwable ignored) {}
+    }
+
     /** True when this sound should not be played. */
     public static boolean blockSound(String id, double x, double y, double z) {
         Config.Cpvp c = Config.get().cpvp;
-        try { PopChams.onSound(id, x, y, z); } catch (Throwable ignored) {}
-        if (c.noTotemSnd && id.endsWith("item.totem.use")) return true;
+        if (id.endsWith("item.totem.use")) {
+            if (KillFx.playingOwn) return false;                    // our own chosen sound
+            if (c.noTotemSnd || KillFx.blocksTotemSound()) return true;   // normal pop sound out
+        }
         if (id.endsWith("entity.generic.explode")) {
             if (c.noExpl) return true;
             if (c.noCrystalSnd) return true;

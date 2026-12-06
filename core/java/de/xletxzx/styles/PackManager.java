@@ -20,7 +20,7 @@ import java.util.zip.ZipFile;
  * Finds every resource pack the player has: in the resourcepacks folder (any folder depth), packs whose files sit
  * in a sub folder of the zip, zips that only contain more zips, and packs in other Minecraft folders / launcher
  * profiles on this PC. Only the packs in the main resourcepacks folder can be switched on by Minecraft itself;
- * all packs can be used by the TxT texture mixer.
+ * all packs can be used by the TXT texture mixer.
  */
 final class PackManager {
     static final class Pack {
@@ -58,6 +58,7 @@ final class PackManager {
         } catch (Exception e) {
             System.err.println("[XLetxzX] Pack folder failed: " + e);
         }
+        Tweaks.ensureFolder();   // "XLetxzX Styles" is in the resourcepacks folder right from the start
     }
 
     /** Opens a zip; names in old encodings (e.g. with the § sign) are read with the DOS charset. */

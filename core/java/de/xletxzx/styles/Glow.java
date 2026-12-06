@@ -9,6 +9,35 @@ public final class Glow {
 
     private static final java.util.Map<Integer, double[]> TRACK = new java.util.HashMap<>();
     private static final java.util.Random RND = new java.util.Random();
+    /** dropped items you can actually see right now (no wall in between) - only these get the outline */
+    private static final java.util.Set<Integer> VISIBLE = new java.util.HashSet<>();
+
+    /** True when a straight line from the camera reaches the item without hitting a block. */
+    private static boolean canSee(net.minecraft.client.Minecraft mc, net.minecraft.world.phys.Vec3 eye, ItemEntity ie) {
+        double[] ys = {0.15, 0.4, 0.02};
+        for (double oy : ys) {
+            net.minecraft.world.phys.Vec3 to = new net.minecraft.world.phys.Vec3(ie.getX(), ie.getY() + oy, ie.getZ());
+            net.minecraft.world.phys.BlockHitResult hit = mc.level.clip(new net.minecraft.world.level.ClipContext(eye, to,
+                net.minecraft.world.level.ClipContext.Block.VISUAL, net.minecraft.world.level.ClipContext.Fluid.NONE, mc.player));
+            if (hit.getType() == net.minecraft.world.phys.HitResult.Type.MISS) return true;
+        }
+        return false;
+    }
+
+    /** Every tick: which outlined items are visible (so the outline is never seen through walls). */
+    private static void updateVisible(net.minecraft.client.Minecraft mc) {
+        VISIBLE.clear();
+        Config c = Config.get();
+        if (!c.glow.outline) return;
+        net.minecraft.world.phys.Vec3 eye = mc.gameRenderer.getMainCamera().position();
+        int n = 0;
+        for (net.minecraft.world.entity.Entity e : mc.level.entitiesForRendering()) {
+            if (!(e instanceof ItemEntity ie) || ie.isRemoved() || !chosen(ie)) continue;
+            if (e.distanceToSqr(eye) > 96 * 96) continue;
+            if (n++ > 200) break;
+            if (canSee(mc, eye, ie)) VISIBLE.add(e.getId());
+        }
+    }
 
     private static boolean chosen(ItemEntity ie) {
         Config c = Config.get();
@@ -21,7 +50,8 @@ public final class Glow {
     static void tick(net.minecraft.client.Minecraft mc) {
         Config c = Config.get();
         Config.Hud h = c.hud.get("glow");
-        if (mc.level == null || mc.player == null || h == null || !h.on) { TRACK.clear(); return; }
+        if (mc.level == null || mc.player == null || h == null || !h.on) { TRACK.clear(); VISIBLE.clear(); return; }
+        try { updateVisible(mc); } catch (Throwable t) { VISIBLE.clear(); }
         java.util.Set<Integer> now = new java.util.HashSet<>();
         int count = 0;
         int rgb = color();
@@ -70,10 +100,7 @@ public final class Glow {
         if (!c.glow.outline) return false;
         Config.Hud h = c.hud.get("glow");
         if (h == null || !h.on) return false;
-        if (c.glow.all) return true;
-        if (c.glow.items.isEmpty()) return false;
-        Boolean on = c.glow.items.get(BuiltInRegistries.ITEM.getKey(ie.getItem().getItem()).getPath());
-        return on != null && on;
+        return VISIBLE.contains(ie.getId());   // only items you can see - no outline through walls
     }
 
     public static int color() {

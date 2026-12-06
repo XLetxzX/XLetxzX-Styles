@@ -38,6 +38,94 @@ final class Presets {
 
     static void refresh() { cache = null; }
 
+    // ---------------------------------------------------------------- module codes (one Extras page)
+    /** Which settings belong to which Extras page. */
+    private static String[] moduleKeys(int tab) {
+        switch (tab) {
+            case ExtrasPanel.HUD: return new String[]{"hud", "keys"};
+            case ExtrasPanel.FEATURES: return new String[]{"fx"};
+            case ExtrasPanel.TWEAKS: return new String[]{"tweaks"};
+            case ExtrasPanel.PERF: return new String[]{"perf"};
+            case ExtrasPanel.BLOCK: return new String[]{"hl"};
+            case ExtrasPanel.FONTS: return new String[]{"font", "fontItalic", "fontUnderline", "fontBold"};
+            case ExtrasPanel.CROSS: return new String[]{"cross"};
+            case ExtrasPanel.HIT: return new String[]{"hit"};
+            case ExtrasPanel.NICK: return new String[]{"nick"};
+            case ExtrasPanel.NAMES: return new String[]{"names"};
+            case ExtrasPanel.SCORE: return new String[]{"sb"};
+            case ExtrasPanel.DURA: return new String[]{"dur"};
+            case ExtrasPanel.PARTS: return new String[]{"parts"};
+            case ExtrasPanel.ITEMHL: return new String[]{"ihl"};
+            case ExtrasPanel.SHIELD: return new String[]{"shield"};
+            case ExtrasPanel.PHYS: return new String[]{"phys"};
+            case ExtrasPanel.BLUR: case ExtrasPanel.SATU: return new String[]{"post"};
+            case ExtrasPanel.CPVP: case ExtrasPanel.POP: case ExtrasPanel.HAND: case ExtrasPanel.CHAMS: return new String[]{"cpvp"};
+            case ExtrasPanel.OPAC: return new String[]{"opac"};
+            case ExtrasPanel.VIEWMODEL: return new String[]{"vm"};
+            case ExtrasPanel.SPOTIFY: return new String[]{"lyr"};
+            case ExtrasPanel.KILL: return new String[]{"kill"};
+            default: return null;
+        }
+    }
+
+    private static String gz(String s) throws Exception {
+        ByteArrayOutputStream bo = new ByteArrayOutputStream();
+        try (GZIPOutputStream g = new GZIPOutputStream(bo)) { g.write(s.getBytes(StandardCharsets.UTF_8)); }
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(bo.toByteArray());
+    }
+
+    private static String ungz(String s) throws Exception {
+        byte[] b = Base64.getUrlDecoder().decode(s.trim());
+        try (GZIPInputStream g = new GZIPInputStream(new ByteArrayInputStream(b))) { return new String(g.readAllBytes(), StandardCharsets.UTF_8); }
+    }
+
+    /** The settings of one Extras page as a code ("XSM1:..."), or null. */
+    static String moduleCode(int tab, String name) {
+        String[] keys = moduleKeys(tab);
+        if (keys == null) return null;
+        try {
+            JsonObject all = JsonParser.parseString(Config.toJson(Config.get())).getAsJsonObject();
+            JsonObject d = new JsonObject();
+            for (String k : keys) if (all.has(k)) d.add(k, all.get(k));
+            JsonObject o = new JsonObject();
+            o.addProperty("v", 1);
+            o.addProperty("module", name);
+            o.add("data", d);
+            return "XSM1:" + gz(o.toString());
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /**
+     * Uses a code that was pasted on the Presets page: a page code (XSM1) changes only that page's settings,
+     * a preset code (XSP1) or preset file text is saved as a new preset. Returns a message for the player.
+     */
+    static String useCode(String text) {
+        String t = text == null ? "" : text.trim().replaceAll("\\s+", "");
+        if (t.isEmpty()) return "Type or paste a code first.";
+        if (t.startsWith("XSM1:")) {
+            try {
+                JsonObject o = JsonParser.parseString(ungz(t.substring(5))).getAsJsonObject();
+                JsonObject d = o.getAsJsonObject("data");
+                java.util.Set<String> allowed = new java.util.HashSet<>();
+                for (int tab = 0; tab < 40; tab++) { String[] k = moduleKeys(tab); if (k != null) java.util.Collections.addAll(allowed, k); }
+                JsonObject all = JsonParser.parseString(Config.toJson(Config.get())).getAsJsonObject();
+                int n = 0;
+                for (Map.Entry<String, com.google.gson.JsonElement> e : d.entrySet()) if (allowed.contains(e.getKey())) { all.add(e.getKey(), e.getValue()); n++; }
+                Config c = Config.fromJson(all.toString());
+                if (c == null || n == 0) return "That code does not work.";
+                Config.restore(c);
+                try { Tweaks.apply(); } catch (Throwable ignored) {}
+                return "Applied: " + (o.has("module") ? o.get("module").getAsString() : "settings");
+            } catch (Exception e) {
+                return "That code does not work.";
+            }
+        }
+        String n = importText(t.startsWith("XSP1:") ? t : text.trim());
+        return n != null ? "New preset: " + n : "That code does not work.";
+    }
+
     static List<Entry> list() {
         if (cache != null) return cache;
         List<Entry> out = new ArrayList<>();
@@ -121,7 +209,6 @@ final class Presets {
             c.presetLast = name;
             Config.save();
             try { Tweaks.apply(); } catch (Throwable ignored) {}
-            if (c.perf.autoApply) { try { XLetxzXStyles.applyFpsBoost(Minecraft.getInstance()); } catch (Throwable ignored) {} }
             return true;
         } catch (Exception e) {
             return false;

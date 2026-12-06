@@ -39,7 +39,27 @@ final class PopChams {
         {0, 0, -2, 4, 12, 2},      // left leg
     };
 
-    /** Called for every sound; a totem sound marks a pop at that position. */
+    /** Body parts for the menu preview (front view). */
+    static float[][] parts() { return PARTS; }
+
+    /** Every totem pop the server sends (exact on every server): a ghost where that player is. */
+    static void onPop(net.minecraft.world.entity.Entity e) {
+        Config.Cpvp c = Config.get().cpvp;
+        if (!c.popChams || !(e instanceof Player best)) return;
+        Minecraft mc = Minecraft.getInstance();
+        if (best == mc.player && !c.popSelf) return;
+        Ghost g = new Ghost();
+        g.x = best.getX(); g.y = best.getY(); g.z = best.getZ();
+        g.yaw = best.yBodyRot;
+        g.crouch = best.isCrouching();
+        g.start = System.currentTimeMillis();
+        synchronized (GHOSTS) {
+            GHOSTS.add(g);
+            while (GHOSTS.size() > 24) GHOSTS.remove(0);
+        }
+    }
+
+    /** Old way (sound based) - no longer used, the server signal is exact. */
     static void onSound(String id, double x, double y, double z) {
         if (!id.endsWith("item.totem.use")) return;
         Config.Cpvp c = Config.get().cpvp;

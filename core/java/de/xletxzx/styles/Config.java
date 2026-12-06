@@ -60,15 +60,16 @@ public class Config {
     /** Client features that work without a resource pack. */
     public static class Fx {
         public boolean fullbright;
-        public boolean zoom = true;
+        public boolean zoom = false;
         public int zoomKey = 67;     // GLFW_KEY_C
         public int zoomFov = 30;
         public boolean killAnim;
         public int killType = 0;
         public boolean killSound = true;
-        public boolean discord = true;
+        public boolean discord = false;
         public int menuKey = 344;    // GLFW_KEY_RIGHT_SHIFT
-        public boolean forceEnglish = true;
+        public boolean englishSet = false;   // the language was switched to English once - never again
+        public boolean forceEnglish = false;
         public boolean noBob;
         public boolean hideMyArmor;
         public boolean noSprintFov;
@@ -92,7 +93,7 @@ public class Config {
     }
 
     public static class Hl {
-        public boolean renderOn = true;        // Enable mod rendering
+        public boolean renderOn = false;       // Enable mod rendering (off for new players: nothing is set at the start)
         public boolean keepVanilla = false;    // Show vanilla outline
         public Layer o = new Layer(true, 0xFF3D3C3C, 0xFF787272, 50, 25, 25, 100, 100),
             o2 = new Layer(true, 0xFFFFFFFF, 0xFF4A4A4A, 100, 50, 25, 200, 50),
@@ -133,6 +134,8 @@ public class Config {
         public boolean custom = false;
         public int cscale = 2;
         public int[] cust = new int[225];
+        /** The bar under the crosshair that shows when your sword / spear is fully charged again. */
+        public boolean cooldown = true;
     }
 
     /** Color of the flash on hit entities. */
@@ -149,11 +152,45 @@ public class Config {
         public String name = "";
     }
 
+    /** Names: see your own name above your head in F5 (the nick is shown instead when it is on). */
+    public static class Names {
+        public boolean own = false;      // show your own name in third person
+        public boolean front = true;     // also in the front view (F5 twice)
+        public boolean sneak = true;     // also while sneaking
+        public boolean noBg = true;      // no dark box behind your own name
+        public boolean noBgAll = false;  // no dark box behind every name
+    }
+    public Names names = new Names();
+
+    /** Durability Guard: chosen items cannot be used any more when their durability is at or below the limit. */
+    public static class DurGuard {
+        public boolean on = false;
+        public boolean warn = true;                                   // short message above the hotbar
+        public Map<String, Integer> items = new LinkedHashMap<>();    // item id -> lowest durability in percent
+    }
+    public DurGuard dur = new DurGuard();
+
+    /** Particles: particle types you do not want to see (id -> true = hidden). */
+    public static class Parts {
+        public Map<String, Boolean> hidden = new LinkedHashMap<>();
+    }
+    public Parts parts = new Parts();
+
     /** Custom scoreboard (sidebar). */
     public static class Sb {
         public boolean on = false, numbers = true, bg = true, shadow = true, title = true, customColor = false;
         public int bgAlpha = 40, scale = 100, offX = 0, offY = 0;
         public int color = 0xFFFFFFFF, bgColor = 0xFF000000;
+        /** Own scoreboard: replaces the scoreboard of every server (new switch, so old settings never turn it on). */
+        public boolean replace = false;
+        public String sbTitle = "XLetxzX SMP", sbIp = "";
+        public int titleColor = 0xFFFF55FF, nameColor = 0xFFFF77DD;
+        /** Seconds played on each server (key: server address in lower case), counted by the mod. */
+        public Map<String, Long> playtime = new LinkedHashMap<>();
+        public boolean showName = true, showRank = true, showMoney = true, showKills = true, showDeaths = true, showTime = true;
+        /** Extra lines you can add. */
+        public boolean showKd = false, showPops = false, showPing = false, showFps = false, showCoords = false,
+            showClock = false, showOnline = false, showHealth = false, showServerLines = false;
     }
 
     /** Shield tint by state (own shield). */
@@ -189,12 +226,131 @@ public class Config {
         public boolean noCrystalExpl, noExpl, noTotemSnd, noCrystalSnd, smallHand, noBreakParticles;
         public int handScale = 70;
         public boolean sizeThird = true;
-        public Map<String, Integer> itemSizes = new LinkedHashMap<>();   // item id -> size in percent
+        public Map<String, Integer> itemSizes = new LinkedHashMap<>();   // item id -> size in percent (in my hand, first person)
+        public Map<String, Integer> itemSizesOthers = new LinkedHashMap<>();   // in the hands of other players
+        public Map<String, Integer> itemSizesF5 = new LinkedHashMap<>();       // my own hands seen in F5
+        public boolean sizesSplit = false;   // sizes were split into the three views
+
+        /** Item sizes of one view: 0 = in my hand, 1 = other players, 2 = me in F5. */
+        public Map<String, Integer> sizes(int view) { return view == 1 ? itemSizesOthers : view == 2 ? itemSizesF5 : itemSizes; }
         // totem pop chams
         public boolean popChams = false, popSelf = false, popRise = true;
         public int popColor = 0xFFB07CFF;
         public int popOpacity = 55;   // percent
         public int popTime = 20;      // tenths of a second
+        // pop counter above the head ("-3"), orange from 5, red from 10
+        public boolean popCounter = false, popCounterSelf = false;
+        public int popCounterColor = 0xFFFFFFFF, popCounterSize = 100;
+        public boolean popHotbar = true;   // totem icon with your totem count above the hotbar
+        // shield: 0 = in your hand (first person), 1 = other players, 2 = yourself in F5
+        public ShieldView[] shieldViews = {new ShieldView(), new ShieldView(), new ShieldView()};
+    }
+
+    /** Kill Animation: effect, colours and sound when you kill something. */
+    public static class Kill {
+        public boolean on = false;
+        public int anim = 0;                 // KillFx.ANIMS
+        public int color = 0xFFB07CFF, color2 = 0xFF3DD5FF;
+        public boolean rainbow = false, twoColors = true;
+        public int size = 100, amount = 100; // percent
+        public int sound = 1;                // KillFx.SOUNDS, 0 = none
+        public int volume = 70, pitch = 100; // percent
+        public int soundRange = 16;          // blocks: the kill sound only plays for deaths this close to you
+        public boolean players = false;      // only when you kill players
+        public boolean anyDeath = true;      // every death near you, not only your own kills
+        // totem pop sound: replaces the normal totem sound with a chosen one
+        public boolean popSoundOn = false;
+        public int popSound = 9;             // KillFx.SOUNDS, 0 = silent
+        public int popVolume = 70, popPitch = 100;   // percent
+    }
+
+    public Kill kill;
+
+    /** Shield Fixes: shows other players' shields the way they really are (up only while really blocking). */
+    public static class ShieldFix {
+        public boolean on = false;
+        public boolean unstick = true;     // shield goes down when the player attacks or takes a real hit
+        public boolean blockSound = true;  // "shield block" sound at a player: his shield is shown up
+    }
+
+    public ShieldFix shieldFix = new ShieldFix();
+
+    /** Extras > Simply No Shading and Extras > Fullbright. */
+    public static class Light {
+        public boolean noShade = false;     // no shading: blocks, entities, items, clouds equally bright on every side
+        public boolean noAo = false;        // also no dark corners (Smooth Lighting off while this is on)
+        public boolean aoBefore = true;     // the player's Smooth Lighting setting before "No corner shadows"
+        public boolean fullbright = false;  // everything bright, without the Night Vision effect
+        public int brightness = 100;        // percent of the fullbright strength (10 - 100)
+        public boolean brightMenus = false; // menus in a world: the world behind is not darkened
+        public int menuDark = 0;            // how dark it still gets behind menus (0 = fully bright, 100 = normal)
+    }
+
+    public Light light = new Light();
+
+    /** Extras > Skys: switching a sky on switches the other sky packs off. */
+    public boolean skyOnlyOne = true;
+
+    /** Lyrics next to the crosshair. */
+    public static class LyricsStyle {
+        public int side = 0;              // 0 = left and right in turn, 1 = always left, 2 = always right, 3 = below
+        public int dist = 5;              // blocks away from you in the world
+        public int angle = 25;            // degrees to the side of where you look
+        public int gap = 14;              // pixels from the crosshair
+        public int yOff = 0;              // up / down
+        public int size = 100;            // percent
+        public boolean words = true;      // word by word
+        public int color = 0xFFFFFFFF;    // words already sung
+        public int nowColor = 0xFFB07CFF; // the word that is sung right now
+        public int nextColor = 0x66FFFFFF;// words still to come (only when word by word)
+        public boolean shadow = true;
+        public boolean rainbow = false;
+        public int offsetMs = 0;          // earlier (-) or later (+) if the lyrics are not in time
+        public int speed = 100;           // word speed in percent (higher = words come faster)
+        // font
+        public int font = 0;              // number in Ui.FONTS
+        public boolean bold, italic, underline, upper;
+        // box behind the text
+        public boolean box = false;
+        public int boxColor = 0xFF0B0D18, boxAlpha = 140, pad = 4;
+        public boolean boxBorder = false;
+        public int borderColor = 0xFFB07CFF;
+        // outline around the letters
+        public boolean outline = false;
+        public int outlineColor = 0xFF000000;
+        // next line small below
+        public boolean nextLine = false;
+        public int nextSize = 70;         // percent of the main size
+        public int nextAlpha = 50;        // percent visible
+        // animation: 0 = slide + fade, 1 = fade, 2 = pop, 3 = none
+        public int anim = 0;
+        public int fadeMs = 150;
+        // keep the words that were already sung in the "now" colour (karaoke)
+        public boolean karaoke = false;
+    }
+
+    public LyricsStyle lyr = new LyricsStyle();
+
+    /** View Model: where your hands are in first person (each hand on its own). */
+    public static class ViewModel {
+        public boolean on = false;
+        public VmHand main = new VmHand(), off = new VmHand();
+    }
+
+    public static class VmHand {
+        public int x = 0, y = 0, z = 0;              // sideways / up / forward, in hundredths of a block
+        public int rotX = 0, rotY = 0, rotZ = 0;     // degrees
+        public int scale = 100;                      // percent
+    }
+
+    public ViewModel vm = new ViewModel();
+
+    /** How the shield looks in one view: size, position and tilt. */
+    public static class ShieldView {
+        public boolean on = false;
+        public int size = 100;        // percent
+        public int x = 0, y = 0, z = 0;   // sideways / up / forward, in model pixels
+        public int tilt = 0;          // degrees
     }
 
     /** Glow outline on chosen dropped items. */
@@ -222,6 +378,25 @@ public class Config {
         public int mipmap = 0, weather = 3;
         public boolean cullEntities = false, noAnim = false;
         public int cullDist = 64;
+        /** Engine: lower FPS while the game window is in the background (saves CPU / GPU for other apps). */
+        public boolean bgFps = false;
+        public int engineVer = 0;
+        public int bgFpsLimit = 30;
+        /** Engine: at most this many particles of one kind at once (vanilla allows 16384). */
+        public boolean particleCap = true;
+        public int particleMax = 2000;
+        /** Engine: particles further away than this are not made at all. */
+        public boolean particleCull = false;
+        public int particleDist = 32;
+        /** Engine: chests, signs, banners, heads ... further away than this are not drawn. */
+        public boolean beCull = false;
+        public int beDist = 40;
+        /** Engine: armour, held items and capes of far mobs / players are not drawn. */
+        public boolean layerLod = false;
+        public int layerDist = 32;
+        /** Engine: dropped items further away than this are not drawn. */
+        public boolean itemCull = false;
+        public int itemDist = 24;
         /** The boost never changes your render / simulation distance. */
         public boolean keepDistances = true;
     }
@@ -257,6 +432,15 @@ public class Config {
     public Hit hit = new Hit();
     public Keys keys = new Keys();
     public Nick nick = new Nick();
+
+    /** Data protection: online counter (asked once, can be switched off any time). */
+    public static class Privacy {
+        public boolean icons = true;   // show the mod icon next to players who use XLetxzX Styles
+        public boolean asked = false;     // the first-start question was answered
+        public boolean online = false;    // send "I am playing" (your Minecraft name) to the counter
+        public int askedVer = 0;          // 2 = the "show your icon?" question (v1.5) was answered
+    }
+    public Privacy privacy = new Privacy();
     public Sb sb = new Sb();
     public ItemHl ihl = new ItemHl();
     public Cpvp cpvp = new Cpvp();
@@ -268,14 +452,15 @@ public class Config {
     public boolean packMerged = false;
     /** Also use packs from other Minecraft folders / launcher profiles on this PC (read only). */
     public boolean packsEverywhere = true;
-    /** TxT: apply a new texture choice right away (it shows in your hand without clicking Apply). */
+    /** TXT: apply a new texture choice right away (it shows in your hand without clicking Apply). */
     public boolean liveTextures = true;
     public String editPack = "";
     public List<String> installedPacks = new ArrayList<>();
     /** Texture mixer: tile id -> pack file name. */
     public Map<String, String> mix = new LinkedHashMap<>();
     public List<String> favTiles = new ArrayList<>();
-    public int presetStart = 0;                  // 0 nothing, 1 last, 2 default
+    /** Updates page: look for a new version once when the menu is opened (off at the start). */
+    public boolean updAutoCheck = false;    public int presetStart = 0;                 // 0 nothing, 1 last, 2 default
     public String presetLast = "", presetDefault = "";
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -292,10 +477,34 @@ public class Config {
 
     public static void load() {
         try {
-            if (Files.exists(file())) inst = GSON.fromJson(Files.readString(file()), Config.class);
-        } catch (Exception ignored) {}
+            if (Files.exists(file())) {
+                String raw = Files.readString(file());
+                inst = GSON.fromJson(raw, Config.class);
+                lastSaved = raw;
+            }
+        } catch (Exception e) {
+            // never lose the player's settings silently: keep a copy of the file that could not be read
+            System.err.println("[XLetxzX] Could not read settings, keeping a backup: " + e);
+            try { Files.copy(file(), file().resolveSibling("xletxzx_styles.broken.json"), java.nio.file.StandardCopyOption.REPLACE_EXISTING); } catch (Exception ignored) {}
+        }
         if (inst == null) inst = new Config();
         inst.fix();
+        System.out.println("[XLetxzX] settings loaded - " + handInfo());
+        // also save when the game is ended hard (launcher stop, task manager ...): nothing you set is lost
+        try {
+            Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+                try { if (inst != null && !GSON.toJson(inst).equals(lastSaved)) save(); } catch (Throwable ignored) {}
+            }, "XLetxzX settings save"));
+        } catch (Throwable ignored) {}
+    }
+
+    /** Small Handheld Items settings in one line (for the log, to see what was loaded and saved). */
+    static String handInfo() {
+        try {
+            Cpvp c = inst.cpvp;
+            return "small hand " + (c.smallHand ? c.handScale + "%" : "off") + ", my hand " + c.itemSizes
+                + ", others " + c.itemSizesOthers + ", F5 " + c.itemSizesF5;
+        } catch (Throwable t) { return "?"; }
     }
 
     /** Replaces the settings by n but keeps the texture choices, keys, language and look. */
@@ -319,16 +528,59 @@ public class Config {
         try { return GSON.fromJson(json, Config.class); } catch (Exception e) { return null; }
     }
 
-    public static void save() {
-        try { Files.writeString(file(), GSON.toJson(get())); } catch (Exception ignored) {}
+    private static volatile String lastSaved;
+    private static long lastCheck;
+
+    /**
+     * Saves safely: first into a temporary file, then it replaces the real one in one step. So a crash or a
+     * closed game while saving can never leave a broken (and then reset) settings file.
+     */
+    public static synchronized void save() {
+        try {
+            String json = GSON.toJson(get());
+            java.nio.file.Path tmp = file().resolveSibling("xletxzx_styles.json.tmp");
+            Files.writeString(tmp, json);
+            try {
+                Files.move(tmp, file(), java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE);
+            } catch (Exception e) {
+                Files.move(tmp, file(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            }
+            lastSaved = json;
+        } catch (Exception e) {
+            System.err.println("[XLetxzX] Could not save settings: " + e);
+        }
     }
+
+    /** Every few seconds: saves when anything changed (also typed text, keys ...), so nothing you set is lost. */
+    static void autosave() {
+        long now = System.currentTimeMillis();
+        if (now - lastCheck < 3000 || inst == null || saving) return;
+        lastCheck = now;
+        // building the whole settings text takes a moment: done on a background thread, so the game never stutters
+        saving = true;
+        SAVER.execute(() -> {
+            try {
+                String json = GSON.toJson(inst);
+                if (!json.equals(lastSaved)) save();
+            } catch (Exception ignored) {   // changed while it was read: simply checked again in 3 seconds
+            } finally { saving = false; }
+        });
+    }
+
+    private static volatile boolean saving;
+    private static final java.util.concurrent.ExecutorService SAVER = java.util.concurrent.Executors.newSingleThreadExecutor(r -> {
+        Thread t = new Thread(r, "XLetxzX settings autosave");
+        t.setDaemon(true);
+        t.setPriority(Thread.MIN_PRIORITY);
+        return t;
+    });
 
     private static Hud defaultHud(String k) {
         int i = HudRenderer.indexOf(k);
         Hud h = new Hud();
         h.x = 4 + (i / 9) * 118;
         h.y = 4 + (i % 9) * 22;
-        h.on = k.equals("fps") || k.equals("coords") || k.equals("cps");
+        h.on = false;   // new players start with nothing switched on
         return h;
     }
 
@@ -336,6 +588,8 @@ public class Config {
         if (hud == null) hud = new LinkedHashMap<>();
         if (tweaks == null) tweaks = new Tweaks();
         if (fx == null) fx = new Fx();
+        if (light == null) light = new Light();
+        if (shieldFix == null) shieldFix = new ShieldFix();
         if (fx.menuKey <= 0) fx.menuKey = 344;
         // options removed because they gave an unfair advantage or a disadvantage
         if (tweaks.hideArmor || tweaks.noNausea || fx.fullbright) legacyTweaks = true;
@@ -348,7 +602,26 @@ public class Config {
         if (uiVer < 1) { bgAlpha = 170; uiVer = 1; }
         if (cross == null) cross = new Cross();
         if (nick == null) nick = new Nick();
+        if (names == null) names = new Names();
+        if (dur == null) dur = new DurGuard();
+        if (dur.items == null) dur.items = new LinkedHashMap<>();
+        if (parts == null) parts = new Parts();
+        if (parts.hidden == null) parts.hidden = new LinkedHashMap<>();
+        if (perf.bgFpsLimit < 1) perf.bgFpsLimit = 30;
+        // the first engine-boost build had "lower FPS in the background" on by itself: it could also slow the
+        // game while playing, so it is switched off once (you can turn it on again)
+        if (perf.engineVer < 1) { perf.bgFps = false; perf.engineVer = 1; }
+        if (perf.particleMax < 100) perf.particleMax = 2000;
+        if (perf.particleDist < 8) perf.particleDist = 32;
+        if (perf.beDist < 8) perf.beDist = 40;
+        if (perf.layerDist < 8) perf.layerDist = 32;
+        if (perf.itemDist < 8) perf.itemDist = 24;
+        if (privacy == null) privacy = new Privacy();
         if (sb == null) sb = new Sb();
+        if (sb.sbTitle == null) sb.sbTitle = "XLetxzX SMP";
+        if (sb.sbIp == null) sb.sbIp = "";
+        if (sb.playtime == null) sb.playtime = new LinkedHashMap<>();
+        if (sb.scale < 50 || sb.scale > 200) sb.scale = 100;
         if (ihl == null) ihl = new ItemHl();
         if (shield == null) shield = new Shield();
         if (phys == null) phys = new Phys();
@@ -359,14 +632,49 @@ public class Config {
         if (hit == null) hit = new Hit();
         if (cpvp == null) cpvp = new Cpvp();
         if (cpvp.itemSizes == null) cpvp.itemSizes = new LinkedHashMap<>();
+        if (cpvp.itemSizesOthers == null) cpvp.itemSizesOthers = new LinkedHashMap<>();
+        if (cpvp.itemSizesF5 == null) cpvp.itemSizesF5 = new LinkedHashMap<>();
+        if (!cpvp.sizesSplit) {   // before: one list for everything ("Also in third person") - keep it for you in F5
+            cpvp.sizesSplit = true;
+            if (cpvp.sizeThird) cpvp.itemSizesF5.putAll(cpvp.itemSizes);
+        }
+        if (lyr == null) lyr = new LyricsStyle();
+        if (kill == null) {   // first start with the new Kill Animation page: take over the old setting
+            kill = new Kill();
+            kill.on = fx.killAnim;
+            kill.sound = fx.killSound ? 1 : 0;
+        }
+        if (vm == null) vm = new ViewModel();
+        if (vm.main == null) vm.main = new VmHand();
+        if (vm.off == null) vm.off = new VmHand();
+        if (cpvp.shieldViews == null || cpvp.shieldViews.length < 3) {
+            ShieldView[] v = {new ShieldView(), new ShieldView(), new ShieldView()};
+            if (cpvp.shieldViews != null) for (int i = 0; i < cpvp.shieldViews.length; i++) if (cpvp.shieldViews[i] != null) v[i] = cpvp.shieldViews[i];
+            cpvp.shieldViews = v;
+        }
+        for (int i = 0; i < 3; i++) if (cpvp.shieldViews[i] == null) cpvp.shieldViews[i] = new ShieldView();
         if (glow == null) glow = new Glow();
         if (glow.items == null) glow.items = new LinkedHashMap<>();
         if (editPack == null) editPack = "";
         if (installedPacks == null) installedPacks = new ArrayList<>();
         if (mix == null) mix = new LinkedHashMap<>();
+        // the old "Glint" choice is now split into Item Glint and Armor Glint
+        if (mix.containsKey("glint")) {
+            String g = mix.remove("glint");
+            if (g != null) { mix.putIfAbsent("glint_item", g); mix.putIfAbsent("glint_armor", g); }
+        }
         if (favTiles == null) favTiles = new ArrayList<>();
         if (presetLast == null) presetLast = "";
         if (presetDefault == null) presetDefault = "";
+        // Gson fills Map fields with its own tree map (slow look-ups, done many times per frame): use hash maps
+        hud = new LinkedHashMap<>(hud);
+        mix = new LinkedHashMap<>(mix);
+        if (opac != null && opac.items != null) opac.items = new LinkedHashMap<>(opac.items);
+        ihl.items = new LinkedHashMap<>(ihl.items);
+        glow.items = new LinkedHashMap<>(glow.items);
+        cpvp.itemSizes = new LinkedHashMap<>(cpvp.itemSizes);
+        cpvp.itemSizesOthers = new LinkedHashMap<>(cpvp.itemSizesOthers);
+        cpvp.itemSizesF5 = new LinkedHashMap<>(cpvp.itemSizesF5);
         for (String k : HudRenderer.KEYS) hud.putIfAbsent(k, defaultHud(k));
         if (hudVer < 1) {
             Hud se = hud.get("session");

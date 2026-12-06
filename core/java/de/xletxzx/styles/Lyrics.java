@@ -131,6 +131,17 @@ final class Lyrics {
         return idx;
     }
 
+    /** Number of the line that is sung at pos (-1 = before the first line). */
+    static int lineAt(double pos) { return index(pos); }
+
+    static String text(int i) { String[] x = texts; return i >= 0 && i < x.length ? x[i] : ""; }
+
+    /** Start of line i in ms. */
+    static int start(int i) { int[] t = times; return i >= 0 && i < t.length ? t[i] : 0; }
+
+    /** End of line i in ms (start of the next line, or 6 s later for the last one). */
+    static int end(int i) { int[] t = times; return i + 1 < t.length ? t[i + 1] : start(i) + 6000; }
+
     static String prev(double pos) { int i = index(pos) - 1; String[] x = texts; return i >= 0 && i < x.length ? x[i] : ""; }
     static String cur(double pos) { int i = index(pos); String[] x = texts; return i >= 0 && i < x.length ? x[i] : ""; }
     static String next(double pos) { int i = index(pos) + 1; String[] x = texts; return i >= 0 && i < x.length ? x[i] : ""; }

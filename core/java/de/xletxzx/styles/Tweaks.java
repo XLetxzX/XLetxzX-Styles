@@ -31,7 +31,8 @@ final class Tweaks {
 
     private static String sig(Config.Tweaks t) {
         return t.lowShield + "," + t.shieldDrop + "," + t.lowTotem + "," + t.totemDrop + "," + t.lowTotemPop + "," + t.popScale
-            + "," + t.noPumpkin + "," + t.noVignette + "," + t.smallShield + "," + t.shieldScale;
+            + "," + t.noPumpkin + "," + t.noVignette + "," + t.smallShield + "," + t.shieldScale
+            + "," + noShade();
     }
 
     /** Remembers the current state as already applied (call once at start). */
@@ -40,8 +41,29 @@ final class Tweaks {
     static Path dir() { return PackManager.dir().resolve(PACK); }
     static String id() { return "file/" + PACK; }
 
+    /**
+     * Puts the pack "XLetxzX Styles" into the resourcepacks folder (called at every game start), with the
+     * description "XLetxzX Styles" and the mod icon. Existing contents are kept.
+     */
+    static void ensureFolder() {
+        try {
+            Files.createDirectories(dir());
+            Files.writeString(dir().resolve("pack.mcmeta"),
+                "{\"pack\":{\"description\":\"XLetxzX Styles\",\"min_format\":[75,0],\"max_format\":[75,0]},"
+                // "Simply No Shading" changes light.glsl for entities only - tell Sodium that is fine (no warning)
+                + "\"sodium\":{\"ignored_shaders\":[\"light.glsl\",\"rendertype_clouds.vsh\"]}}");
+            if (!Files.exists(dir().resolve("pack.png"))) {
+                try (InputStream in = Tweaks.class.getResourceAsStream("/assets/xletxzx/icon.png")) {
+                    if (in != null) Files.write(dir().resolve("pack.png"), in.readAllBytes());
+                }
+            }
+        } catch (Exception e) {
+            System.err.println("[XLetxzX] Could not create the XLetxzX Styles pack: " + e);
+        }
+    }
+
     static boolean any(Config.Tweaks t) {
-        return t.smallShield || t.lowShield || t.lowTotem || t.lowTotemPop || t.noPumpkin || t.noVignette;
+        return t.smallShield || t.lowShield || t.lowTotem || t.lowTotemPop || t.noPumpkin || t.noVignette || noShade();
     }
 
     /** Rebuilds the generated pack and reloads resources. */
@@ -64,13 +86,8 @@ final class Tweaks {
         try {
             for (String old : LEGACY) wipe(PackManager.dir().resolve(old));
             wipe(dir());
+            ensureFolder();   // the pack is always in the resourcepacks folder
             if (tw || mixOn) {
-                Files.createDirectories(dir());
-                Files.writeString(dir().resolve("pack.mcmeta"),
-                    "{\"pack\":{\"description\":\"XLetxzX Styles - tweaks and textures\",\"min_format\":[75,0],\"max_format\":[75,0]}}");
-                try (InputStream in = Tweaks.class.getResourceAsStream("/assets/xletxzx/icon.png")) {
-                    if (in != null) Files.write(dir().resolve("pack.png"), in.readAllBytes());
-                } catch (Exception ignored) {}
                 if (tw) generate(mc.getResourceManager(), t);
                 if (mixOn) PacksPanel.copyMix(dir());
             }
@@ -94,6 +111,38 @@ final class Tweaks {
         }
         if (t.noPumpkin) transparent(rm, "textures/misc/pumpkinblur.png");
         if (t.noVignette) transparent(rm, "textures/misc/vignette.png");
+        if (noShade()) noShadeShaders(rm);
+    }
+
+    /** Simply No Shading is on (Extras). */
+    static boolean noShade() {
+        Config.Light l = Config.get().light;
+        return l != null && l.noShade;
+    }
+
+    /**
+     * Simply No Shading for everything that is not a block: players, mobs, items, block entities (chests, signs ...)
+     * and clouds are lit evenly from all sides - no darker side, no darker bottom.
+     */
+    private static void noShadeShaders(ResourceManager rm) {
+        try {
+            Resource light = vanilla(rm, "shaders/include/light.glsl");
+            if (light != null) {
+                String s = readString(light);
+                String flat = s.replaceAll("float lightAccum = [^;]*;", "float lightAccum = 1.0;");
+                if (!flat.equals(s)) Files.writeString(out("shaders/include/light.glsl"), flat);
+            }
+        } catch (Exception e) { System.err.println("[XLetxzX] no shading (entities): " + e); }
+        try {
+            Resource clouds = vanilla(rm, "shaders/core/rendertype_clouds.vsh");
+            if (clouds != null) {
+                String s = readString(clouds);
+                String flat = s.replace("vec4(0.7, 0.7, 0.7, 1.0)", "vec4(1.0, 1.0, 1.0, 1.0)")
+                               .replace("vec4(0.8, 0.8, 0.8, 1.0)", "vec4(1.0, 1.0, 1.0, 1.0)")
+                               .replace("vec4(0.9, 0.9, 0.9, 1.0)", "vec4(1.0, 1.0, 1.0, 1.0)");
+                if (!flat.equals(s)) Files.writeString(out("shaders/core/rendertype_clouds.vsh"), flat);
+            }
+        } catch (Exception e) { System.err.println("[XLetxzX] no shading (clouds): " + e); }
     }
 
     // ---------------------------------------------------------------- vanilla access

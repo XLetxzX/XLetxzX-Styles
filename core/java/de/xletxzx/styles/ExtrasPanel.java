@@ -15,11 +15,11 @@ import java.util.Set;
 
 /** EXTRAS content of the XLetxzX menu (drawn inside the menu window). */
 final class ExtrasPanel {
-    static final int HUD = 1, FEATURES = 2, TWEAKS = 3, PERF = 4, PACKLIST = 5, BLOCK = 6, FONTS = 7, CROSS = 8, HIT = 9, NICK = 10, ITEMHL = 11, SCORE = 12, SHIELD = 13, PHYS = 14, BLUR = 15, SATU = 16, CPVP = 17, OPAC = 18;
-    static final int[] SIDE_TABS = {HUD, FEATURES, TWEAKS, PERF, CPVP, BLOCK, CROSS, HIT, SHIELD, PHYS, BLUR, SATU, OPAC, NICK, ITEMHL, FONTS};
-    private static final String[] TABS = {"", "HUD Modules", "Features", "Tweaks", "Performance", "Pack list", "Block Highlight", "Fonts", "Crosshair", "Hit Color", "Nick", "Item Highlighter", "Scoreboard", "Shield Status", "Item Physics", "Motion Blur", "Colour Saturation", "CPvP", "Opacity Editor"};
-    private static final String[] GLYPH = {"","@crafting_table","@nether_star","@comparator","@firework_rocket","@bookshelf","@glowstone","@spectral_arrow","@diamond_sword","@name_tag","@spyglass","@oak_sign","@writable_book","@shield","@dropper","@ender_eye","@red_dye","@end_crystal","@glass"};
-    private static final int[] GCOL = {0, 0xFF3D8BFF, 0xFFFFB02E, 0xFFFF5C5C, 0xFFFF8A3D, 0xFFB07CFF, 0xFF3DD5FF, 0xFFFF4FA3, 0xFF3DDC84, 0xFFFF5C5C, 0xFFFFB02E, 0xFF3DD5FF, 0xFFB07CFF, 0xFF3D8BFF, 0xFFFFB02E, 0xFF3DD5FF, 0xFFFF4FA3, 0xFFFF5C5C, 0xFFB07CFF};
+    static final int HUD = 1, FEATURES = 2, TWEAKS = 3, PERF = 4, PACKLIST = 5, BLOCK = 6, FONTS = 7, CROSS = 8, HIT = 9, NICK = 10, ITEMHL = 11, SCORE = 12, SHIELD = 13, PHYS = 14, BLUR = 15, SATU = 16, CPVP = 17, OPAC = 18, VIEWMODEL = 19, SPOTIFY = 20, KILL = 21, POP = 22, SKY = 23, HAND = 24, CHAMS = 25, SFIX = 26, SHADE = 27, FULLB = 28, NAMES = 29, DURA = 30, PARTS = 31;
+    static final int[] SIDE_TABS = {HUD, FEATURES, SPOTIFY, KILL, SKY, TWEAKS, PERF, CPVP, HAND, DURA, PARTS, POP, CHAMS, VIEWMODEL, BLOCK, CROSS, HIT, SHIELD, SFIX, SHADE, FULLB, PHYS, BLUR, SATU, OPAC, NICK, NAMES, SCORE, ITEMHL, FONTS};
+    private static final String[] TABS = {"", "HUD Modules", "Features", "Tweaks", "Performance", "Pack list", "Block Highlight", "Fonts", "Crosshair", "Hit Color", "Nick", "Item Highlighter", "Scoreboard", "Shield Status", "Item Physics", "Motion Blur", "Colour Saturation", "CPvP", "Opacity Editor", "View Model", "Spotify HUD + Lyrics", "Kill Animation", "Pop Counter", "Skys", "Small Handheld Items", "Pop Chams", "🛡 Shield Fixes", "Simply No Shading", "Fullbright", "Names", "Durability Guard", "Particles"};
+    private static final String[] GLYPH = {"","@crafting_table","@nether_star","@comparator","@firework_rocket","@bookshelf","@glowstone","@spectral_arrow","@diamond_sword","@name_tag","@spyglass","@oak_sign","@writable_book","@shield","@dropper","@ender_eye","@red_dye","@end_crystal","@glass","@armor_stand","@music_disc_cat","@wither_skeleton_skull","@totem_of_undying","@daylight_detector","@iron_sword","@ghast_tear","@shield","@white_concrete","@glowstone","@player_head","@anvil","@blaze_powder"};
+    private static final int[] GCOL = {0, 0xFF3D8BFF, 0xFFFFB02E, 0xFFFF5C5C, 0xFFFF8A3D, 0xFFB07CFF, 0xFF3DD5FF, 0xFFFF4FA3, 0xFF3DDC84, 0xFFFF5C5C, 0xFFFFB02E, 0xFF3DD5FF, 0xFFB07CFF, 0xFF3D8BFF, 0xFFFFB02E, 0xFF3DD5FF, 0xFFFF4FA3, 0xFFFF5C5C, 0xFFB07CFF, 0xFF3DDC84, 0xFF1DB954, 0xFFFF4040, 0xFFFFB02E, 0xFF3DD5FF, 0xFF3DDC84, 0xFFB07CFF, 0xFF3D8BFF, 0xFF9A9CB8, 0xFFFFC83D, 0xFF3DD5FF, 0xFFFF8A3D, 0xFFFFB02E};
     private static final String[] MODES = {"Text", "Border", "Background"};
     static final int SIDE = 130;
 
@@ -72,28 +72,50 @@ final class ExtrasPanel {
             results(cx, cy, cw, ch);
         } else if (tab == HUD) {
             hudTab(cx, cy, cw, ch);
+            copyCode(cx + cw / 2 - 45, cy - 2, 90);
         } else if (tab == PACKLIST) {
             packs(cx, cy, cw, ch);
         } else {
             viewTop = cy; viewBot = cy + ch;
             Ui.clip(cx - 2, cy - 2, cw + 4, ch + 4);
             int end;
+            // "how it looks" picture at the top of the page (HUD Modules has the HUD Editor instead)
+            int py = cy - scroll;
+            // the settings of this page as a code (pasted again on the Presets page)
+            copyCode(cx + cw - 96, py, 96);
+            Ui.text("Share this page:", cx + cw - 96 - Ui.w("Share this page:") - 6, py + 4, Ui.muted());
+            py += 22;
+            py = Previews.draw(tab, cx, py, cw);
             switch (tab) {
-                case FEATURES: end = features(cx, cy - scroll, cw); break;
-                case TWEAKS: end = tweaks(cx, cy - scroll, cw); break;
-                case BLOCK: end = block(cx, cy - scroll, cw); break;
-                case FONTS: end = fonts(cx, cy - scroll, cw); break;
-                case CROSS: end = cross(cx, cy - scroll, cw); break;
-                case HIT: end = hit(cx, cy - scroll, cw); break;
-                case NICK: end = nick(cx, cy - scroll, cw); break;
-                case ITEMHL: end = items(cx, cy - scroll, cw); break;
-                case SHIELD: end = shieldTab(cx, cy - scroll, cw); break;
-                case PHYS: end = physTab(cx, cy - scroll, cw); break;
-                case BLUR: end = blurTab(cx, cy - scroll, cw); break;
-                case SATU: end = satTab(cx, cy - scroll, cw); break;
-                case CPVP: end = cpvpTab(cx, cy - scroll, cw); break;
-                case OPAC: end = opacTab(cx, cy - scroll, cw); break;
-                default: end = perf(cx, cy - scroll, cw); break;
+                case FEATURES: end = features(cx, py, cw); break;
+                case TWEAKS: end = tweaks(cx, py, cw); break;
+                case BLOCK: end = block(cx, py, cw); break;
+                case FONTS: end = fonts(cx, py, cw); break;
+                case CROSS: end = cross(cx, py, cw); break;
+                case HIT: end = hit(cx, py, cw); break;
+                case NICK: end = nick(cx, py, cw); break;
+                case NAMES: end = namesTab(cx, py, cw); break;
+                case SCORE: end = scoreTab(cx, py, cw); break;
+                case DURA: end = duraTab(cx, py, cw); break;
+                case PARTS: end = partsTab(cx, py, cw); break;
+                case ITEMHL: end = items(cx, py, cw); break;
+                case SHIELD: end = shieldTab(cx, py, cw); break;
+                case PHYS: end = physTab(cx, py, cw); break;
+                case BLUR: end = blurTab(cx, py, cw); break;
+                case SATU: end = satTab(cx, py, cw); break;
+                case CPVP: end = cpvpTab(cx, py, cw); break;
+                case OPAC: end = opacTab(cx, py, cw); break;
+                case VIEWMODEL: end = viewModelTab(cx, py, cw); break;
+                case SPOTIFY: end = spotifyTab(cx, py, cw); break;
+                case KILL: end = killTab(cx, py, cw); break;
+                case POP: end = popTab(cx, py, cw); break;
+                case SKY: end = skyTab(cx, py, cw); break;
+                case HAND: end = handTab(cx, py, cw); break;
+                case CHAMS: end = chamsTab(cx, py, cw); break;
+                case SFIX: end = sfixTab(cx, py, cw); break;
+                case SHADE: end = shadeTab(cx, py, cw); break;
+                case FULLB: end = fullbTab(cx, py, cw); break;
+                default: end = perf(cx, py, cw); break;
             }
             Ui.unclip();
             maxScroll = Math.max(0, end + scroll - (cy + ch));
@@ -151,12 +173,15 @@ final class ExtrasPanel {
         if (y >= viewTop - 2 && y + 16 <= viewBot + 2) { ctxOn = true; ctxId = id; ctxHint = hint; ctxX = x; ctxY = y; ctxW = w; }
     }
 
-    static String ctxText() { return "nick".equals(ctxId) ? Config.get().nick.name : "preset".equals(ctxId) ? PresetsPanel.name : itemQ; }
+    static String ctxText() { return "nick".equals(ctxId) ? Config.get().nick.name : "sbtitle".equals(ctxId) ? Config.get().sb.sbTitle : "sbip".equals(ctxId) ? Config.get().sb.sbIp :"preset".equals(ctxId) ? PresetsPanel.name : "pcode".equals(ctxId) ? PresetsPanel.code : itemQ; }
 
     static void setCtx(String t) {
         if ("nick".equals(ctxId)) Config.get().nick.name = t == null ? "" : t;
+        else if ("sbtitle".equals(ctxId)) Config.get().sb.sbTitle = t == null ? "" : t;
+        else if ("sbip".equals(ctxId)) Config.get().sb.sbIp = t == null ? "" : t;
         else if ("preset".equals(ctxId)) PresetsPanel.name = t == null ? "" : t;
-        else if ("items".equals(ctxId) || "glow".equals(ctxId) || "isize".equals(ctxId) || "iopac".equals(ctxId)) itemQ = t == null ? "" : t;
+        else if ("pcode".equals(ctxId)) PresetsPanel.code = t == null ? "" : t;
+        else if ("items".equals(ctxId) || "glow".equals(ctxId) || "isize".equals(ctxId) || "iopac".equals(ctxId) || "dur".equals(ctxId) || "parts".equals(ctxId)) itemQ = t == null ? "" : t;
     }
 
     private void sidebar(int x0, int y0, int H) {
@@ -164,24 +189,24 @@ final class ExtrasPanel {
         Ui.card(x0, y0, SIDE, H, false, false);
         Ui.text("Extras", x0 + 10, y0 + 8, 0xFFFFFFFF);
         int hudOn = 0;
-        for (String k : HudRenderer.KEYS) if (c.hud.get(k).on) hudOn++;
+        for (String k : HudRenderer.KEYS) if (inHudList(k) && c.hud.get(k).on) hudOn++;
         Ui.text(hudOn + " modules on", x0 + 10, y0 + 19, Ui.accent());
-        int top = y0 + 58, bot = y0 + H - 52;
+        int top = y0 + 58, bot = y0 + H - 6;   // the list uses the whole height now
         sideX1 = x0 + SIDE;
-        int total = SIDE_TABS.length * 20 + 4 * 16;
+        int total = SIDE_TABS.length * 20 + 16;
         sideMax = Math.max(0, total - (bot - top));
         sideScroll = Math.max(0, Math.min(sideMax, sideScroll));
         Ui.clip(x0, top - 2, SIDE, bot - top + 2);
         int y = top - sideScroll;
         for (int i : SIDE_TABS) {
-            String head = i == HUD ? "Modules" : i == TWEAKS ? "Gameplay" : i == CPVP ? null : i == BLOCK ? "Visuals" : i == NICK ? "Extras" : null;
+            String head = i == HUD ? "Modules" : null;   // every page is in one list: Modules
             if (head != null) {
                 Ui.text(Tr.t(head).toUpperCase(), x0 + 10, y + 5, Ui.muted());
                 Ui.fill(x0 + 8, y + 14, SIDE - 16, 1, 0x22FFFFFF);
                 y += 16;
             }
-            String count = i == HUD ? hudOn + "/" + HudRenderer.KEYS.length
-                : i == FEATURES ? featuresOn() + "/3" : i == TWEAKS ? tweaksOn() + "/5" : i == BLOCK ? blockOn() + "/4" : i == CROSS ? (Config.get().cross.on ? "on" : "off") : i == HIT ? (Config.get().hit.on ? "on" : "off") : i == NICK ? (Config.get().nick.on ? "on" : "off") : i == ITEMHL ? (Config.get().ihl.on ? "on" : "off") : i == SHIELD ? (Config.get().shield.on ? "on" : "off") : i == PHYS ? (Config.get().phys.on ? "on" : "off") : i == BLUR ? (Config.get().post.blurOn ? "on" : "off") : i == SATU ? (Config.get().post.satOn ? "on" : "off") : i == CPVP ? cpvpOn() + "/9" : i == OPAC ? (Config.get().opac.any() ? "on" : "off") : "";
+            String count = i == HUD ? hudOn + "/" + listedHud()
+                : i == FEATURES ? featuresOn() + "/2" : i == KILL ? (Config.get().kill.on ? "on" : "off") : i == POP ? (Config.get().cpvp.popCounter ? "on" : "off") : i == SKY ? String.valueOf(Skys.found.size()) : i == SPOTIFY ? ((Config.get().hud.get("spotify").on ? 1 : 0) + (Config.get().hud.get("lyrics").on ? 1 : 0)) + "/2" : i == TWEAKS ? tweaksOn() + "/5" : i == BLOCK ? blockOn() + "/4" : i == CROSS ? (Config.get().cross.on ? "on" : "off") : i == HIT ? (Config.get().hit.on ? "on" : "off") : i == NICK ? (Config.get().nick.on ? "on" : "off") : i == NAMES ? (Config.get().names.own ? "on" : "off") : i == SCORE ? (Config.get().sb.replace ? "on" : "off") : i == DURA ? (Config.get().dur.on ? "on" : "off") : i == PARTS ? String.valueOf(partsOff()) :i == ITEMHL ? (Config.get().ihl.on ? "on" : "off") : i == SHIELD ? (Config.get().shield.on ? "on" : "off") : i == PHYS ? (Config.get().phys.on ? "on" : "off") : i == BLUR ? (Config.get().post.blurOn ? "on" : "off") : i == SATU ? (Config.get().post.satOn ? "on" : "off") : i == CPVP ? cpvpOn() + "/6" : i == CHAMS ? (Config.get().cpvp.popChams ? "on" : "off") : i == SFIX ? (Config.get().shieldFix.on ? "on" : "off") : i == SHADE ? (Config.get().light.noShade ? "on" : "off") : i == FULLB ? (Config.get().light.fullbright ? "on" : "off") : i == HAND ? handOn() + "/6" : i == OPAC ? (Config.get().opac.any() ? "on" : "off") : i == VIEWMODEL ? (Config.get().vm.on ? "on" : "off") : "";
             if (y + 19 > top - 2 && y < bot && navRow(i, x0 + 4, y, SIDE - 8, 19, count)) { setTab(i); query = ""; }
             y += 20;
         }
@@ -190,16 +215,12 @@ final class ExtrasPanel {
             int bh = Math.max(12, (bot - top) * (bot - top) / total);
             Ui.rrect(x0 + SIDE - 3, top + (int) ((bot - top - bh) * (sideScroll / (float) sideMax)), 2, bh, 1, Ui.alpha(Ui.accent(), 200));
         }
-        y = y0 + H - 46;
-        if (toolRow("@crafting_table", 0xFF3D8BFF, "HUD Editor", x0 + 4, y, SIDE - 8)) after = () -> minecraft.setScreen(new HudEditorScreen(minecraft.screen));
-        y += 22;
-        if (toolRow("@barrier", 0xFFFF5C5C, "Reset HUD", x0 + 4, y, SIDE - 8)) { Config.resetHudPositions(); toast("HUD positions reset."); }
+        // (HUD Editor is on the HUD Modules page; "HUD Editor" / "Reset HUD" are no longer at the bottom here)
     }
 
     private int featuresOn() {
         Config.Fx f = Config.get().fx;
-        return (f.zoom ? 1 : 0) + (f.killAnim ? 1 : 0)
-            + (Config.get().hud.get("spotify").on || Config.get().hud.get("lyrics").on ? 1 : 0);
+        return (f.zoom ? 1 : 0) + (f.noBob ? 1 : 0);
     }
 
     private int blockOn() {
@@ -255,7 +276,17 @@ final class ExtrasPanel {
             Ui.fill(x, y, w, h, 0x1AFFFFFF);
         }
         badge(GLYPH[i], GCOL[i], x + 5, y + (h - 16) / 2);
-        Ui.text(TABS[i], x + 24, y + (h - 8) / 2, on || hv ? 0xFFFFFFFF : 0xFFDDDDEE);
+        // long names are written smaller so they fit next to the counter
+        int room = w - 24 - (count.isEmpty() ? 4 : Ui.w(count) + 8);
+        int tcol = on || hv ? 0xFFFFFFFF : 0xFFDDDDEE;
+        if (Ui.w(TABS[i]) > room) {
+            float sc = Math.max(0.6f, room / (float) Ui.w(TABS[i]));
+            Ui.g.pose().pushMatrix();
+            Ui.g.pose().translate(x + 24, y + (h - 8 * sc) / 2f);
+            Ui.g.pose().scale(sc, sc);
+            Ui.text(TABS[i], 0, 0, tcol);
+            Ui.g.pose().popMatrix();
+        } else Ui.text(TABS[i], x + 24, y + (h - 8) / 2, tcol);
         if (!count.isEmpty()) Ui.textR(count, x + w - 4, y + (h - 8) / 2, on ? 0xFFFFFFFF : Ui.accent());
         if (hv && Ui.pressed) { Ui.pressed = false; return true; }
         return false;
@@ -384,13 +415,22 @@ final class ExtrasPanel {
     }
 
     // ================================================================ HUD MODULES
-    private static final String[] HUD_GLYPH = {"@redstone","@lead","@clock","@map","@compass","@sugar","@lever","@clock","@writable_book","@redstone_lamp","@torch","@ender_chest","@apple","@cooked_beef","@experience_bottle","@daylight_detector","@potion","@netherite_sword","@diamond_sword","@anvil","@diamond_chestplate","@totem_of_undying","@end_crystal","@golden_apple","@ender_pearl","@splash_potion","@arrow","@chest","@comparator","@music_disc_cat","@paper","@glowstone"};
-    private static final int[] CAT_COL = {0xFF3D8BFF, 0xFFFF5C5C, 0xFFFFB02E, 0xFF3DDC84, 0xFFB07CFF};
+    private static final String[] HUD_GLYPH = {"@redstone","@lead","@clock","@map","@compass","@sugar","@lever","@clock","@writable_book","@redstone_lamp","@repeater","@observer","@torch","@ender_chest","@apple","@cooked_beef","@experience_bottle","@daylight_detector","@potion","@netherite_sword","@diamond_sword","@anvil","@diamond_chestplate","@totem_of_undying","@end_crystal","@golden_apple","@ender_pearl","@splash_potion","@arrow","@chest","@comparator","@music_disc_cat","@paper","@glowstone"};
+    private static final int[] CAT_COL = {0xFF3D8BFF, 0xFFFF5C5C, 0xFFFFB02E, 0xFF3DDC84, 0xFFB07CFF, 0xFF3D8BFF, 0xFF9A9CB8, 0xFFFFC83D};
+
+    /** Spotify HUD and lyrics are set on their own page "Spotify HUD + Lyrics", not in the HUD Modules list. */
+    static boolean inHudList(String key) { return !key.equals("spotify") && !key.equals("lyrics"); }
+
+    static int listedHud() {
+        int n = 0;
+        for (String k : HudRenderer.KEYS) if (inHudList(k)) n++;
+        return n;
+    }
 
     private void hudTab(int x, int y, int w, int h) {
         Config c = Config.get();
         Ui.text("HUD Modules", x, y, Ui.text());
-        Ui.textR(HudRenderer.KEYS.length + " modules", x + w, y, Ui.muted());
+        Ui.textR(listedHud() + " modules", x + w, y, Ui.muted());
         int by = y + 14;
         if (Ui.button("HUD Editor", x, by, w, 16, true)) after = () -> minecraft.setScreen(new HudEditorScreen(minecraft.screen));
 
@@ -400,16 +440,19 @@ final class ExtrasPanel {
         splitX = rx - 4;
 
         // left: module list grouped by category
-        int rows = HudRenderer.KEYS.length * 22 + HudRenderer.CAT_NAMES.length * 14;
+        int rows = listedHud() * 22 + HudRenderer.CAT_NAMES.length * 14;
         maxL = Math.max(0, rows - lh);
         scrollL = Math.max(0, Math.min(maxL, scrollL));
         Ui.clip(x, top, lw + 4, lh);
         int ry = top - scrollL;
         for (int cat = 0; cat < HudRenderer.CAT_NAMES.length; cat++) {
+            boolean any = false;
+            for (int i = 0; i < HudRenderer.KEYS.length; i++) if (HudRenderer.CAT[i] == cat && inHudList(HudRenderer.KEYS[i])) any = true;
+            if (!any) continue;   // e.g. "Media": Spotify HUD and lyrics have their own page now
             Ui.text(Tr.t(HudRenderer.CAT_NAMES[cat]).toUpperCase(), x + 2, ry + 1, Ui.muted());
             ry += 14;
             for (int i = 0; i < HudRenderer.KEYS.length; i++) {
-                if (HudRenderer.CAT[i] != cat) continue;
+                if (HudRenderer.CAT[i] != cat || !inHudList(HudRenderer.KEYS[i])) continue;
                 String k = HudRenderer.KEYS[i];
                 Config.Hud hh = c.hud.get(k);
                 boolean selRow = k.equals(hudSel);
@@ -546,32 +589,433 @@ final class ExtrasPanel {
         f.zoomFov = sl("zfov", "Zoom FOV", String.valueOf(f.zoomFov), x, y, w, f.zoomFov, 30, 80);
         y += 30;
 
-        y = section("Kill animation", x, y, w);
-        f.killAnim = tog("Kill animation", x, y, w, f.killAnim);
+        Ui.text("The Kill Animation has its own page now (Extras > Kill Animation).", x, y, Ui.muted());
         y += 20;
-        rowLabel("Effect", x, y);
-        int n = XLetxzXStyles.KILL_TYPES.length;
-        if (Ui.button("<", x + w - 130, y, 18, 16, false)) f.killType = (f.killType + n - 1) % n;
-        Ui.textC(XLetxzXStyles.KILL_TYPES[f.killType], x + w - 65, y + 4, Ui.text());
-        if (Ui.button(">", x + w - 18, y, 18, 16, false)) f.killType = (f.killType + 1) % n;
-        y += 22;
-        f.killSound = tog("Sound", x, y, w, f.killSound);
-        y += 20;
-        if (Ui.button("Preview effect", x, y, w, 16, false)) {
-            after = () -> { if (minecraft.player != null) XLetxzXStyles.playKill(minecraft, minecraft.player, f.killType, f.killSound); else toast("Not in a world."); };
-        }
-        y += 28;
+        return y;
+    }
 
-        y = section("Spotify", x, y, w);
+    /** "Copy code": the settings of the open page go to the clipboard (paste them on the Presets page). */
+    private void copyCode(int x, int y, int w) {
+        if (Ui.button("Copy code", x, y, w, 16, false)) {
+            String code = Presets.moduleCode(tab, TABS[tab]);
+            if (code != null) {
+                minecraft.keyboardHandler.setClipboard(code);
+                toast("Code copied - paste it on the Presets page.");
+            } else toast("This page has no settings to copy.");
+        }
+    }
+
+    // ================================================================ POP COUNTER
+    private int popTab(int x, int y, int w) {
+        Config.Cpvp p = Config.get().cpvp;
+        y = header("totem_of_undying", "Pop Counter", "\"-1\", \"-2\" ... above the head for every totem a player pops", x, y, w);
+        // preview: YOUR skin with a totem, your name and the counter above it, counting up
+        int ph = 130;
+        Ui.g.fillGradient(x, y, x + w, y + ph, 0xFF0B0E1E, 0xFF1A1530);
+        Ui.border(x, y, w, ph, 0x33FFFFFF);
+        int cx = x + w / 2, pops = 1 + (int) ((System.currentTimeMillis() / 700) % 14);
+        int top = y + 40, bottom = y + ph - 4;
+        if (!Previews.skin(cx - 60, top - 8, cx + 60, bottom, (bottom - top) / 2,
+                new net.minecraft.world.item.ItemStack(Items.TOTEM_OF_UNDYING), new net.minecraft.world.item.ItemStack(Items.TOTEM_OF_UNDYING), false))
+            Previews.figure(cx, top, bottom - top);
+        String me = minecraft.player != null ? minecraft.player.getGameProfile().name() : "Player";
+        Ui.rrect(cx - font.width(me) / 2 - 3, top - 16, font.width(me) + 6, 11, 2, 0x55000000);   // name tag
+        Ui.g.drawString(font, me, cx - font.width(me) / 2, top - 14, 0xFFFFFFFF, false);
+        if (p.popCounter) {
+            String s = "-" + pops;
+            float sc = Math.max(0.6f, p.popCounterSize / 100f);
+            int sw = font.width(s);
+            Ui.g.pose().pushMatrix();
+            Ui.g.pose().translate((float) cx, (float) (top - 23));   // right above the name, like in the game
+            Ui.g.pose().scale(sc, sc);
+            Ui.g.drawString(font, s, -sw / 2, -4, PopCounter.color(pops), true);
+            Ui.g.pose().popMatrix();
+        } else Ui.textC("Pop counter is off", cx, y + 8, Ui.muted());
+        y += ph + 8;
+        p.popCounter = togD("Pop counter", "Shows \"-1\", \"-2\" ... above a player's head for every totem they pop. Orange from 5, red from 10.", x, y, w, p.popCounter); y += 30;
+        if (p.popCounter) {
+            Ui.text("Colours", x, y, Ui.muted()); y += 12;
+            int ex = x + 4;
+            for (int n : new int[]{1, 3, 5, 8, 10, 14}) {
+                String s = "-" + n;
+                int sw = Ui.w(s) + 10;
+                Ui.g.drawString(font, s, ex + 5, y + 3, PopCounter.color(n), true);
+                ex += sw + 4;
+            }
+            y += 22;
+            p.popCounterSize = sl("pcs", "Size", p.popCounterSize + " %", x, y, w, p.popCounterSize, 50, 250); y += 28;
+            p.popCounterSelf = togD("Also my own pops", "Shows your own counter in F5.", x, y, w, p.popCounterSelf); y += 30;
+            p.popHotbar = togD("Totems above the hotbar", "A totem with how many totems you have, between hearts and hunger. Orange from 5, red from 2.", x, y, w, p.popHotbar); y += 30;
+            Ui.text("Colour below 5 pops", x, y + 4, Ui.text());
+            p.popCounterColor = swatches(x + 130, y, w - 130, p.popCounterColor); y += 26;
+            Ui.text("The counters never go back to 0 by themselves - only when you reset them:", x, y, Ui.muted()); y += 12;
+            Ui.text("here or with the key in Controls > Key Binds > XLetxzX Styles > \"Reset pop counter\"", x, y, Ui.muted()); y += 14;
+            if (Ui.button("Reset pop counter now", x, y, w, 16, false)) { after = PopCounter::reset; toast("Pop counter reset."); }
+            y += 20;
+        }
+        return y + 24;
+    }
+
+    // ================================================================ KILL ANIMATION
+    private int killHover = -1;
+
+    private int killTab(int x, int y, int w) {
+        Config.Kill k = Config.get().kill;
+        y = header("wither_skeleton_skull", "Kill Animation", "An effect and a sound when you kill something", x, y, w);
+        // live preview (hover over an animation below to see it here)
+        int show = killHover >= 0 ? killHover : k.anim;
+        Ui.text("Preview" + (killHover >= 0 ? ": " + KillFx.ANIMS[show] : ""), x, y, Ui.muted()); y += 12;
+        KillFx.preview(Ui.g, x, y, w, 150, k, show);
+        y += 156;
+        int hw = (w - 4) / 2;
+        if (Ui.button("Test in the world", x, y, hw, 16, true)) {
+            after = () -> { if (minecraft.player != null) KillFx.play(minecraft, minecraft.player); else toast("Not in a world."); };
+        }
+        if (Ui.button("Test sound", x + hw + 4, y, w - hw - 4, 16, false)) {
+            after = () -> { if (minecraft.player != null) KillFx.sound(minecraft, minecraft.player.getX(), minecraft.player.getY(), minecraft.player.getZ(), k.sound, k.volume, k.pitch); };
+        }
+        y += 24;
+        k.on = togD("Kill Animation", "Plays the effect and the sound when something you hit dies.", x, y, w, k.on); y += 30;
+        k.anyDeath = togD("Any death", "Plays whenever anyone near you dies (you too) - no matter who killed them, on every server. Off = only your own kills.", x, y, w, k.anyDeath); y += 30;
+        k.players = togD("Only players", "Only for players (not mobs).", x, y, w, k.players); y += 30;
+
+        y = section("Animation", x, y, w);
+        killHover = -1;
+        int cols = Math.max(2, w / 110), bw = (w - (cols - 1) * 4) / cols;
+        for (int i = 0; i < KillFx.ANIMS.length; i++) {
+            int bx = x + (i % cols) * (bw + 4), by = y + (i / cols) * 20;
+            if (Ui.hover(bx, by, bw, 18)) killHover = i;
+            if (Ui.button(KillFx.ANIMS[i], bx, by, bw, 18, k.anim == i)) k.anim = i;
+        }
+        y += ((KillFx.ANIMS.length + cols - 1) / cols) * 20 + 6;
+        k.size = sl("kls", "Size", k.size + " %", x, y, w, k.size, 30, 300); y += 28;
+        k.amount = sl("kla", "Amount", k.amount + " %", x, y, w, k.amount, 20, 300); y += 28;
+
+        y = section("Colours", x, y, w);
+        if (!KillFx.colored(k.anim)) { Ui.text("This animation has its own colours. Colours work with Shockwave, Spiral, Galaxy, Halo, Blood ...", x, y, Ui.muted()); y += 16; }
+        k.rainbow = tog("Rainbow", x, y, w, k.rainbow); y += 22;
+        if (!k.rainbow) {
+            Ui.text("Colour", x, y + 4, Ui.text());
+            k.color = swatches(x + 90, y, w - 90, k.color); y += 20;
+            if (fold("klc", "  More colours", x, y, w, k.color)) { y += 22; k.color = Ui.colorEditor("klce", x, y, w, k.color); y += 132; } else y += 24;
+            k.twoColors = tog("Second colour", x, y, w, k.twoColors); y += 22;
+            if (k.twoColors) {
+                Ui.text("Colour 2", x, y + 4, Ui.text());
+                k.color2 = swatches(x + 90, y, w - 90, k.color2); y += 20;
+                if (fold("klc2", "  More colours", x, y, w, k.color2)) { y += 22; k.color2 = Ui.colorEditor("klce2", x, y, w, k.color2); y += 132; } else y += 24;
+            }
+        }
+
+        y = section("Sound", x, y, w);
+        for (int i = 0; i < KillFx.SOUNDS.length; i++) {
+            int bx = x + (i % cols) * (bw + 4), by = y + (i / cols) * 20;
+            if (Ui.button(KillFx.SOUNDS[i], bx, by, bw, 18, k.sound == i)) {
+                k.sound = i;
+                final int s = i;
+                after = () -> { if (minecraft.player != null) KillFx.sound(minecraft, minecraft.player.getX(), minecraft.player.getY(), minecraft.player.getZ(), s, k.volume, k.pitch); };
+            }
+        }
+        y += ((KillFx.SOUNDS.length + cols - 1) / cols) * 20 + 6;
+        if (k.sound > 0) {
+            k.volume = sl("klv", "Volume", k.volume + " %", x, y, w, k.volume, 5, 100); y += 28;
+            k.pitch = sl("klp", "Pitch", (k.pitch / 100.0) + "x", x, y, w, k.pitch, 50, 200); y += 28;
+            k.soundRange = sl("klr", "Sound range", k.soundRange + " blocks", x, y, w, k.soundRange, 4, 64); y += 28;
+        }
+
+        y = section("Totem Pop Sound", x, y, w);
+        k.popSoundOn = togD("Totem Pop Sound", "Every totem pop plays the sound you choose here. The normal totem pop sound is taken out.", x, y, w, k.popSoundOn); y += 30;
+        if (k.popSoundOn) {
+            for (int i = 0; i < KillFx.SOUNDS.length; i++) {
+                int bx = x + (i % cols) * (bw + 4), by = y + (i / cols) * 20;
+                String label = i == 0 ? "Silent" : KillFx.SOUNDS[i];
+                if (Ui.button(label, bx, by, bw, 18, k.popSound == i)) {
+                    k.popSound = i;
+                    final int s = i;
+                    after = () -> { if (minecraft.player != null) KillFx.sound(minecraft, minecraft.player.getX(), minecraft.player.getY(), minecraft.player.getZ(), s, k.popVolume, k.popPitch); };
+                }
+            }
+            y += ((KillFx.SOUNDS.length + cols - 1) / cols) * 20 + 6;
+            if (k.popSound > 0) {
+                k.popVolume = sl("kpv", "Volume", k.popVolume + " %", x, y, w, k.popVolume, 5, 100); y += 28;
+                k.popPitch = sl("kpp", "Pitch", (k.popPitch / 100.0) + "x", x, y, w, k.popPitch, 50, 200); y += 28;
+                if (Ui.button("Test pop sound", x, y, w, 16, false)) {
+                    after = () -> { if (minecraft.player != null) KillFx.sound(minecraft, minecraft.player.getX(), minecraft.player.getY(), minecraft.player.getZ(), k.popSound, k.popVolume, k.popPitch); };
+                }
+                y += 24;
+            }
+        }
+        if (Ui.button("Reset Kill Animation", x, y, w, 16, false)) { boolean on = k.on; Config.get().kill = new Config.Kill(); Config.get().kill.on = on; toast("Kill Animation reset."); }
+        return y + 24;
+    }
+
+    // ================================================================ POP CHAMS
+    private int chamsTab(int x, int y, int w) {
+        Config.Cpvp p = Config.get().cpvp;
+        y = header("ghast_tear", "Pop Chams", "A coloured ghost stays where a player popped a totem", x, y, w);
+        // preview: YOUR skin, and the ghost it leaves behind when you pop (in your colour, opacity, duration, float up)
+        int ph = 140;
+        Ui.g.fillGradient(x, y, x + w, y + ph, 0xFF0B0E1E, 0xFF1A1530);
+        Ui.border(x, y, w, ph, 0x33FFFFFF);
+        int top = y + 14, bottom = y + ph - 16, fh = bottom - top;
+        int skinX = x + w / 2 - fh / 2, ghostX = x + w / 2 + fh / 2;
+        if (!Previews.skin(skinX - 55, top - 6, skinX + 55, bottom, fh / 2,
+                new net.minecraft.world.item.ItemStack(Items.TOTEM_OF_UNDYING), new net.minecraft.world.item.ItemStack(Items.TOTEM_OF_UNDYING), false))
+            Previews.figure(skinX, top, fh);
+        if (p.popChams) {
+            long dur = Math.max(500, p.popTime * 100L), cycle = dur + 600;
+            long t = System.currentTimeMillis() % cycle;
+            if (t < dur) {
+                float k = t / (float) dur;                              // 0 = just popped, 1 = gone
+                float u = fh / 32f;                                     // screen pixels per model pixel
+                int rise = p.popRise ? (int) (k * fh * 0.35f) : 0;
+                int a = (int) (255 * p.popOpacity / 100f * (1f - k));
+                int col = (p.popColor & 0xFFFFFF) | (Math.max(0, Math.min(255, a)) << 24);
+                for (float[] pt : PopChams.parts()) {
+                    int px0 = ghostX + (int) (pt[0] * u), px1 = ghostX + (int) (pt[3] * u);
+                    int py0 = bottom - rise - (int) (pt[4] * u), py1 = bottom - rise - (int) (pt[1] * u);
+                    Ui.fill(px0, py0, px1 - px0, py1 - py0, col);
+                    Ui.border(px0, py0, px1 - px0, py1 - py0, (col & 0xFFFFFF) | (Math.min(255, a + 40) << 24));
+                }
+            }
+            Ui.textC("Pop!", ghostX, y + ph - 12, t < 300 ? 0xFFFFD27A : Ui.muted());
+        } else Ui.textC("Pop chams are off", ghostX, y + ph / 2, Ui.muted());
+        y += ph + 8;
+        p.popChams = togD("Totem pop chams", "A coloured ghost of the player stays where they popped a totem.", x, y, w, p.popChams); y += 30;
+        if (p.popChams) {
+            p.popOpacity = sl("pco", "Opacity", p.popOpacity + " %", x, y, w, p.popOpacity, 10, 100); y += 28;
+            p.popTime = sl("pct", "Duration", String.format("%.1f s", p.popTime / 10f), x, y, w, p.popTime, 5, 50); y += 28;
+            p.popRise = togD("Float up", "The ghost slowly rises while it fades.", x, y, w, p.popRise); y += 30;
+            p.popSelf = togD("Also my own pops", "Shows a ghost for your own totem pops too.", x, y, w, p.popSelf); y += 30;
+            Ui.text("Colour", x, y + 4, Ui.text());
+            p.popColor = swatches(x + 90, y, w - 90, p.popColor); y += 20;
+            if (fold("pcc", "  More colours", x, y, w, p.popColor)) { y += 22; p.popColor = Ui.colorEditor("pcce", x, y, w, p.popColor); y += 132; } else y += 24;
+        }
+        return y + 24;
+    }
+
+    private int shadeTab(int x, int y, int w) {
+        Config.Light l = Config.get().light;
+        y = header("white_concrete", "Simply No Shading", "Every side of a block is equally bright - no darker sides or bottoms", x, y, w);
+        boolean was = l.noShade;
+        l.noShade = togD("Simply No Shading", "No shading anywhere: blocks, players, mobs, items, chests and clouds are equally bright on every side.", x, y, w, l.noShade); y += 30;
+        if (was != l.noShade) after = () -> { Tweaks.apply(); toast("Simply No Shading - reloading resources..."); };
+        boolean aoWas = l.noAo;
+        l.noAo = togD("No corner shadows", "Also removes the dark corners between blocks (Smooth Lighting / ambient occlusion). Your setting comes back when you switch it off.", x, y, w, l.noAo); y += 30;
+        if (aoWas != l.noAo) after = () -> {
+            var ao = minecraft.options.ambientOcclusion();
+            if (l.noAo) { l.aoBefore = ao.get(); ao.set(false); } else ao.set(l.aoBefore);
+            minecraft.options.save();
+            if (minecraft.levelRenderer != null) minecraft.levelRenderer.allChanged();
+        };
+        Ui.text("Resources are reloaded once when you switch it.", x, y + 4, Ui.muted()); y += 18;
+        return y + 24;
+    }
+
+    private int fullbTab(int x, int y, int w) {
+        Config.Light l = Config.get().light;
+        y = header("glowstone", "Fullbright", "Everything is bright - caves and nights too", x, y, w);
+        l.fullbright = togD("Fullbright", "Everything is bright instead of dark. No Night Vision effect: no potion icon, no blue sky, no flashing when it runs out.", x, y, w, l.fullbright); y += 30;
+        if (l.fullbright) { l.brightness = sl("fbb", "Strength", l.brightness + " %", x, y, w, l.brightness, 10, 100); y += 28; }
+        Ui.text("Some servers do not allow fullbright - check their rules.", x, y + 4, Ui.muted()); y += 26;
+        l.brightMenus = togD("Bright menus", "Inventory, chests, crafting and every other menu in a world: the world behind it is not made dark any more.", x, y, w, l.brightMenus); y += 30;
+        if (l.brightMenus) { l.menuDark = sl("mdk", "Darkness behind menus", l.menuDark + " %", x, y, w, l.menuDark, 0, 100); y += 28; }
+        return y + 24;
+    }
+
+    private int sfixTab(int x, int y, int w) {
+        Config.ShieldFix f = Config.get().shieldFix;
+        y = header("shield", "🛡 Shield Fixes", "See at once if an opponent really blocks with his shield", x, y, w);
+        f.on = togD("Shield Fixes", "Other players' shields are shown up only while they really block. Not blocking = the shield is just held in the hand.", x, y, w, f.on); y += 30;
+        if (f.on) {
+            f.unstick = togD("Fix stuck shields", "A player who starts attacking while his shield is shown up cannot be blocking: shown down while he attacks.", x, y, w, f.unstick); y += 30;
+            f.blockSound = togD("Show missed blocks", "When a hit is blocked but the server did not show the shield, it is shown up for a moment.", x, y, w, f.blockSound); y += 30;
+        }
+        Ui.text("Only changes what you see - it works on every server.", x, y + 4, Ui.muted()); y += 18;
+        return y + 24;
+    }
+
+    // ================================================================ SKYS
+    private int skyTab(int x, int y, int w) {
+        Config c = Config.get();
+        y = header("daylight_detector", "Skys", "Your own sky packs - switch them on here", x, y, w);
+        if (!Skys.scanned && !Skys.scanning) Skys.rescan();
+
+        // Skyboxify draws the skies; without it (or another sky mod) the packs show no sky
+        boolean sbx = Skys.skyboxify();
+        String other = Skys.otherSkyMod();
+        Ui.rrect(x, y, w, 44, 4, sbx || other != null ? 0x2232D27A : 0x33FF5C5C);
+        if (sbx) {
+            Ui.text("Skyboxify is installed - your sky packs work.", x + 8, y + 8, 0xFF3DDC84);
+            Ui.text("Skyboxify by lowercasebtw draws OptiFine skies on Fabric.", x + 8, y + 22, Ui.muted());
+        } else if (other != null) {
+            Ui.text(other + " is installed - sky packs in its format work.", x + 8, y + 8, 0xFF3DDC84);
+            Ui.text("For OptiFine sky packs get Skyboxify.", x + 8, y + 22, Ui.muted());
+        } else {
+            Ui.text("Skyboxify is missing - without it the skies do not show.", x + 8, y + 8, 0xFFFF8A8A);
+            Ui.text("Download it, put it in your mods folder, restart Minecraft.", x + 8, y + 22, Ui.muted());
+        }
+        y += 50;
+        int hw = (w - 4) / 2;
+        if (Ui.button(sbx ? "Skyboxify on Modrinth" : "Get Skyboxify (Modrinth)", x, y, hw, 16, !sbx)) OpenUtil.open(Skys.SKYBOXIFY_URL);
+        if (Ui.button("Open mods folder", x + hw + 4, y, w - hw - 4, 16, false)) OpenUtil.open(net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir().resolve("mods"));
+        y += 24;
+
+        y = section("Your skys", x, y, w);
+        c.skyOnlyOne = togD("Only one sky", "Switching a sky on switches the other sky packs off.", x, y, w, c.skyOnlyOne); y += 30;
+        if (Ui.button(Skys.scanning ? "Searching ..." : "Search again", x, y, hw, 16, false) && !Skys.scanning) Skys.rescan();
+        if (Ui.button("Open resourcepacks folder", x + hw + 4, y, w - hw - 4, 16, false)) OpenUtil.open(PackManager.dir());
+        y += 24;
+        List<PackManager.Pack> list = Skys.found;
+        if (list.isEmpty()) {
+            Ui.text(Skys.scanning || !Skys.scanned ? "Searching your packs for skys ..." : "No sky packs found. Put sky packs (OptiFine sky format) in your resourcepacks folder.", x, y, Ui.muted());
+            return y + 30;
+        }
+        Set<String> on = PackManager.selected();
+        {   // the sky you have right now (the highest sky pack that is switched on wins)
+            String cur = null;
+            for (String id : new ArrayList<>(Minecraft.getInstance().getResourcePackRepository().getSelectedIds()))
+                for (PackManager.Pack p : list) if (p.id().equals(id)) cur = p.name;
+            Ui.rrect(x, y, w, 22, 4, cur != null ? Ui.alpha(Ui.accent(), 70) : 0x14FFFFFF);
+            Ui.text("Current sky: ", x + 8, y + 7, Ui.muted());
+            Ui.text(Ui.fit(cur != null ? cur : "Normal Minecraft sky", w - 90), x + 8 + Ui.w("Current sky: "), y + 7, cur != null ? 0xFFFFFFFF : Ui.text());
+            y += 28;
+        }
+        for (PackManager.Pack p : list) {
+            boolean active = on.contains(p.id());
+            Ui.rrect(x, y, w, 30, 4, active ? Ui.alpha(Ui.accent(), 60) : 0x14FFFFFF);
+            Ui.text(Ui.fit(p.name, w - 110), x + 8, y + 5, active ? 0xFFFFFFFF : Ui.text());
+            Integer n = Skys.skyCount.get(p.file);
+            String info = (n == null ? "" : n + " sky file" + (n == 1 ? "" : "s")) + (p.folder.isEmpty() ? "" : "  -  " + p.folder);
+            Ui.text(Ui.fit(info, w - 110), x + 8, y + 17, Ui.muted());
+            if (p.nested()) {
+                if (p.movable() && Ui.button("Use", x + w - 70, y + 7, 62, 16, false)) {
+                    final PackManager.Pack fp = p;
+                    after = () -> { if (PackManager.moveToTop(fp)) { toast("Moved to your resourcepacks - search again."); Skys.rescan(); } else toast("Could not move this pack."); };
+                }
+            } else if (Ui.toggle(x + w - 34, y + 8, active)) {
+                final PackManager.Pack fp = p;
+                final boolean nv = !active;
+                after = () -> { Skys.use(fp, nv, Config.get().skyOnlyOne); toast(nv ? "Sky on: " + fp.name : "Sky off: " + fp.name); };
+            }
+            y += 34;
+        }
+        return y + 24;
+    }
+
+    // ================================================================ SPOTIFY HUD + LYRICS
+    private int spotifyTab(int x, int y, int w) {
+        Config c = Config.get();
+        y = header("music_disc_cat", "Spotify HUD + Lyrics", "The song you are listening to and its lyrics", x, y, w);
         Config.Hud sp = c.hud.get("spotify"), ly = c.hud.get("lyrics");
-        sp.on = tog("Spotify HUD", x, y, w, sp.on); y += 20;
-        ly.on = tog("Spotify Lyrics (floating in the world around you)", x, y, w, ly.on); y += 22;
         SpotifyService.Info info = SpotifyService.get();
         String st = !SpotifyService.supported() ? "Windows only"
             : info == null ? (sp.on || ly.on ? "Nothing playing" : "Off")
             : (info.playing ? "Playing: " : "Paused: ") + info.artist + " - " + info.title;
-        Ui.text(Ui.fit(st, w), x, y, Ui.muted());
+        Ui.text(Ui.fit(st, w), x, y, info != null && info.playing ? Ui.accent() : Ui.muted());
+        y += 16;
+        y = section("Spotify HUD", x, y, w);
+        sp.on = togD("Spotify HUD", "Song, artist and progress bar on your screen. Move it in the HUD Editor.", x, y, w, sp.on); y += 30;
+        y = section("Lyrics", x, y, w);
+        ly.on = togD("Spotify Lyrics", "The lyrics of the song in the world around you (also through walls).", x, y, w, ly.on); y += 30;
+        if (ly.on) y = lyricsSettings(x, y, w);
         return y + 20;
+    }
+
+    private static final String[] LYR_SIDES = {"Left & right", "Always left", "Always right", "In front, lower"};
+    private static final int[] SWATCHES = {0xFFFFFFFF, 0xFFFF5C5C, 0xFFFF8A3D, 0xFFFFD43B, 0xFF3DDC84, 0xFF3DD5FF,
+        0xFF3D8BFF, 0xFFB07CFF, 0xFFFF6FD8, 0xFF1DB954, 0xFF9A9CB8, 0xFF000000};
+
+    /** One click colour dots; returns the chosen colour. */
+    private int swatches(int x, int y, int w, int cur) {
+        int n = SWATCHES.length, step = Math.max(14, Math.min(20, w / n));
+        for (int i = 0; i < n; i++) {
+            int cx = x + i * step;
+            boolean hv = Ui.hover(cx, y, 14, 14), sel = (cur & 0xFFFFFF) == (SWATCHES[i] & 0xFFFFFF);
+            if (sel || hv) Ui.fill(cx - 1, y - 1, 16, 16, sel ? 0xFFFFFFFF : Ui.accent());
+            Ui.fill(cx, y, 14, 14, SWATCHES[i]);
+            if (hv && Ui.pressed) { Ui.pressed = false; cur = (cur & 0xFF000000) | (SWATCHES[i] & 0xFFFFFF); if ((cur >>> 24) == 0) cur |= 0xFF000000; }
+        }
+        return cur;
+    }
+
+    private static final String[] LYR_ANIMS = {"Slide + fade", "Fade", "Pop", "None"};
+
+    /** Lyrics: where they are, colours, word by word and timing. */
+    private int lyricsSettings(int x, int y, int w) {
+        Config.LyricsStyle s = Config.get().lyr;
+        y = section("Lyrics", x, y, w);
+        s.size = sl("lys", "Lyrics size", s.size + " %", x, y, w, s.size, 25, 500); y += 28;
+        s.side = cycle("Position", LYR_SIDES, s.side, x, y, w); y += 22;
+        Ui.text("The lyrics hang in the world beside you and can be seen through walls.", x, y, Ui.muted()); y += 14;
+        s.dist = sl("lyd", "Distance", s.dist + " blocks", x, y, w, s.dist, 2, 16); y += 28;
+        s.angle = sl("lya", "How far to the side", s.angle + "°", x, y, w, s.angle, 0, 70); y += 28;
+        s.yOff = sl("lyy", "Height", (s.yOff > 0 ? "+" : "") + (s.yOff / 10.0) + " blocks", x, y, w, s.yOff, -30, 30); y += 28;
+
+        y = section("Colours", x, y, w);
+        s.rainbow = tog("Rainbow", x, y, w, s.rainbow); y += 22;
+        if (!s.rainbow) {
+            Ui.text("Text colour", x, y + 4, Ui.text());
+            s.color = swatches(x + 90, y, w - 90, s.color); y += 20;
+            if (fold("lyc", "  More colours", x, y, w, s.color)) { y += 22; s.color = Ui.colorEditor("lyce", x, y, w, s.color); y += 132; } else y += 24;
+            if (s.words) {
+                Ui.text("Word sung now", x, y + 4, Ui.text());
+                s.nowColor = swatches(x + 90, y, w - 90, s.nowColor); y += 20;
+                if (fold("lyn", "  More colours", x, y, w, s.nowColor)) { y += 22; s.nowColor = Ui.colorEditor("lyne", x, y, w, s.nowColor); y += 132; } else y += 24;
+            }
+        }
+        if (s.words) {
+            int na = (s.nextColor >>> 24) & 255;
+            int nv = sl("lyna", "Words still to come", (na * 100 / 255) + " % visible", x, y, w, na * 100 / 255, 0, 100);
+            s.nextColor = ((nv * 255 / 100) << 24) | (s.color & 0xFFFFFF);
+            y += 28;
+        }
+
+        y = section("Timing", x, y, w);
+        s.words = togD("Word by word", "The words come one after another, the word sung right now has its own colour.", x, y, w, s.words); y += 30;
+        if (s.words) { s.speed = sl("lysp", "Word speed", s.speed + " %", x, y, w, s.speed, 50, 200); y += 28; }
+        s.offsetMs = sl("lyo", "Timing (if they are early / late)", (s.offsetMs > 0 ? "+" : "") + s.offsetMs + " ms", x, y, w, s.offsetMs, -1500, 1500); y += 28;
+
+        y = section("Font", x, y, w);
+        s.font = cycle("Font", Ui.FONTS, Math.max(0, Math.min(Ui.FONTS.length - 1, s.font)), x, y, w); y += 22;
+        {   // preview of the chosen font and style
+            Ui.card(x, y, w, 22, false, false);
+            String pv = s.upper ? "NEVER GONNA GIVE YOU UP" : "Never gonna give you up";
+            net.minecraft.network.chat.Style ps = Ui.style(s.font, s.bold, s.italic, s.underline);
+            net.minecraft.network.chat.Component pc = net.minecraft.network.chat.Component.literal(pv);
+            if (ps != null) pc = pc.copy().withStyle(ps);
+            Ui.g.drawString(font, pc, x + 8, y + 7, s.rainbow ? 0xFFB07CFF : s.color, s.shadow);
+            y += 28;
+        }
+        s.bold = tog("Bold", x, y, w, s.bold); y += 20;
+        s.italic = tog("Italic", x, y, w, s.italic); y += 20;
+        s.underline = tog("Underlined", x, y, w, s.underline); y += 20;
+        s.upper = tog("ALL CAPS", x, y, w, s.upper); y += 22;
+
+        y = section("Look", x, y, w);
+        s.shadow = tog("Text shadow", x, y, w, s.shadow); y += 20;
+        s.outline = tog("Outline around the letters", x, y, w, s.outline); y += 22;
+        if (s.outline) { if (fold("lyol", "  Outline colour", x, y, w, s.outlineColor)) { y += 22; s.outlineColor = Ui.colorEditor("lyole", x, y, w, s.outlineColor); y += 132; } else y += 24; }
+        s.box = tog("Box behind the text", x, y, w, s.box); y += 22;
+        if (s.box) {
+            s.boxAlpha = sl("lyba", "  Box opacity", (s.boxAlpha * 100 / 255) + " %", x, y, w, s.boxAlpha, 0, 255); y += 28;
+            s.pad = sl("lybp", "  Box padding", s.pad + " px", x, y, w, s.pad, 0, 12); y += 28;
+            if (fold("lybc", "  Box colour", x, y, w, s.boxColor)) { y += 22; s.boxColor = Ui.colorEditor("lybce", x, y, w, s.boxColor); y += 132; } else y += 24;
+            s.boxBorder = tog("  Box border", x, y, w, s.boxBorder); y += 22;
+            if (s.boxBorder) { if (fold("lybb", "  Border colour", x, y, w, s.borderColor)) { y += 22; s.borderColor = Ui.colorEditor("lybbe", x, y, w, s.borderColor); y += 132; } else y += 24; }
+        }
+        s.nextLine = togD("Show the next line", "The next line is shown small and faint below.", x, y, w, s.nextLine); y += 30;
+        if (s.nextLine) {
+            s.nextSize = sl("lyns", "  Next line size", s.nextSize + " %", x, y, w, s.nextSize, 30, 100); y += 28;
+            s.nextAlpha = sl("lyna2", "  Next line visible", s.nextAlpha + " %", x, y, w, s.nextAlpha, 10, 100); y += 28;
+        }
+
+        y = section("Animation", x, y, w);
+        s.anim = cycle("Animation", LYR_ANIMS, Math.max(0, Math.min(LYR_ANIMS.length - 1, s.anim)), x, y, w); y += 22;
+        if (s.anim != 3) { s.fadeMs = sl("lyfm", "  Fade time", s.fadeMs + " ms", x, y, w, s.fadeMs, 50, 600); y += 28; }
+        if (s.words) { s.karaoke = togD("Karaoke", "Words that were already sung keep the \"sung now\" colour.", x, y, w, s.karaoke); y += 30; }
+
+        if (Ui.button("Reset lyrics look", x, y, w, 16, false)) { Config.get().lyr = new Config.LyricsStyle(); toast("Lyrics reset."); }
+        return y + 24;
     }
 
     // ================================================================ BLOCK HIGHLIGHT
@@ -678,11 +1122,14 @@ final class ExtrasPanel {
 
     // ================================================================ SEARCH
     private static final String[][] ITEMS = {
-        {"Zoom", "2", "Features"}, {"Kill animation", "2", "Features"}, {"Spotify", "2", "Features"}, {"Lyrics", "2", "Features"},
-        {"Opacity Editor", "18", "Extras"}, {"Low Fire", "3", "Tweaks"}, {"Low Shield", "3", "Tweaks"}, {"Low Totem", "3", "Tweaks"}, {"Low Totem Pop", "17", "CPvP"}, {"Totem Pop Chams", "17", "CPvP"},
+        {"Zoom", "2", "Features"}, {"Kill animation", "21", "Kill Animation"}, {"Shockwave", "21", "Kill Animation"}, {"Kill sound", "21", "Kill Animation"}, {"Spotify", "20", "Spotify HUD + Lyrics"}, {"Lyrics", "20", "Spotify HUD + Lyrics"},
+        {"Opacity Editor", "18", "Extras"}, {"View Model", "19", "Extras"}, {"Hand position", "19", "View Model"}, {"Low Fire", "3", "Tweaks"}, {"Low Shield", "3", "Tweaks"}, {"Low Totem", "3", "Tweaks"}, {"Low Totem Pop", "17", "CPvP"}, {"Totem Pop Chams", "17", "CPvP"}, {"Pop Counter", "22", "Pop Counter"}, {"Shield Fixes", "26", "Shield Fixes"}, {"Simply No Shading", "27", "Simply No Shading"}, {"No shading", "27", "Simply No Shading"}, {"Fullbright", "28", "Fullbright"}, {"Brightness", "28", "Fullbright"}, {"Stuck shield", "26", "Shield Fixes"},
         {"No Pumpkin overlay", "3", "Tweaks"}, {"No Vignette", "3", "Tweaks"}, {"Hide my armor", "3", "Tweaks"},
         {"Render distance", "4", "Performance"}, {"Simulation distance", "4", "Performance"}, {"VSync", "4", "Performance"}, {"Unlimited FPS", "4", "Performance"},
         {"Shadows", "4", "Performance"}, {"Particles", "4", "Performance"}, {"Clouds", "4", "Performance"}, {"Cull entities", "4", "Performance"}, {"Engine boost", "4", "Performance"},
+        {"Background FPS", "4", "Performance"}, {"Particle limit", "4", "Performance"}, {"Far particles", "4", "Performance"}, {"Hide far chests", "4", "Performance"}, {"Far players simple", "4", "Performance"}, {"Dropped items", "4", "Performance"},
+        {"Names", "29", "Names"}, {"Own name in F5", "29", "Names"},
+        {"Durability Guard", "30", "Durability Guard"}, {"Durability", "30", "Durability Guard"}, {"Particles", "31", "Particles"}, {"Mace particles", "31", "Particles"}, {"Hit particles", "31", "Particles"}, {"Scoreboard", "12", "Scoreboard"}, {"Replace server scoreboard", "12", "Scoreboard"},
         {"Block Highlight outline", "6", "Block Highlight"}, {"Block Highlight layers", "6", "Block Highlight"}, {"Block Highlight fill", "6", "Block Highlight"},
         {"Block Highlight shape", "6", "Block Highlight"}, {"Block Highlight rainbow", "6", "Block Highlight"},
         {"Fonts", "7", "Fonts"}, {"Bold text", "7", "Fonts"}, {"Italic text", "7", "Fonts"}, {"Underlined text", "7", "Fonts"},
@@ -691,7 +1138,7 @@ final class ExtrasPanel {
         {"Shield Status", "13", "Shield Status"}, {"Shield tint", "13", "Shield Status"}, {"Item Physics", "14", "Item Physics"}, {"Motion Blur", "15", "Motion Blur"}, {"Colour Saturation", "16", "Colour Saturation"}, {"Color saturation", "16", "Colour Saturation"}, {"CPvP", "17", "CPvP"}, {"Totem pop size", "17", "CPvP"}, {"Small shield", "17", "CPvP"}, {"No crystal explosion", "17", "CPvP"}, {"No explosions", "17", "CPvP"}, {"No totem sounds", "17", "CPvP"}, {"No crystal sounds", "17", "CPvP"}, {"Small handheld items", "17", "CPvP"}, {"No block break particles", "17", "CPvP"}, {"Nick", "10", "Nick"}, {"Custom name", "10", "Nick"}, {"Item Highlighter", "11", "Item Highlighter"}, {"Highlight items", "11", "Item Highlighter"},
         
         {"Crosshair", "8", "Crosshair"}, {"Custom crosshair", "8", "Crosshair"}, {"Crosshair color", "8", "Crosshair"}, {"Crosshair size", "8", "Crosshair"},
-        {"Center dot", "8", "Crosshair"}, {"T shape", "8", "Crosshair"}
+        {"Center dot", "8", "Crosshair"}, {"T shape", "8", "Crosshair"}, {"Cooldown bar", "8", "Crosshair"}
     };
 
     private void results(int x, int y, int w, int h) {
@@ -699,7 +1146,7 @@ final class ExtrasPanel {
         List<String[]> hits = new ArrayList<>();
         for (int i = 0; i < HudRenderer.KEYS.length; i++) {
             String lab = HudRenderer.LABELS[i];
-            if (lab.toLowerCase().contains(q)) hits.add(new String[]{lab, "1", "HUD Modules", HudRenderer.KEYS[i]});
+            if (inHudList(HudRenderer.KEYS[i]) && lab.toLowerCase().contains(q)) hits.add(new String[]{lab, "1", "HUD Modules", HudRenderer.KEYS[i]});
         }
         for (String[] it : ITEMS) if (it[0].toLowerCase().contains(q) || it[2].toLowerCase().contains(q)) hits.add(it);
         Ui.text("Results for \"" + query.trim() + "\"", x, y, Ui.text());
@@ -765,10 +1212,232 @@ final class ExtrasPanel {
         ctx("nick", "Your nick...", x, y, w);
         y += 24;
         Ui.text("Preview", x, y, Ui.muted());
-        Ui.rrect(x + 54, y - 4, Math.max(60, Ui.w(n.name) + 14), 16, 3, 0x88000000);
-        Ui.text(n.name.isEmpty() ? "-" : n.name, x + 61, y, 0xFFFFFFFF);
-        y += 24;
+        y += 12;
+        {   // your skin with the nick as name tag above it
+            int ph = 120, cx = x + w / 2, top = y + 26, bottom = y + ph - 4;
+            Ui.g.fillGradient(x, y, x + w, y + ph, 0xFF0B0E1E, 0xFF1A1530);
+            Ui.border(x, y, w, ph, 0x33FFFFFF);
+            if (!Previews.skin(cx - 55, top - 6, cx + 55, bottom, (bottom - top) / 2, null, null, false)) Previews.figure(cx, top, bottom - top);
+            String real = minecraft.player != null ? minecraft.player.getGameProfile().name() : "Player";
+            String shown = n.on && !n.name.isEmpty() ? n.name : real;
+            Ui.rrect(cx - font.width(shown) / 2 - 3, top - 18, font.width(shown) + 6, 11, 2, 0x55000000);
+            Ui.g.drawString(font, shown, cx - font.width(shown) / 2, top - 16, 0xFFFFFFFF, false);
+            Ui.text(n.on ? "Others see your nick on your screen" : "Nick off - your real name", x + 6, y + ph - 12, Ui.muted());
+            y += ph + 8;
+        }
         if (Ui.button("Reset nick", x, y, w, 16, false)) { Config.get().nick = new Config.Nick(); toast("Nick reset."); }
+        return y + 28;
+    }
+
+    // ================================================================ NAMES
+    private int namesTab(int x, int y, int w) {
+        Config.Names n = Config.get().names;
+        Ui.text("Names", x, y, Ui.text());
+        y += 16;
+        n.own = togD("Show my own name in F5", "Your name above your head when you look at yourself (F5).", x, y, w, n.own); y += 30;
+        n.front = togD("Also in the front view", "Also when the camera looks at your face (F5 twice).", x, y, w, n.front); y += 30;
+        n.sneak = togD("Also while sneaking", "Off = the name hides while you sneak.", x, y, w, n.sneak); y += 30;
+        n.noBg = togD("No background behind my name", "Removes the dark box behind your own name.", x, y, w, n.noBg); y += 30;
+        n.noBgAll = togD("No background behind all names", "Also removes it behind the names of other players and mobs.", x, y, w, n.noBgAll); y += 30;
+        Ui.text(Config.get().nick.on ? "Nick is on: your nick is shown instead of your real name." : "Nick is off: your real name is shown.", x, y, Ui.muted());
+        y += 14;
+        Ui.text("Only you see this. F1 hides it like every other name.", x, y, Ui.muted());
+        return y + 24;
+    }
+
+    // ================================================================ SCOREBOARD
+    private int scoreTab(int x, int y, int w) {
+        Config.Sb s = Config.get().sb;
+        Ui.text("Scoreboard", x, y, Ui.text());
+        y += 16;
+        s.replace = togD("ScoreBoard", "Hides the scoreboard of every server and shows this one instead.", x, y, w, s.replace); y += 32;
+
+        Ui.text("Top: the Server Name from your server list (e.g. CentralPvP).", x, y, Ui.muted()); y += 12;
+        Ui.text("Bottom: the Server Address as you wrote it (e.g. CentralPvP.net).", x, y, Ui.muted()); y += 18;
+
+        Ui.text("Preview", x, y, Ui.muted());
+        y += 12;
+        {
+            int ph = 110;
+            Ui.g.fillGradient(x, y, x + w, y + ph, 0xFF0B0E1E, 0xFF1A1530);
+            Ui.border(x, y, w, ph, 0x33FFFFFF);
+            java.util.List<net.minecraft.network.chat.Component> l = Scoreboard.previewLines();
+            int[] sz = Scoreboard.size(font, l, "");
+            Scoreboard.draw(Ui.g, minecraft, x + w / 2 + sz[0] / 2, y + Math.max(4, ph / 2 - sz[1] / 2 - 5), l);
+            y += ph + 8;
+        }
+
+        y = section("Lines", x, y, w);
+        s.showName = tog("Name (ping)", x, y, w, s.showName); y += 20;
+        s.showRank = tog("Rank (from the server)", x, y, w, s.showRank); y += 20;
+        s.showMoney = tog("Money (from the server)", x, y, w, s.showMoney); y += 20;
+        s.showKills = tog("Kills", x, y, w, s.showKills); y += 20;
+        s.showDeaths = tog("Deaths", x, y, w, s.showDeaths); y += 20;
+        s.showTime = tog("Playtime", x, y, w, s.showTime); y += 24;
+
+        y = section("Add more", x, y, w);
+        s.showKd = tog("K/D", x, y, w, s.showKd); y += 20;
+        s.showPops = tog("Totem pops", x, y, w, s.showPops); y += 20;
+        s.showPing = tog("Ping (own line)", x, y, w, s.showPing); y += 20;
+        s.showFps = tog("FPS", x, y, w, s.showFps); y += 20;
+        s.showHealth = tog("Health", x, y, w, s.showHealth); y += 20;
+        s.showCoords = tog("Coordinates", x, y, w, s.showCoords); y += 20;
+        s.showOnline = tog("Players online", x, y, w, s.showOnline); y += 20;
+        s.showClock = tog("Clock", x, y, w, s.showClock); y += 20;
+        s.showServerLines = tog("Other lines of the server's scoreboard", x, y, w, s.showServerLines); y += 24;
+
+        y = section("Look", x, y, w);
+        int[] cols = {0xFFFF55FF, 0xFFFF5555, 0xFFFFAA00, 0xFFFFFF55, 0xFF55FF55, 0xFF55FFFF, 0xFF5555FF, 0xFFFFFFFF};
+        Ui.text("Title colour", x, y + 3, Ui.text());
+        int sw = 14, sx = x + w - cols.length * (sw + 3);
+        for (int i = 0; i < cols.length; i++) {
+            int bx = sx + i * (sw + 3);
+            Ui.rrect(bx, y, sw, sw, 2, cols[i]);
+            if (s.titleColor == cols[i]) Ui.border(bx - 1, y - 1, sw + 2, sw + 2, 0xFFFFFFFF);
+            if (Ui.hover(bx, y, sw, sw) && Ui.pressed) { Ui.pressed = false; s.titleColor = cols[i]; }
+        }
+        y += 20;
+        Ui.text("Name colour", x, y + 3, Ui.text());
+        for (int i = 0; i < cols.length; i++) {
+            int bx = sx + i * (sw + 3);
+            Ui.rrect(bx, y, sw, sw, 2, cols[i]);
+            if (s.nameColor == cols[i]) Ui.border(bx - 1, y - 1, sw + 2, sw + 2, 0xFFFFFFFF);
+            if (Ui.hover(bx, y, sw, sw) && Ui.pressed) { Ui.pressed = false; s.nameColor = cols[i]; }
+        }
+        y += 22;
+        s.bg = tog("Background", x, y, w, s.bg); y += 20;
+        s.shadow = tog("Text shadow", x, y, w, s.shadow); y += 22;
+        s.bgAlpha = sl("sba", "Background opacity", s.bgAlpha + " %", x, y, w, s.bgAlpha, 0, 100); y += 26;
+        s.scale = sl("sbs", "Size", s.scale + " %", x, y, w, s.scale, 50, 200); y += 26;
+        s.offX = sl("sbx", "Move left / right", String.valueOf(s.offX), x, y, w, s.offX, -400, 0); y += 26;
+        s.offY = sl("sby", "Move up / down", String.valueOf(s.offY), x, y, w, s.offY, -200, 200); y += 28;
+        Ui.text("Rank, Money, Kills, Deaths and Playtime come from the server's own scoreboard.", x, y, Ui.muted());
+        y += 12;
+        Ui.text("Without them: Kills / Deaths of this session, Playtime counted on this server.", x, y, Ui.muted());
+        y += 18;
+        if (Ui.button("Reset scoreboard", x, y, w, 16, false)) { Config.get().sb = new Config.Sb(); toast("Scoreboard reset."); }
+        return y + 28;
+    }
+
+    // ================================================================ DURABILITY GUARD
+    /** Tools, weapons and armour you can add with one click. */
+    private static final String[] DUR_QUICK = {"netherite_sword", "netherite_pickaxe", "netherite_axe", "netherite_shovel", "netherite_hoe",
+        "mace", "netherite_spear", "trident", "bow", "crossbow", "shield", "elytra", "diamond_sword", "diamond_pickaxe", "diamond_axe",
+        "diamond_shovel", "netherite_helmet", "netherite_chestplate", "netherite_leggings", "netherite_boots", "shears", "flint_and_steel", "fishing_rod"};
+
+    private int duraTab(int x, int y, int w) {
+        Config.DurGuard d = Config.get().dur;
+        Ui.text("Durability Guard", x, y, Ui.text());
+        y += 16;
+        d.on = togD("Enabled", "Chosen items cannot mine, hit or be used when their durability is too low.", x, y, w, d.on); y += 30;
+        d.warn = togD("Show a warning", "A short message above the hotbar when an item is blocked.", x, y, w, d.warn); y += 32;
+
+        y = section("Quick add", x, y, w);
+        int cell = 22, cols = Math.max(1, w / cell), i = 0;
+        for (String id : DUR_QUICK) {
+            net.minecraft.world.item.Item it = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.withDefaultNamespace(id));
+            if (it == null || it == net.minecraft.world.item.Items.AIR) continue;
+            int cx = x + (i % cols) * cell, cy = y + (i / cols) * cell;
+            boolean has = d.items.containsKey(id), hv = Ui.hover(cx, cy, 20, 20);
+            Ui.card(cx, cy, 20, 20, hv, has);
+            if (has) Ui.border(cx, cy, 20, 20, Ui.accent());
+            Ui.g.renderItem(new net.minecraft.world.item.ItemStack(it), cx + 2, cy + 2);
+            if (hv && Ui.pressed) { Ui.pressed = false; if (has) d.items.remove(id); else d.items.put(id, 10); }
+            i++;
+        }
+        y += ((i + cols - 1) / cols) * cell + 8;
+
+        y = section("Items and lowest durability", x, y, w);
+        ctx("dur", "Add an item...", x, y, w);
+        y += 24;
+        String q = itemQ.trim().toLowerCase().replace(' ', '_');
+        if (!q.isEmpty() && "dur".equals(ctxId)) {
+            List<String> hits = new ArrayList<>();
+            for (net.minecraft.resources.Identifier id : net.minecraft.core.registries.BuiltInRegistries.ITEM.keySet()) {
+                String path = id.getPath();
+                net.minecraft.world.item.Item it = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(id);
+                if (path.contains(q) && new net.minecraft.world.item.ItemStack(it).isDamageableItem()) hits.add(path);
+            }
+            java.util.Collections.sort(hits);
+            int shown = 0;
+            for (String path : hits) {
+                if (shown++ >= 8) break;
+                boolean has = d.items.containsKey(path);
+                itemRow(path, x, y);
+                if (Ui.button(has ? "Added" : "Add", x + w - 56, y + 1, 52, 18, has) && !has) { d.items.put(path, 10); itemQ = ""; }
+                y += 24;
+            }
+            if (hits.isEmpty()) { Ui.text("Nothing found (only items with durability).", x, y + 2, Ui.muted()); y += 20; }
+        } else {
+            String remove = null;
+            if (d.items.isEmpty()) { Ui.text("No items yet - click one above or search.", x, y + 2, Ui.muted()); y += 20; }
+            for (java.util.Map.Entry<String, Integer> e : d.items.entrySet()) {
+                String key = e.getKey();
+                net.minecraft.world.item.Item it = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.withDefaultNamespace(key));
+                if (it != null) Ui.g.renderItem(new net.minecraft.world.item.ItemStack(it), x + 2, y + 2);
+                int v = e.getValue() == null ? 10 : e.getValue();
+                int nv = Ui.slider("dur_" + key, key.replace('_', ' ') + ": stop at " + v + " %", "", x + 24, y, w - 24 - 40, v, 1, 50);
+                e.setValue(nv);
+                if (Ui.button("X", x + w - 36, y + 1, 36, 18, false)) remove = key;
+                y += 28;
+            }
+            if (remove != null) d.items.remove(remove);
+        }
+        y += 6;
+        Ui.text("Example: 10 % = the item stops working when only 10 % durability is left.", x, y, Ui.muted());
+        return y + 24;
+    }
+
+    // ================================================================ PARTICLES
+    private int partsOff() {
+        int n = 0;
+        for (Boolean b : Config.get().parts.hidden.values()) if (Boolean.TRUE.equals(b)) n++;
+        return n;
+    }
+
+    private int partsTab(int x, int y, int w) {
+        Config.Parts p = Config.get().parts;
+        Ui.text("Particles", x, y, Ui.text());
+        Ui.textR(partsOff() + " hidden", x + w, y, Ui.muted());
+        y += 16;
+        Ui.text("Click to hide - hidden particles are not made at all (that also gives FPS).", x, y, Ui.muted());
+        y += 16;
+
+        y = section("Quick", x, y, w);
+        int cols = Math.max(1, (w + 4) / 150), cw = (w - 4 * (cols - 1)) / cols, i = 0;
+        for (String[] g : Particles.GROUPS) {
+            int cx = x + (i % cols) * (cw + 4), cy = y + (i / cols) * 24;
+            boolean off = Particles.groupOn(g), hv = Ui.hover(cx, cy, cw, 22);
+            Ui.card(cx, cy, cw, 22, hv, off);
+            if (off) Ui.border(cx, cy, cw, 22, 0xFFFF5C5C);
+            net.minecraft.world.item.Item it = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.withDefaultNamespace(g[1]));
+            if (it != null) Ui.g.renderItem(new net.minecraft.world.item.ItemStack(it), cx + 3, cy + 3);
+            Ui.text(Ui.fit(g[0], cw - 58), cx + 23, cy + 7, Ui.text());
+            Ui.textR(off ? "HIDDEN" : "shown", cx + cw - 5, cy + 7, off ? 0xFFFF5C5C : Ui.muted());
+            if (hv && Ui.pressed) { Ui.pressed = false; Particles.setGroup(g, !off); }
+            i++;
+        }
+        y += ((i + cols - 1) / cols) * 24 + 8;
+
+        y = section("All particles", x, y, w);
+        ctx("parts", "Search particles...", x, y, w);
+        y += 24;
+        String q = "parts".equals(ctxId) ? itemQ.trim().toLowerCase().replace(' ', '_') : "";
+        List<String> all = new ArrayList<>();
+        for (net.minecraft.resources.Identifier id : net.minecraft.core.registries.BuiltInRegistries.PARTICLE_TYPE.keySet())
+            if (q.isEmpty() || id.getPath().contains(q)) all.add(id.getPath());
+        java.util.Collections.sort(all);
+        for (String id : all) {
+            if (y > viewBot + 40 || y < viewTop - 40) { y += 22; continue; }   // outside the visible part: only keep the height
+            boolean off = Boolean.TRUE.equals(p.hidden.get(id));
+            Ui.text(id.replace('_', ' '), x + 4, y + 5, off ? 0xFFFF8A8A : Ui.text());
+            if (Ui.button(off ? "HIDDEN" : "shown", x + w - 64, y + 1, 60, 18, off)) {
+                if (off) p.hidden.remove(id); else p.hidden.put(id, true);
+            }
+            y += 22;
+        }
+        y += 6;
+        if (Ui.button("Show all particles again", x, y, w, 16, false)) { p.hidden.clear(); toast("All particles shown again."); }
         return y + 28;
     }
 
@@ -895,7 +1564,13 @@ final class ExtrasPanel {
     // ================================================================ CPVP
     private int cpvpOn() {
         Config.Cpvp p = Config.get().cpvp; Config.Tweaks t = Config.get().tweaks;
-        return (t.lowTotemPop ? 1 : 0) + (t.smallShield ? 1 : 0) + (p.noCrystalExpl ? 1 : 0) + (p.noTotemSnd ? 1 : 0) + (p.noCrystalSnd ? 1 : 0) + (p.noExpl ? 1 : 0) + (p.smallHand ? 1 : 0) + (p.noBreakParticles ? 1 : 0) + (p.itemSizes.containsKey("totem_of_undying") ? 1 : 0) + (p.popChams ? 1 : 0);
+        return (t.lowTotemPop ? 1 : 0) + (p.noCrystalExpl ? 1 : 0) + (p.noTotemSnd ? 1 : 0) + (p.noCrystalSnd ? 1 : 0) + (p.noExpl ? 1 : 0) + (p.noBreakParticles ? 1 : 0);
+    }
+
+    private int handOn() {
+        Config.Cpvp p = Config.get().cpvp; Config.Tweaks t = Config.get().tweaks;
+        return (t.smallShield ? 1 : 0) + (p.smallHand ? 1 : 0) + (p.itemSizes.containsKey("totem_of_undying") ? 1 : 0)
+            + (p.shieldViews[0].on ? 1 : 0) + (p.shieldViews[1].on ? 1 : 0) + (p.shieldViews[2].on ? 1 : 0);
     }
 
     private int cpvpTab(int x, int y, int w) {
@@ -905,6 +1580,25 @@ final class ExtrasPanel {
         y = section("Size", x, y, w);
         { boolean n = togD("Totem pop size", "Makes the totem pop animation smaller.", x, y, w, t.lowTotemPop); if (n != t.lowTotemPop) Tweaks.dirty = true; t.lowTotemPop = n; y += 30; }
         if (t.lowTotemPop) { t.popScale = twSlider("ps", "  Pop size", " %", x, y, w, t.popScale, 10, 100); y += 26; }
+        if (Tweaks.dirty) {
+            if (Ui.button("Apply (reloads resources)", x, y, w, 16, true)) { Tweaks.apply(); toast("Applied."); }
+            y += 22;
+        }
+        Ui.text("Small items, shield and item sizes in your hand: Extras > Small Handheld Items", x, y, Ui.muted()); y += 12;
+        if (Ui.button("Open Small Handheld Items", x, y, w, 16, false)) { final int to = HAND; after = () -> setTab(to); }
+        y += 26;
+        y = section("Effects", x, y, w);
+        return cpvpRest(p, x, y, w);
+    }
+
+    /** Extras > Small Handheld Items: everything about the size of what is in your hand. */
+    private int handTab(int x, int y, int w) {
+        Config.Cpvp p = Config.get().cpvp;
+        Config.Tweaks t = Config.get().tweaks;
+        y = header("iron_sword", "Small Handheld Items", "Smaller items, shield and per-item sizes in your hand", x, y, w);
+        y = section("Size", x, y, w);
+        p.smallHand = togD("Small handheld items", "Every item in your hand gets smaller.", x, y, w, p.smallHand); y += 30;
+        if (p.smallHand) { p.handScale = sl("hsc", "  Item size", p.handScale + " %", x, y, w, p.handScale, 30, 100); y += 28; }
         { boolean n = togD("Small shield", "Your shield is drawn smaller in first person.", x, y, w, t.smallShield); if (n != t.smallShield) Tweaks.dirty = true; t.smallShield = n; y += 30; }
         if (t.smallShield) { t.shieldScale = twSlider("ss", "  Shield size", " %", x, y, w, t.shieldScale, 30, 100); y += 26; }
         boolean stOn = p.itemSizes.containsKey("totem_of_undying");
@@ -913,40 +1607,136 @@ final class ExtrasPanel {
         if (!stNew && stOn) p.itemSizes.remove("totem_of_undying");
         if (stNew) {
             int cur = p.itemSizes.get("totem_of_undying") == null ? 50 : p.itemSizes.get("totem_of_undying");
-            p.itemSizes.put("totem_of_undying", sl("stt", "  Totem size", cur + " %", x, y, w, cur, 10, 100)); y += 28;
+            p.itemSizes.put("totem_of_undying", sl("stt", "  Totem size", cur + " %", x, y, w, cur, 10, 200)); y += 28;
         }
-        p.smallHand = togD("Small handheld items", "Every item in your hand gets smaller.", x, y, w, p.smallHand); y += 30;
-        if (p.smallHand) { p.handScale = sl("hsc", "  Item size", p.handScale + " %", x, y, w, p.handScale, 30, 100); y += 28; }
+        y += 4;
+        y = shieldViews(p, x, y, w);
         y += 4;
         y = section("Item sizes", x, y, w);
-        p.sizeThird = togD("Also in third person", "Sizes also apply to hands you see from outside (F5, other players).", x, y, w, p.sizeThird); y += 30;
-        y = sizePicker(p, x, y, w);
+        String[] where = {"In my hand: only you, in first person (Ego).", "Other players: only in the hands of other players.", "Me in F5: only your own hands when you look at yourself (F5)."};
+        Ui.text("Editing: " + where[shieldView], x, y, Ui.accent()); y += 12;
+        Ui.text("Switch with the buttons above (In my hand / Other players / Me in F5). Click an item to add it:", x, y, Ui.muted()); y += 14;
+        java.util.Map<String, Integer> sizes = p.sizes(shieldView);
+        y = quickSizes(sizes, x, y, w);
+        y = sizePicker(sizes, "v" + shieldView, x, y, w);
         boolean d = Tweaks.dirty;
         if (d) {
             if (Ui.button("Apply (reloads resources)", x, y, w, 16, true)) { Tweaks.apply(); toast("Applied."); }
             y += 22;
         }
-        y += 4;
-        y = section("Effects", x, y, w);
+        return y + 24;
+    }
+
+    /** CPvP effects and sounds. */
+    private int cpvpRest(Config.Cpvp p, int x, int y, int w) {
         p.noCrystalExpl = togD("No crystal explosion", "Hides the crystal explosion effect.", x, y, w, p.noCrystalExpl); y += 30;
         p.noExpl = togD("No explosions", "Hides all explosion particles.", x, y, w, p.noExpl); y += 30;
         p.noBreakParticles = togD("No block break particles", "Breaking a block shows no particles.", x, y, w, p.noBreakParticles); y += 30;
-        p.popChams = togD("Totem pop chams", "A coloured ghost of the player stays where they popped a totem.", x, y, w, p.popChams); y += 30;
-        if (p.popChams) {
-            p.popOpacity = sl("pco", "  Opacity", p.popOpacity + " %", x, y, w, p.popOpacity, 10, 100); y += 28;
-            p.popTime = sl("pct", "  Duration", String.format("%.1f s", p.popTime / 10f), x, y, w, p.popTime, 5, 50); y += 28;
-            p.popRise = togD("  Float up", "The ghost slowly rises while it fades.", x, y, w, p.popRise); y += 30;
-            p.popSelf = togD("  Also my own pops", "Shows a ghost for your own totem pops too.", x, y, w, p.popSelf); y += 30;
-            if (fold("pcc", "  Colour", x, y, w, p.popColor)) { y += 22; p.popColor = Ui.colorEditor("pcce", x, y, w, p.popColor); y += 132; } else y += 24;
-        }
+        if (Ui.button("Totem pop chams: Extras > Pop Chams", x, y, w, 16, false)) { final int to = CHAMS; after = () -> setTab(to); }
+        y += 24;
         y = section("Sounds", x, y, w);
         p.noTotemSnd = togD("No totem sounds", "Mutes the totem pop sound.", x, y, w, p.noTotemSnd); y += 30;
         p.noCrystalSnd = togD("No crystal sounds", "Mutes crystal placing and explosion sounds.", x, y, w, p.noCrystalSnd); y += 30;
         return y + 24;
     }
 
+    private int shieldView;
+    private static final String[] SHIELD_VIEWS = {"In my hand", "Other players", "Me in F5"};
+
+    // ================================================================ VIEW MODEL
+    private int vmHand;   // 0 = main hand, 1 = off hand
+
+    /** View Model: forward / back, sideways, height, rotation and size of each hand in first person. */
+    private int viewModelTab(int x, int y, int w) {
+        Config.ViewModel vm = Config.get().vm;
+        y = header("armor_stand", "View Model", "Where your hands are in first person", x, y, w);
+        vm.on = togD("View Model", "Moves your hands (with the items) in first person.", x, y, w, vm.on); y += 30;
+        if (!vm.on) return y + 24;
+        int bw = (w - 4) / 2;
+        if (Ui.button("Main hand", x, y, bw, 18, vmHand == 0)) vmHand = 0;
+        if (Ui.button("Off hand", x + bw + 4, y, bw, 18, vmHand == 1)) vmHand = 1;
+        y += 26;
+        Config.VmHand h = vmHand == 0 ? vm.main : vm.off;
+        String k = vmHand == 0 ? "m" : "o";
+        y = section("Position", x, y, w);
+        h.z = sl("vmz" + k, "Forward / back", signed(h.z), x, y, w, h.z, -100, 100); y += 28;
+        h.x = sl("vmx" + k, "Left / right", signed(h.x), x, y, w, h.x, -100, 100); y += 28;
+        h.y = sl("vmy" + k, "Up / down", signed(h.y), x, y, w, h.y, -100, 100); y += 28;
+        y = section("Rotation", x, y, w);
+        h.rotX = sl("vmrx" + k, "Tilt forward", h.rotX + "°", x, y, w, h.rotX, -180, 180); y += 28;
+        h.rotY = sl("vmry" + k, "Turn", h.rotY + "°", x, y, w, h.rotY, -180, 180); y += 28;
+        h.rotZ = sl("vmrz" + k, "Roll", h.rotZ + "°", x, y, w, h.rotZ, -180, 180); y += 28;
+        y = section("Size", x, y, w);
+        h.scale = sl("vms" + k, "Size", h.scale + " %", x, y, w, h.scale, 10, 200); y += 28;
+        int hw = (w - 4) / 2;
+        if (Ui.button("Reset " + (vmHand == 0 ? "main hand" : "off hand"), x, y, hw, 16, false)) {
+            if (vmHand == 0) vm.main = new Config.VmHand(); else vm.off = new Config.VmHand();
+            toast("Hand reset.");
+        }
+        if (Ui.button("Copy to " + (vmHand == 0 ? "off hand" : "main hand"), x + hw + 4, y, w - hw - 4, 16, false)) {
+            Config.VmHand c = new Config.VmHand();
+            c.x = -h.x; c.y = h.y; c.z = h.z; c.rotX = h.rotX; c.rotY = -h.rotY; c.rotZ = -h.rotZ; c.scale = h.scale;   // mirrored
+            if (vmHand == 0) vm.off = c; else vm.main = c;
+            toast("Copied (mirrored) to the other hand.");
+        }
+        y += 22;
+        Ui.text("Close the menu to see your hands in first person.", x, y, Ui.muted());
+        return y + 24;
+    }
+
+    private static String signed(int v) { return (v > 0 ? "+" : "") + v; }
+
+    /** Shield: its own size, position and tilt in your hand, on other players and on yourself in F5. */
+    private int shieldViews(Config.Cpvp p, int x, int y, int w) {
+        y = section("Shield", x, y, w);
+        int bw = (w - 8) / 3;
+        for (int i = 0; i < 3; i++) {
+            Config.ShieldView sv = p.shieldViews[i];
+            String lb = SHIELD_VIEWS[i] + (sv.on ? " •" : "");
+            if (Ui.button(lb, x + i * (bw + 4), y, bw, 18, shieldView == i)) shieldView = i;
+        }
+        y += 24;
+        Config.ShieldView v = p.shieldViews[shieldView];
+        String[] what = {"Changes the shield you hold in first person.", "Changes the shield other players hold.", "Changes your own shield when you look at yourself (F5)."};
+        v.on = togD("Custom shield (" + SHIELD_VIEWS[shieldView].toLowerCase() + ")", what[shieldView], x, y, w, v.on); y += 30;
+        if (v.on) {
+            v.size = sl("shs" + shieldView, "  Size", v.size + " %", x, y, w, v.size, 30, 150); y += 28;
+            v.y = sl("shy" + shieldView, "  Height", (v.y > 0 ? "+" : "") + v.y, x, y, w, v.y, -16, 16); y += 28;
+            v.x = sl("shx" + shieldView, "  Sideways", (v.x > 0 ? "+" : "") + v.x, x, y, w, v.x, -16, 16); y += 28;
+            v.z = sl("shz" + shieldView, "  Forward / back", (v.z > 0 ? "+" : "") + v.z, x, y, w, v.z, -16, 16); y += 28;
+            v.tilt = sl("sht" + shieldView, "  Tilt", v.tilt + "°", x, y, w, v.tilt, -60, 60); y += 28;
+            if (Ui.button("Reset this view", x, y, w, 16, false)) { p.shieldViews[shieldView] = new Config.ShieldView(); p.shieldViews[shieldView].on = true; toast("Shield view reset."); }
+            y += 22;
+        }
+        return y;
+    }
+
+    /** CPvP items and blocks you can make bigger or smaller in your hand with one click. */
+    private static final String[] QUICK_ITEMS = {"end_crystal", "obsidian", "respawn_anchor", "glowstone", "totem_of_undying",
+        "ender_pearl", "golden_apple", "experience_bottle", "netherite_sword", "diamond_sword", "netherite_axe", "mace",
+        "wind_charge", "cobweb", "splash_potion", "shield", "bow", "crossbow", "tnt_minecart", "rail", "netherite_spear"};
+
+    private int quickSizes(java.util.Map<String, Integer> sizes, int x, int y, int w) {
+        int cell = 22, cols = Math.max(1, w / cell), i = 0;
+        for (String id : QUICK_ITEMS) {
+            net.minecraft.world.item.Item it = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.withDefaultNamespace(id));
+            if (it == null || it == net.minecraft.world.item.Items.AIR) continue;
+            int cx = x + (i % cols) * cell, cy = y + (i / cols) * cell;
+            boolean has = sizes.containsKey(id), hv = Ui.hover(cx, cy, 20, 20);
+            Ui.card(cx, cy, 20, 20, hv, has);
+            if (has) Ui.border(cx, cy, 20, 20, Ui.accent());
+            Ui.g.renderItem(new net.minecraft.world.item.ItemStack(it), cx + 2, cy + 2);
+            if (hv && Ui.pressed) {
+                Ui.pressed = false;
+                if (has) sizes.remove(id); else sizes.put(id, 150);
+            }
+            i++;
+        }
+        return y + ((i + cols - 1) / cols) * cell + 6;
+    }
+
     /** Per-item size of the item in your hand: search to add, slider per item, X to remove. */
-    private int sizePicker(Config.Cpvp p, int x, int y, int w) {
+    private int sizePicker(java.util.Map<String, Integer> sizes, String vk, int x, int y, int w) {
         ctx("isize", "Add an item...", x, y, w);
         y += 24;
         String q = itemQ.trim().toLowerCase().replace(' ', '_');
@@ -960,26 +1750,26 @@ final class ExtrasPanel {
             int shown = 0;
             for (String path : hits) {
                 if (shown++ >= 8) break;
-                boolean has = p.itemSizes.containsKey(path);
+                boolean has = sizes.containsKey(path);
                 itemRow(path, x, y);
-                if (Ui.button(has ? "Added" : "Add", x + w - 56, y + 1, 52, 18, has) && !has) { p.itemSizes.put(path, 50); itemQ = ""; }
+                if (Ui.button(has ? "Added" : "Add", x + w - 56, y + 1, 52, 18, has) && !has) { sizes.put(path, 50); itemQ = ""; }
                 y += 24;
             }
             if (hits.isEmpty()) { Ui.text("Nothing found.", x, y + 2, Ui.muted()); y += 20; }
         } else {
             String remove = null;
-            for (java.util.Map.Entry<String, Integer> e : p.itemSizes.entrySet()) {
+            for (java.util.Map.Entry<String, Integer> e : sizes.entrySet()) {
                 String key = e.getKey();
                 net.minecraft.world.item.Item it = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.withDefaultNamespace(key));
                 if (it != null) Ui.g.renderItem(new net.minecraft.world.item.ItemStack(it), x + 2, y + 2);
                 int v = e.getValue() == null ? 100 : e.getValue();
                 String nm = key.replace('_', ' ');
-                int nv = Ui.slider("isz_" + key, nm + ": " + v + " %", "", x + 24, y, w - 24 - 40, v, 10, 200);
+                int nv = Ui.slider("isz_" + vk + "_" + key, nm + ": " + v + " %", "", x + 24, y, w - 24 - 40, v, 10, 200);
                 e.setValue(nv);
                 if (Ui.button("X", x + w - 36, y + 1, 36, 18, false)) remove = key;
                 y += 28;
             }
-            if (remove != null) p.itemSizes.remove(remove);
+            if (remove != null) sizes.remove(remove);
         }
         return y + 4;
     }
@@ -1068,8 +1858,20 @@ final class ExtrasPanel {
         if (fold("hitcf", "Edit color", x, y, w, h.color)) { y += 22; h.color = Ui.colorEditor("hitc", x, y, w, h.color); y += 130; } else y += 24;
         h.opacity = sl("hito", "Opacity", h.opacity + " %", x, y, w, h.opacity, 10, 100); y += 28;
         Ui.text("Preview", x, y, Ui.muted());
-        Ui.rrect(x + 54, y - 3, 40, 14, 3, Ui.alpha(h.color, h.opacity * 255 / 100));
-        y += 22;
+        y += 12;
+        {   // your skin flashing in the hit colour every second, like when it gets hit
+            int ph = 120, cx = x + w / 2, top = y + 10, bottom = y + ph - 4;
+            Ui.g.fillGradient(x, y, x + w, y + ph, 0xFF0B0E1E, 0xFF1A1530);
+            Ui.border(x, y, w, ph, 0x33FFFFFF);
+            boolean hitNow = (System.currentTimeMillis() % 1000) < 350;
+            if (!Previews.skin(cx - 55, top, cx + 55, bottom, (bottom - top) / 2,
+                    new net.minecraft.world.item.ItemStack(Items.NETHERITE_SWORD), null, hitNow)) {
+                Previews.figure(cx, top, bottom - top);
+                if (hitNow) Ui.fill(cx - 10, top, 20, bottom - top, Ui.alpha(h.color, h.opacity * 255 / 100));
+            }
+            Ui.text(h.on ? "Hit colour" : "Hit colour off (normal red)", x + 6, y + ph - 12, Ui.muted());
+            y += ph + 8;
+        }
         if (Ui.button("Reset hit color", x, y, w, 16, false)) { Config.get().hit = new Config.Hit(); toast("Hit color reset."); }
         return y + 28;
     }
@@ -1115,6 +1917,9 @@ final class ExtrasPanel {
         Ui.text("Crosshair", x, y, Ui.text());
         y += 16;
         c.on = tog("Enabled", x, y, w, c.on); y += 22;
+        boolean cd = togD("Cooldown bar under the crosshair", "Shows when your sword, axe or spear hits at full power again.", x, y, w, c.cooldown);
+        if (cd != c.cooldown) { c.cooldown = cd; Crosshair.syncVanillaIndicator(); }
+        y += 30;
         c.custom = tog("Custom crosshair (draw your own)", x, y, w, c.custom); y += 22;
         if (c.cust == null || c.cust.length != 225) c.cust = new int[225];
         if (c.custom) {
@@ -1242,7 +2047,7 @@ final class ExtrasPanel {
         int hw = (w - 6) / 2;
         if (Ui.button("MAX FPS", x, y, hw, 22, true)) after = () -> {
             XLetxzXStyles.applyMaxFps(minecraft);
-            toast("Max FPS on - distances kept, motion blur and glow outline off.");
+            toast("Max FPS + Engine boost on - distances and your Extras kept.");
         };
         if (Ui.button("Apply settings below", x + hw + 6, y, w - hw - 6, 22, false)) after = () -> { XLetxzXStyles.applyFpsBoost(minecraft); toast("FPS Boost applied."); };
         y += 26;
@@ -1278,13 +2083,28 @@ final class ExtrasPanel {
         p.noImprovedTrans = tog("Improved transparency off", x, y, w, p.noImprovedTrans); y += 20;
         p.noFade = tog("No chunk fade-in", x, y, w, p.noFade); y += 20;
         p.noMenuBlur = tog("No menu background blur", x, y, w, p.noMenuBlur); y += 24;
-        p.autoApply = tog("Apply boost when joining a world", x, y, w, p.autoApply); y += 28;
+        y += 4;
 
         y = section("Engine boost", x, y, w);
+        Ui.text("These work right away inside the game engine - no Apply needed.", x, y, Ui.muted()); y += 14;
+        p.bgFps = togD("Lower FPS in the background", "While Minecraft is not the window in front (Alt+Tab).", x, y, w, p.bgFps); y += 30;
+        if (p.bgFps) { p.bgFpsLimit = sl("bgf", "Background FPS", p.bgFpsLimit + " FPS", x, y, w, p.bgFpsLimit, 5, 60); y += 28; }
+        p.particleCap = togD("Particle limit", "No FPS drops from explosions, crystal spam or big farms.", x, y, w, p.particleCap); y += 30;
+        if (p.particleCap) { p.particleMax = sl("pmx", "Max particles (each kind)", String.valueOf(p.particleMax), x, y, w, p.particleMax, 200, 8000); y += 28; }
+        p.particleCull = togD("No far particles", "Particles far away from you are not made at all.", x, y, w, p.particleCull); y += 30;
+        if (p.particleCull) { p.particleDist = sl("pds", "Particle distance", p.particleDist + " blocks", x, y, w, p.particleDist, 8, 64); y += 28; }
+        p.beCull = togD("Hide far chests, signs, banners", "Block entities further away are not drawn.", x, y, w, p.beCull); y += 30;
+        if (p.beCull) { p.beDist = sl("bed", "Block entity distance", p.beDist + " blocks", x, y, w, p.beDist, 16, 128); y += 28; }
+        p.layerLod = togD("Simple far players and mobs", "No armour, held items or capes far away (the body stays).", x, y, w, p.layerLod); y += 30;
+        if (p.layerLod) { p.layerDist = sl("lld", "Detail distance", p.layerDist + " blocks", x, y, w, p.layerDist, 16, 96); y += 28; }
+        p.itemCull = togD("Hide far dropped items", "Items lying on the ground far away are not drawn.", x, y, w, p.itemCull); y += 30;
+        if (p.itemCull) { p.itemDist = sl("itd", "Dropped item distance", p.itemDist + " blocks", x, y, w, p.itemDist, 8, 64); y += 28; }
         p.noAnim = tog("Freeze animated textures", x, y, w, p.noAnim); y += 20;
         p.cullEntities = tog("Hide far entities", x, y, w, p.cullEntities); y += 20;
         if (p.cullEntities) { p.cullDist = sl("cd", "Entity cull distance", p.cullDist + " blocks", x, y, w, p.cullDist, 32, 128); y += 28; }
-        return y + 14;
+        y += 6;
+        Ui.text("For the biggest boost also install Sodium (Settings > FPS & Performance mods).", x, y, Ui.muted());
+        return y + 20;
     }
 
     private static void preset(Config.Perf p, int rd, int sim, int ed, int blend, int mip, int weather, boolean aggressive) {

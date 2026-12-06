@@ -96,8 +96,16 @@ final class Ui {
         }
     }
 
-    static final String[] FONTS = {"Minecraft", "Minecraft Uniform", "Galactic", "Illager", "Unifont", "Poppins", "Poppins Bold", "Fira Sans", "Comic Relief", "Anonymous Pro", "Anton", "Archivo Black", "Crimson Text"};
-    private static final String[] FONT_IDS = {null, "uniform", "alt", "illageralt", "include/unifont", "xletxzx:poppins", "xletxzx:poppinsb", "xletxzx:fira", "xletxzx:comic", "xletxzx:mono", "xletxzx:anton", "xletxzx:archivo", "xletxzx:crimson"};
+    static final String[] FONTS = {"Minecraft", "Minecraft Uniform", "Galactic", "Illager", "Unifont", "Poppins", "Poppins Bold", "Fira Sans", "Comic Relief", "Anonymous Pro", "Anton", "Archivo Black", "Crimson Text",
+        "Roboto", "Roboto Light", "Roboto Medium", "Roboto Bold", "Roboto Black", "Roboto Condensed", "Roboto Italic",
+        "Droid Sans", "Droid Sans Bold", "Droid Serif", "Droid Serif Bold", "Droid Serif Italic",
+        "Fira Code", "Fira Code Bold", "JetBrains Mono", "JetBrains Mono ExtraBold", "JetBrains Mono Light", "Inter Tight Light",
+        "Poppins Small", "Roboto Small", "Roboto Bold Small", "Fira Sans Small", "JetBrains Mono Small"};
+    private static final String[] FONT_IDS = {null, "uniform", "alt", "illageralt", "include/unifont", "xletxzx:poppins", "xletxzx:poppinsb", "xletxzx:fira", "xletxzx:comic", "xletxzx:mono", "xletxzx:anton", "xletxzx:archivo", "xletxzx:crimson",
+        "xletxzx:roboto", "xletxzx:robotol", "xletxzx:robotom", "xletxzx:robotob", "xletxzx:robotobl", "xletxzx:robotoc", "xletxzx:robotoi",
+        "xletxzx:droid", "xletxzx:droidb", "xletxzx:droidserif", "xletxzx:droidserifb", "xletxzx:droidserifi",
+        "xletxzx:firacode", "xletxzx:firacodeb", "xletxzx:jbmono", "xletxzx:jbmonoxb", "xletxzx:jbmonol", "xletxzx:intertight",
+        "xletxzx:poppinss", "xletxzx:robotos", "xletxzx:robotobs", "xletxzx:firas", "xletxzx:jbmonos"};
     private static final net.minecraft.network.chat.Style[] FONT_STYLES = new net.minecraft.network.chat.Style[FONTS.length * 8];
 
     /** Style for the chosen menu font, or null for the plain default. */
@@ -118,6 +126,18 @@ final class Ui {
             FONT_STYLES[k] = st;
         }
         return FONT_STYLES[k];
+    }
+
+    /** Text style for font number i with bold / italic / underline (null = plain Minecraft font). */
+    static net.minecraft.network.chat.Style style(int i, boolean bold, boolean italic, boolean underline) {
+        i = Math.max(0, Math.min(FONTS.length - 1, i));
+        if (i == 0 && !bold && !italic && !underline) return null;
+        net.minecraft.network.chat.Style st = net.minecraft.network.chat.Style.EMPTY;
+        if (FONT_IDS[i] != null) st = st.withFont(new net.minecraft.network.chat.FontDescription.Resource(net.minecraft.resources.Identifier.parse(FONT_IDS[i])));
+        if (bold) st = st.withBold(true);
+        if (italic) st = st.withItalic(true);
+        if (underline) st = st.withUnderlined(true);
+        return st;
     }
 
     /** Draws text in font number i (for the font picker previews). */

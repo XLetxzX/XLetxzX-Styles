@@ -72,19 +72,42 @@ public class XLetxzXStyles implements ClientModInitializer {
         Config.get();
         Tweaks.markApplied();
         PackManager.install();
-        PacksPanel.rescanPacks();   // find every resource pack right at game start (in the background)
+        // the resource pack scan starts once the title screen is there (not while Minecraft is still loading:
+        // that made the start slower on PCs with little memory) - see tick()
         DiscordRpc.setEnabled(Config.get().fx.discord);
+        Updater.init();   // a downloaded update is installed when the game is closed
 
+        // everything you do in a fight: hitting anything (also crystals), using items (bow, spear, pearl ...),
+        // using / placing blocks (crystals, anchors, lava ...)
+        net.fabricmc.fabric.api.event.player.UseItemCallback.EVENT.register((player, world, hand) -> {
+            if (world.isClientSide()) lastFight = System.currentTimeMillis();
+            return InteractionResult.PASS;
+        });
+        net.fabricmc.fabric.api.event.player.UseBlockCallback.EVENT.register((player, world, hand, hit) -> {
+            if (world.isClientSide()) lastFight = System.currentTimeMillis();
+            return InteractionResult.PASS;
+        });
         AttackEntityCallback.EVENT.register((player, world, hand, entity, hit) -> {
+            if (world.isClientSide()) lastFight = System.currentTimeMillis();
             if (world.isClientSide() && entity instanceof LivingEntity le) {
                 lastTarget = le;
                 lastHit = System.currentTimeMillis();
+                lastPos = new double[]{le.getX(), le.getY(), le.getZ(), le.getBbHeight()};
+                lastHealth = le.getHealth();
+                lastName = le.getName().getString();
+                lastWasPlayer = le instanceof net.minecraft.world.entity.player.Player;
                 combo++;
             }
             return InteractionResult.PASS;
         });
 
+        net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents.GAME.register((msg, overlay) -> {
+            try { if (!overlay) onChat(msg.getString()); } catch (Throwable ignored) {}
+        });
         ClientTickEvents.END_CLIENT_TICK.register(XLetxzXStyles::tick);
+        // save everything once more when the game closes, so nothing you changed is lost
+        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_STOPPING.register(client -> {
+            try { Config.save(); System.out.println("[XLetxzX] settings saved on exit - " + Config.handInfo()); } catch (Throwable ignored) {}        });
         HudRenderCallback.EVENT.register((g, delta) -> HudRenderer.render(g));
         Crosshair.register();
         ItemHighlighter.register();
@@ -96,33 +119,44 @@ public class XLetxzXStyles implements ClientModInitializer {
     }
 
     private static void tick(Minecraft mc) {
+        HudRenderer.newTick();
         Tps.tick(mc);
         HitColor.tick(mc);
         Stats.tick(mc);
+        try { Scoreboard.tick(mc); } catch (Throwable ignored) {}
+        Particles.tick();
         PostFx.tick(mc);
         Cpvp.tick(mc);
         Glow.tick(mc);
+        OnlineCounter.tick(mc);
+        Updater.tick(mc);
+        OnlineCounter.checkUsers(mc);
+        KillFx.tick(mc);
+        trackPlayers(mc);
+        mobDeaths(mc);
+        pendingKills(mc);
+        PopCounter.tick(mc);
+        ShieldSync.rendering = false;   // (safety: never left on outside drawing)
+        ShieldSync.tick(mc);
+        Config.autosave();
         long w = GLFW.glfwGetCurrentContext();
         if (w == 0) return;
         Config c = Config.get();
         long now = System.currentTimeMillis();
         if (!startDone) { startDone = true; try { Presets.startup(); } catch (Throwable ignored) {} }
+        if (!packScanStarted && mc.getOverlay() == null && (mc.screen instanceof TitleScreen || mc.level != null)) {
+            packScanStarted = true;
+            PacksPanel.rescanPacks();   // find every resource pack - now that Minecraft has finished loading
+        }
         if (!c.packMerged && mc.level != null) { c.packMerged = true; Config.save(); Tweaks.rebuild(true); }
         if (c.legacyTweaks && mc.level != null) { c.legacyTweaks = false; if (c.fx != null) { Tweaks.apply(); } Config.save(); }
-        if (!autoDone && mc.level != null && c.perf.autoApply) { autoDone = true; applyFpsBoost(mc); }
+        // (no automatic FPS boost any more: Minecraft's video settings stay exactly as the player set them)
         if (c.fx.noBob && mc.options.bobView().get()) mc.options.bobView().set(false);
         if (c.fx.noSprintFov && mc.options.fovEffectScale().get() > 0.0) mc.options.fovEffectScale().set(0.0);
 
-        // CPS
-        boolean l = GLFW.glfwGetMouseButton(w, GLFW.GLFW_MOUSE_BUTTON_LEFT) == GLFW.GLFW_PRESS;
-        boolean r = GLFW.glfwGetMouseButton(w, GLFW.GLFW_MOUSE_BUTTON_RIGHT) == GLFW.GLFW_PRESS;
-        if ((l && !prevL) || (r && !prevR)) clicks.addLast(now);
-        if (l && !prevL) clicksL.addLast(now);
-        if (r && !prevR) clicksR.addLast(now);
-        prevL = l; prevR = r;
-        while (!clicks.isEmpty() && now - clicks.peekFirst() > 1000) clicks.pollFirst();
-        while (!clicksL.isEmpty() && now - clicksL.peekFirst() > 1000) clicksL.pollFirst();
-        while (!clicksR.isEmpty() && now - clicksR.peekFirst() > 1000) clicksR.pollFirst();
+        // CPS: every single click is counted the moment it happens (not only 20 times per second)
+        hookClicks(mc);
+        trimClicks(now);
 
         // Speed
         if (mc.player != null) {
@@ -130,15 +164,19 @@ public class XLetxzXStyles implements ClientModInitializer {
             if (hasPos) speed = speed * 0.7 + Math.hypot(x - px, z - pz) * 20.0 * 0.3;
             px = x; pz = z; hasPos = true;
             if (mc.player.hurtTime > 0 && prevHurt == 0) combo = 0;
+            // no hit for 3 seconds: the combo starts again
+            if (combo > 0 && now - lastHit > 3000) combo = 0;
             prevHurt = mc.player.hurtTime;
         } else {
             hasPos = false;
         }
 
-        // English everywhere (once, after loading has finished)
-        if (!englishDone && c.fx.forceEnglish && mc.getOverlay() == null
+        // English: only ONCE ever (the very first start) - after that the language stays what you choose
+        if (!englishDone && c.fx.forceEnglish && !c.fx.englishSet && mc.getOverlay() == null
                 && (mc.screen instanceof TitleScreen || mc.player != null)) {
             englishDone = true;
+            c.fx.englishSet = true;
+            Config.save();
             forceEnglish(mc);
         }
 
@@ -179,12 +217,257 @@ public class XLetxzXStyles implements ClientModInitializer {
     }
 
     // ---------------------------------------------------------------- kill animation
+    // last known spot / health / name of the one you hit (servers often remove a "dead" player instead of letting him die)
+    private static double[] lastPos;
+    private static float lastHealth = 20;
+    private static String lastName = "";
+    private static boolean lastWasPlayer;
+    private static long lastKillAt;
+
     private static void killWatch(Minecraft mc, Config c, long now) {
         if (lastTarget == null) return;
-        if (now - lastHit > 5000) { lastTarget = null; return; }
-        if (lastTarget.isDeadOrDying()) {
-            if (c.fx.killAnim) playKill(mc, lastTarget, c.fx.killType, c.fx.killSound);
+        if (now - lastHit > 6000) { lastTarget = null; return; }
+        boolean removed = lastTarget.isRemoved() || (mc.level != null && mc.level.getEntity(lastTarget.getId()) != lastTarget);
+        if (!removed) {
+            lastPos = new double[]{lastTarget.getX(), lastTarget.getY(), lastTarget.getZ(), lastTarget.getBbHeight()};
+            lastHealth = lastTarget.getHealth();
+            lastName = lastTarget.getName().getString();
+            lastWasPlayer = lastTarget instanceof net.minecraft.world.entity.player.Player;
+        }
+        boolean dead = !removed && (lastTarget.isDeadOrDying() || lastTarget.getHealth() <= 0f);
+        // duel servers: the beaten player is taken away right after the last hit, while he was low
+        // (a mace or spear hit can kill from full health: right after a hit it counts at any health)
+        boolean vanished = removed && (now - lastHit < 1200 || (now - lastHit < 3000 && lastHealth <= 8f));
+        if (dead || vanished) {
+            killNow(mc, c);
             lastTarget = null;
+        }
+    }
+
+    private static double[] lastKillPos;
+
+    private static void killNow(Minecraft mc, Config c) {
+        long now = System.currentTimeMillis();
+        if (lastPos == null) return;
+        // only once per death (two ways can notice the same one), but two deaths at once both play
+        if (now - lastKillAt < 1500 && lastKillPos != null
+                && Math.abs(lastKillPos[0] - lastPos[0]) + Math.abs(lastKillPos[2] - lastPos[2]) < 3) return;
+        lastKillPos = lastPos.clone();
+        Config.Kill k = c.kill;
+        if (k == null || !k.on || (k.players && !lastWasPlayer)) return;
+        lastKillAt = now;
+        // checked again a moment later: if a totem was popped there and the player is still alive, it was no death
+        PENDING.add(new double[]{lastPos[0], lastPos[1], lastPos[2], lastPos[3], now});
+    }
+
+    /** Deaths right where a totem was popped: checked again after a moment. */
+    private static final java.util.List<double[]> PENDING = new java.util.ArrayList<>();
+
+    private static void pendingKills(Minecraft mc) {
+        if (PENDING.isEmpty()) return;
+        if (mc.level == null) { PENDING.clear(); return; }
+        long now = System.currentTimeMillis();
+        java.util.Iterator<double[]> it = PENDING.iterator();
+        while (it.hasNext()) {
+            double[] p = it.next();
+            if (now - (long) p[4] < 300) continue;   // the totem signal may come a moment after the hit
+            boolean pop = KillFx.popNear(p[0], p[1], p[2]);
+            if (pop && now - (long) p[4] < 700) continue;   // after a pop: wait a bit longer, then look who is alive
+            it.remove();
+            if (!pop) {
+                System.out.println("[XLetxzX] kill detected - playing " + KillFx.ANIMS[Math.max(0, Math.min(KillFx.ANIMS.length - 1, Config.get().kill.anim))]);
+                KillFx.playAt(mc, p[0], p[1], p[2], p[3]);
+                continue;
+            }
+            boolean survived = false;
+            for (net.minecraft.world.entity.player.Player pl : mc.level.players()) {
+                if (KillFx.poppedRecently(pl.getId()) && pl.isAlive() && !pl.isDeadOrDying() && pl.getHealth() > 0f
+                        && pl.distanceToSqr(p[0], p[1], p[2]) < 8 * 8) { survived = true; break; }
+            }
+            if (survived) { System.out.println("[XLetxzX] totem pop - no kill animation"); continue; }
+            System.out.println("[XLetxzX] kill detected after a pop - playing");
+            KillFx.playAt(mc, p[0], p[1], p[2], p[3]);
+        }
+    }
+
+    /** Kill messages in the chat ("XLetxzX hat Void_Fighter besiegt", "... was slain by ...") count as a kill too. */
+    private static final String[] KILL_WORDS = {"besiegt", "getötet", "getoetet", "killed", "slain", "eliminated", "defeated",
+        "was shot", "died", "won the duel", "gewonnen", "gestorben"};
+
+    /** Players near you: name -> {x, y, z, height, time seen}. Kept a few seconds after they disappear. */
+    private static final java.util.Map<String, double[]> NEAR = new java.util.HashMap<>();
+
+    /** Last time you did something in a fight (hit, used an item, used / placed a block). */
+    private static long lastFight;
+    private static double[] myPos;
+    private static Object myLevel;
+    private static long ignoreUntil;
+    private static boolean wasDying;
+    /** Players near you: entity id -> {x, y, z, height, last time hurt, health, distance to you} */
+    private static final java.util.Map<Integer, double[]> WATCH = new java.util.HashMap<>();
+
+    /** Every tick: remember where the players around you are (for kills by spear, mace, bow ... and chat kill messages). */
+    private static void trackPlayers(Minecraft mc) {
+        if (mc.level == null || mc.player == null) { NEAR.clear(); WATCH.clear(); return; }
+        long now = System.currentTimeMillis();
+        // when YOU die, respawn or get teleported (new duel, lobby ...) everybody "vanishes" - that is no kill
+        double[] me = {mc.player.getX(), mc.player.getY(), mc.player.getZ()};
+        boolean meDying = mc.player.isDeadOrDying() || mc.player.getHealth() <= 0f;
+        Config.Kill kc = Config.get().kill;
+        boolean any = kc != null && kc.anyDeath;
+        // "Any death": your own death counts too
+        if (any && meDying && !wasDying) {
+            lastPos = new double[]{me[0], me[1], me[2], mc.player.getBbHeight()};
+            lastWasPlayer = true;
+            killNow(mc, Config.get());
+        }
+        wasDying = meDying;
+        boolean jumped = myPos != null && Math.abs(me[0] - myPos[0]) + Math.abs(me[1] - myPos[1]) + Math.abs(me[2] - myPos[2]) > 12;
+        // duel servers: the loser is removed and YOU are teleported away in the same moment - the one who was
+        // hurt and low just before still counts as a death (only the lowest one, and not when you died yourself)
+        if (jumped && !meDying && now >= ignoreUntil) {
+            double[] best = null;
+            for (double[] w : WATCH.values()) {
+                if (now - (long) w[4] < 2500 && w[5] <= 10f && w[6] < 48 && (best == null || w[5] < best[5])) best = w;
+            }
+            if (best != null) {
+                lastPos = new double[]{best[0], best[1], best[2], best[3]};
+                lastWasPlayer = true;
+                killNow(mc, Config.get());
+            }
+        }
+        if (jumped) ignoreUntil = now + 2500;
+        if (meDying || mc.level != myLevel) ignoreUntil = now + 2500;
+        myPos = me;
+        myLevel = mc.level;
+        if (now < ignoreUntil) { WATCH.clear(); }
+        java.util.Set<Integer> seen = new java.util.HashSet<>();
+        for (net.minecraft.world.entity.player.Player p : mc.level.players()) {
+            if (p == mc.player || p.distanceToSqr(mc.player) > 64 * 64) continue;
+            NEAR.put(p.getGameProfile().name().toLowerCase(java.util.Locale.ROOT), new double[]{p.getX(), p.getY(), p.getZ(), p.getBbHeight(), now});
+            seen.add(p.getId());
+            double[] w = WATCH.get(p.getId());
+            double hurtAt = w == null ? 0 : w[4];
+            if (p.hurtTime > 0 || (w != null && p.getHealth() < w[5])) hurtAt = now;
+            double dist = Math.sqrt(p.distanceToSqr(mc.player));
+            boolean dead = p.isDeadOrDying() || p.getHealth() <= 0f;
+            if (dead && w != null && w[5] > 0) { maybeFightKill(mc, w, now, p.getName().getString()); WATCH.remove(p.getId()); continue; }
+            WATCH.put(p.getId(), new double[]{p.getX(), p.getY(), p.getZ(), p.getBbHeight(), hurtAt, p.getHealth(), dist});
+        }
+        // players that are gone this tick: on many servers that is how a killed player disappears
+        java.util.Iterator<java.util.Map.Entry<Integer, double[]>> it = WATCH.entrySet().iterator();
+        while (it.hasNext()) {
+            java.util.Map.Entry<Integer, double[]> e = it.next();
+            if (seen.contains(e.getKey())) continue;
+            maybeFightKill(mc, e.getValue(), now, null);
+            it.remove();
+        }
+        NEAR.values().removeIf(v -> now - v[4] > 8000);
+    }
+
+    /** "Any death" with "Only players" off: mobs that die near you get the effect too (once, when they start dying). */
+    private static void mobDeaths(Minecraft mc) {
+        Config.Kill k = Config.get().kill;
+        if (k == null || !k.on || !k.anyDeath || k.players || mc.level == null || mc.player == null) return;
+        for (Entity e : mc.level.entitiesForRendering()) {
+            if (!(e instanceof LivingEntity le) || le instanceof net.minecraft.world.entity.player.Player) continue;
+            if (le.deathTime != 1 || le.distanceToSqr(mc.player) > 32 * 32) continue;
+            lastPos = new double[]{le.getX(), le.getY(), le.getZ(), le.getBbHeight()};
+            lastWasPlayer = false;
+            killNow(mc, Config.get());
+        }
+    }
+
+    /** A player near you died or vanished right after taking damage while you were fighting: your kill. */
+    private static void maybeFightKill(Minecraft mc, double[] w, long now, String name) {
+        Config.Kill k = Config.get().kill;
+        boolean any = k != null && k.anyDeath;
+        boolean dead = name != null;   // really died in front of you
+        // "Any death": every real death counts; a player who vanishes counts when he was hurt in the last
+        // 3 seconds (or was low) - vanishing at full health without a hit is somebody leaving, not dying
+        boolean hurtJustNow = now - (long) w[4] < (any ? 3000 : 1500);
+        boolean youFought = any || now - lastFight < 3000;   // "Any death": who killed does not matter
+        boolean close = w[6] < (any ? 64 : 24);
+        boolean low = w[5] < 19.5f;
+        boolean ok = any ? (dead || (hurtJustNow && low) || (w[5] <= 6f && now - (long) w[4] < 8000))
+                         : (hurtJustNow && (dead || low));
+        if (ok && youFought && close) {
+            lastPos = new double[]{w[0], w[1], w[2], w[3]};
+            lastWasPlayer = true;
+            killNow(mc, Config.get());
+        }
+    }
+
+    static void onChat(String text) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null) return;
+        String t = text.toLowerCase(java.util.Locale.ROOT);
+        String me = mc.player.getName().getString().toLowerCase(java.util.Locale.ROOT);
+        // "Any death": every death message about a player near you (not normal chat lines)
+        Config.Kill kk = Config.get().kill;
+        boolean chatLine = t.contains("»") || t.startsWith("<") || t.matches("^[^ ]{3,16}: .*");
+        if (kk != null && kk.anyDeath && !chatLine) {
+            boolean deathMsg = t.contains(" by ") || t.contains(" von ");
+            for (String w : KILL_WORDS) if (t.contains(w)) { deathMsg = true; break; }
+            if (deathMsg) {
+                int cut = t.indexOf(" by ");
+                if (cut < 0) cut = t.indexOf(" von ");
+                String victim = cut > 0 ? t.substring(0, cut) : t;
+                // you are the one who died ("XLetxzX was slain by ...")
+                if (me.length() >= 3 && victim.contains(me) && cut > 0) {
+                    lastPos = new double[]{mc.player.getX(), mc.player.getY(), mc.player.getZ(), mc.player.getBbHeight()};
+                    lastWasPlayer = true;
+                    killNow(mc, Config.get());
+                    return;
+                }
+                for (java.util.Map.Entry<String, double[]> e : NEAR.entrySet()) {
+                    if (e.getKey().length() < 3 || e.getKey().equals(me) || !victim.contains(e.getKey())) continue;
+                    double[] v = e.getValue();
+                    lastPos = new double[]{v[0], v[1], v[2], v[3]};
+                    lastWasPlayer = true;
+                    killNow(mc, Config.get());
+                    return;
+                }
+            }
+        }
+        // Minecraft death messages: "<victim> was blown up by <killer>", "<victim> was slain by <killer>",
+        // German "<victim> wurde von <killer> ..." - any death "by YOU" is your kill (crystals, anchors, spear, mace, bow ...)
+        int by = Math.max(t.indexOf(" by " + me), t.indexOf(" von " + me));
+        if (by > 0) {
+            String before = t.substring(0, by);
+            for (java.util.Map.Entry<String, double[]> e : NEAR.entrySet()) {
+                if (e.getKey().length() < 3 || !before.contains(e.getKey())) continue;
+                double[] v = e.getValue();
+                lastPos = new double[]{v[0], v[1], v[2], v[3]};
+                lastWasPlayer = true;
+                killNow(mc, Config.get());
+                lastTarget = null;
+                return;
+            }
+            // the victim is not known (too far away): play it where you hit last, if that was just now
+            if (lastPos != null && System.currentTimeMillis() - lastHit < 8000) { lastWasPlayer = true; killNow(mc, Config.get()); lastTarget = null; }
+            return;
+        }
+        boolean killWord = false;
+        for (String w : KILL_WORDS) if (t.contains(w)) { killWord = true; break; }
+        if (!killWord) return;
+        // the one you hit last
+        if (lastName != null && !lastName.isEmpty() && System.currentTimeMillis() - lastHit < 8000
+                && t.contains(lastName.toLowerCase(java.util.Locale.ROOT))) {
+            killNow(mc, Config.get());
+            lastTarget = null;
+            return;
+        }
+        // "XLetxzX hat Void_Fighter besiegt": your name + a player who was near you
+        if (!t.contains(mc.player.getName().getString().toLowerCase(java.util.Locale.ROOT))) return;
+        for (java.util.Map.Entry<String, double[]> e : NEAR.entrySet()) {
+            if (e.getKey().length() < 3 || !t.contains(e.getKey())) continue;
+            double[] v = e.getValue();
+            lastPos = new double[]{v[0], v[1], v[2], v[3]};
+            lastWasPlayer = true;
+            killNow(mc, Config.get());
+            lastTarget = null;
+            return;
         }
     }
 
@@ -215,11 +498,11 @@ public class XLetxzXStyles implements ClientModInitializer {
     // ---------------------------------------------------------------- performance
     private static boolean autoDone;
 
-    private static boolean startDone;
+    private static boolean startDone, packScanStarted;
 
     /**
-     * Max FPS: strongest settings without touching render / simulation distance. Also switches off the effects
-     * of this mod that cost the most (full screen motion blur / saturation shader, glow outlines).
+     * Max FPS: strongest video settings without touching render / simulation distance. Only when the player
+     * clicks the button - the Extras (motion blur, saturation, glow ...) stay exactly as they were set.
      */
     static void applyMaxFps(Minecraft mc) {
         Config c = Config.get();
@@ -230,10 +513,9 @@ public class XLetxzXStyles implements ClientModInitializer {
         p.noImprovedTrans = true; p.noFade = true; p.noMenuBlur = true;
         p.biomeBlend = 0; p.mipmap = 0; p.weather = 3;
         p.entityDistance = Math.min(p.entityDistance, 75);
-        p.noAnim = true;
-        p.cullEntities = true; p.cullDist = Math.max(48, Math.min(p.cullDist, 64));
-        c.post.blurOn = false; c.post.satOn = false;
-        c.glow.outline = false;
+        // engine boost: real work saved inside the game (not only video settings)
+        p.particleCap = true; p.particleMax = Math.min(p.particleMax, 2000);
+        p.beCull = true; p.layerLod = true; p.itemCull = true;
         Config.save();
         applyFpsBoost(mc);
     }
@@ -261,9 +543,39 @@ public class XLetxzXStyles implements ClientModInitializer {
         mc.options.save();
     }
 
-    static int cps() { return clicks.size(); }
-    static int cpsL() { return clicksL.size(); }
-    static int cpsR() { return clicksR.size(); }
+    // ---------------------------------------------------------------- CPS
+    private static long hookedWindow;
+    private static org.lwjgl.glfw.GLFWMouseButtonCallbackI prevMouse;
+
+    /**
+     * Puts a small listener in front of Minecraft's own mouse button handler: each press is counted right
+     * away, then Minecraft gets the click exactly as before. Fast clicking (jitter / butterfly) is counted fully.
+     */
+    private static void hookClicks(Minecraft mc) {
+        long win = mc.getWindow().handle();
+        if (win == 0 || win == hookedWindow) return;
+        hookedWindow = win;
+        org.lwjgl.glfw.GLFWMouseButtonCallback old = GLFW.glfwSetMouseButtonCallback(win, null);
+        prevMouse = old;
+        GLFW.glfwSetMouseButtonCallback(win, (window, button, action, mods) -> {
+            if (action == GLFW.GLFW_PRESS && (button == GLFW.GLFW_MOUSE_BUTTON_LEFT || button == GLFW.GLFW_MOUSE_BUTTON_RIGHT)) {
+                long t = System.currentTimeMillis();
+                clicks.addLast(t);
+                if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT) clicksL.addLast(t); else clicksR.addLast(t);
+            }
+            if (prevMouse != null) prevMouse.invoke(window, button, action, mods);
+        });
+    }
+
+    private static void trimClicks(long now) {
+        while (!clicks.isEmpty() && now - clicks.peekFirst() > 1000) clicks.pollFirst();
+        while (!clicksL.isEmpty() && now - clicksL.peekFirst() > 1000) clicksL.pollFirst();
+        while (!clicksR.isEmpty() && now - clicksR.peekFirst() > 1000) clicksR.pollFirst();
+    }
+
+    static int cps() { trimClicks(System.currentTimeMillis()); return clicks.size(); }
+    static int cpsL() { trimClicks(System.currentTimeMillis()); return clicksL.size(); }
+    static int cpsR() { trimClicks(System.currentTimeMillis()); return clicksR.size(); }
 
     static int ping() {
         try {

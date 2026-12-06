@@ -16,14 +16,14 @@ import java.util.List;
 
 final class HudRenderer {
     static final String[] KEYS = {
-        "fps", "ping", "tps", "coords", "direction", "speed", "cps", "time", "session", "memory", "light", "server",
+        "fps", "ping", "tps", "coords", "direction", "speed", "cps", "time", "session", "memory", "cpu", "gpu", "light", "server",
         "health", "food", "xp", "daycount", "effects", "combo",
         "hand", "durability", "armor", "totem", "crystals", "gapples", "pearls", "pots", "arrows", "inventory",
         "keystrokes",
         "spotify", "lyrics", "glow"
     };
     static final String[] LABELS = {
-        "FPS", "Ping", "TPS", "Coordinates", "Direction", "Speed", "CPS", "Clock", "Session Time", "RAM", "Light Level", "Server",
+        "FPS", "Ping", "TPS", "Coordinates", "Direction", "Speed", "CPS", "Clock", "Session Time", "RAM", "CPU", "GPU", "Light Level", "Server",
         "Health", "Hunger", "XP Level", "World Day", "Potion Effects", "Combo",
         "Held Item", "Durability", "Armor HUD", "Totem Count", "Crystal Count", "Golden Apple Count", "Pearl Count", "Potion Count", "Arrow Count", "Inventory HUD",
         "Keystrokes",
@@ -32,7 +32,7 @@ final class HudRenderer {
     static final String[] CAT_NAMES = {"Info", "Player", "Items", "Input", "Media"};
     /** Category of each module (same order as KEYS). */
     static final int[] CAT = {
-        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         1, 1, 1, 1, 1, 1,
         2, 2, 2, 2, 2, 2, 2, 2, 2, 2,
         3,
@@ -58,74 +58,172 @@ final class HudRenderer {
         }
         Config.Hud ly = Config.get().hud.get("lyrics");
         if (ly.on) centerLyrics(g, mc, ly);
+        try { PopCounter.render(g); } catch (Throwable ignored) {}
+        try { PopCounter.renderHotbar(g); } catch (Throwable ignored) {}
+        try { KillFx.renderHud(g); } catch (Throwable ignored) {}
+        try { ModIcons.render(g); } catch (Throwable ignored) {}
+        try { Scoreboard.render(g); } catch (Throwable ignored) {}
     }
 
-    private static String lastLine = "";
-    private static long lastSpawn;
-    private static final java.util.ArrayList<double[]> LY = new java.util.ArrayList<>();   // x,y,z, vx,vy,vz, born(ms)
-    private static final java.util.ArrayList<String> LY_TXT = new java.util.ArrayList<>();
-    private static final java.util.Random LY_RND = new java.util.Random();
+    // where the current and the previous line hang in the world
+    private static int lyIdx = -2;
+    private static double[] lyAnchor, prevAnchor;
+    private static String prevText = "";
+    private static long prevUntil;
 
-    /** Lyrics float in the world: every new line appears somewhere around you, stays where it is and drifts slowly. */
+    /** True when the text has letters a custom font may not have (Cyrillic, Greek, Asian ...). */
+    private static boolean foreign(String s) {
+        for (int i = 0; i < s.length(); i++) if (s.charAt(i) > 0x24F) return true;
+        return false;
+    }
+
+    /** A point in the world beside where you look right now: left / right in turn, a few blocks away. */
+    private static double[] lyricSpot(Minecraft mc, Config.LyricsStyle st, int idx) {
+        int side = st.side == 0 ? (idx % 2 == 0 ? 1 : 2) : st.side;
+        net.minecraft.client.Camera camera = mc.gameRenderer.getMainCamera();
+        double yaw = camera.yRot() + (side == 1 ? -st.angle : side == 2 ? st.angle : 0);
+        double pit = Math.max(-25, Math.min(25, camera.xRot() * 0.5)) + (side == 3 ? 14 : 0);
+        double yr = Math.toRadians(yaw), pr = Math.toRadians(pit);
+        double d = Math.max(2, st.dist);
+        float pt = camera.getPartialTickTime();
+        net.minecraft.world.phys.Vec3 eye = mc.player.getEyePosition(pt);
+        return new double[]{
+            eye.x - Math.sin(yr) * Math.cos(pr) * d,
+            eye.y - Math.sin(pr) * d + st.yOff / 10.0,
+            eye.z + Math.cos(yr) * Math.cos(pr) * d};
+    }
+
+    /**
+     * Lyrics in the Minecraft world: each line appears at the exact time it is sung at a spot beside you and stays
+     * there when you turn or walk (it does not stick to your face). They are drawn on top, so you see them through
+     * walls too. Word by word, the word sung right now is highlighted.
+     */
     private static void centerLyrics(GuiGraphics g, Minecraft mc, Config.Hud h) {
         SpotifyService.Info s = SpotifyService.get();
-        if (mc.player == null || s == null || !Lyrics.status().isEmpty()) { LY.clear(); LY_TXT.clear(); lastLine = ""; return; }
+        if (mc.player == null || s == null || !Lyrics.status().isEmpty()) { lyIdx = -2; return; }
+        Config.LyricsStyle st = Config.get().lyr;
+        double pos = SpotifyService.positionSec(s) + st.offsetMs / 1000.0;
+        int idx = Lyrics.lineAt(pos);
         long now = System.currentTimeMillis();
-        String line = Lyrics.cur(SpotifyService.positionSec(s));
-        if (!line.equals(lastLine) && now - lastSpawn > 2600) {
-            lastLine = line;
-            if (!line.isEmpty()) {
-                lastSpawn = now;
-                // exactly where you are looking right now; it stays there and does not follow you
-                double yaw = Math.toRadians(mc.player.getYRot());
-                double pit = Math.toRadians(mc.player.getXRot());
-                double dist = 5.0;
-                double ex = mc.player.getX(), ey = mc.player.getEyeY(), ez = mc.player.getZ();
-                double dx = -Math.sin(yaw) * Math.cos(pit), dy = -Math.sin(pit), dz = Math.cos(yaw) * Math.cos(pit);
-                int living = LY.size();
-                LY.add(new double[]{ex + dx * dist, ey + dy * dist - 0.4 * living, ez + dz * dist, 0, 0, 0, now, yaw});
-                LY_TXT.add(line);
-                while (LY.size() > 3) { LY.remove(0); LY_TXT.remove(0); }
-            }
+        if (idx != lyIdx) {   // a new line: the old one fades out where it was, the new one gets its own spot
+            if (lyAnchor != null && lyIdx >= 0) { prevAnchor = lyAnchor; prevText = Lyrics.text(lyIdx); prevUntil = now + 500; }
+            lyIdx = idx;
+            lyAnchor = lyricSpot(mc, st, idx);
         }
-        double yawR = Math.toRadians(mc.player.getYRot()), pitR = Math.toRadians(mc.player.getXRot());
-        double sy = Math.sin(yawR), cy = Math.cos(yawR), sp = Math.sin(pitR), cp = Math.cos(pitR);
-        double fx = -sy * cp, fy = -sp, fz = cy * cp;
-        double rx = -cy, rz = -sy;
-        double ux = -sy * sp, uy = cp, uz = cy * sp;
-        double ex = mc.player.getX(), ey = mc.player.getEyeY(), ez = mc.player.getZ();
+        // the real camera (smooth every frame, also right in F5): position, forward, right, up
+        net.minecraft.client.Camera camera = mc.gameRenderer.getMainCamera();
+        net.minecraft.world.phys.Vec3 cpos = camera.position();
+        org.joml.Vector3fc fw = camera.forwardVector(), up = camera.upVector(), lf = camera.leftVector();
+        double[] cam = {cpos.x, cpos.y, cpos.z, fw.x(), fw.y(), fw.z(), -lf.x(), -lf.y(), -lf.z(), up.x(), up.y(), up.z()};
         int gw = g.guiWidth(), gh = g.guiHeight();
         double F = (gh / 2.0) / Math.tan(Math.toRadians(Math.max(30, Math.min(110, mc.options.fov().get()))) / 2.0);
-        net.minecraft.client.gui.Font f = mc.font;
-        for (int i = LY.size() - 1; i >= 0; i--) {
-            double[] e = LY.get(i);
-            double age = (now - (long) e[6]) / 1000.0;
-            if (age > 3.6) { LY.remove(i); LY_TXT.remove(i); continue; }
-            // the line is a flat, upright sign in the world; it always faces the spot where it appeared and never turns towards you
-            double wy = e[7];
-            double wrx = -Math.cos(wy), wrz = -Math.sin(wy);
-            double st = 0.04;   // blocks per text pixel
-            double[] p0 = project(e[0], e[1], e[2], ex, ey, ez, fx, fy, fz, rx, rz, ux, uy, uz, F, gw, gh);
-            double[] pa = project(e[0] + wrx * st, e[1], e[2] + wrz * st, ex, ey, ez, fx, fy, fz, rx, rz, ux, uy, uz, F, gw, gh);
-            double[] pb = project(e[0], e[1] - st, e[2], ex, ey, ez, fx, fy, fz, rx, rz, ux, uy, uz, F, gw, gh);
-            if (p0 == null || pa == null || pb == null) continue;
-            double ax = pa[0] - p0[0], ay = pa[1] - p0[1], bx = pb[0] - p0[0], by = pb[1] - p0[1];
-            double det = ax * by - ay * bx;
-            double la = Math.hypot(ax, ay), lb = Math.hypot(bx, by);
-            if (la < 1e-6 || lb < 1e-6) continue;
-            double facing = det / (la * lb);           // 1 = looking straight at it, 0 = edge on, <0 = from behind
-            if (facing <= 0.03) continue;
-            float fade = (float) Math.min(Math.min(1.0, age / 0.4), Math.min(1.0, (3.6 - age) / 0.9));
-            fade *= (float) Math.min(1.0, facing / 0.3);
-            int a = (int) (255 * fade * (i == LY.size() - 1 ? 1f : 0.7f));
-            if (a < 8) continue;
-            String txt = LY_TXT.get(i);
-            g.pose().pushMatrix();
-            g.pose().translate((float) p0[0], (float) p0[1]);
-            g.pose().mul(new org.joml.Matrix3x2f((float) ax, (float) ay, (float) bx, (float) by, 0f, 0f));
-            g.drawString(f, txt, -f.width(txt) / 2, -4, Ui.alpha(h.color, a), true);
-            g.pose().popMatrix();
+
+        // the line before fades out at its spot
+        if (prevAnchor != null && now < prevUntil && !prevText.isBlank()) {
+            float pf = (prevUntil - now) / 500f;
+            worldLine(g, mc, st, prevText, Integer.MAX_VALUE, pf, 1f, prevAnchor, cam, F, gw, gh, -1);
         }
+        String line = Lyrics.text(idx);
+        if (line.isBlank() || lyAnchor == null) return;
+        int ms = (int) (pos * 1000), t0 = Lyrics.start(idx), t1 = Lyrics.end(idx);
+        int into = ms - t0;
+        int fm = Math.max(1, st.fadeMs);
+        float fade = st.anim == 3 ? 1f : Math.min(1f, into / (float) fm);
+        if (fade <= 0.02f) return;
+        String[] words = line.trim().split("\\s+");
+        // word timing: the words come one after another in the first ~85 % of the line; each word takes at least
+        // 160 ms and at most 700 ms, so they are never too fast and never hang behind
+        double lineMs = Math.max(400, (t1 - t0) * 0.85);
+        double per = Math.max(160, Math.min(700, lineMs / Math.max(1, words.length))) * 100.0 / Math.max(25, st.speed);
+        int sung = st.words ? (int) Math.floor(into / per) : Integer.MAX_VALUE;
+        float pop = st.anim == 2 ? 0.85f + 0.15f * Math.min(1f, into / (float) fm) : 1f;
+        worldLine(g, mc, st, line, sung, fade, pop, lyAnchor, cam, F, gw, gh, idx);
+    }
+
+    /** Draws one lyrics line at a world point (always facing you, size depends on the distance). */
+    private static void worldLine(GuiGraphics g, Minecraft mc, Config.LyricsStyle st, String line, int sung, float fade, float pop,
+                                  double[] at, double[] c, double F, int gw, int gh, int idx) {
+        double dx = at[0] - c[0], dy = at[1] - c[1], dz = at[2] - c[2];
+        double depth = dx * c[3] + dy * c[4] + dz * c[5];
+        if (depth < 0.3) return;   // behind you
+        double[] sp = {gw / 2.0 + (dx * c[6] + dy * c[7] + dz * c[8]) / depth * F,
+                       gh / 2.0 - (dx * c[9] + dy * c[10] + dz * c[11]) / depth * F};
+        float sc = (float) Math.max(0.15, Math.min(12, F * 0.03 * (st.size / 100.0) / depth)) * pop;
+        net.minecraft.client.gui.Font f = mc.font;
+        if (st.upper) line = line.toUpperCase(java.util.Locale.ROOT);
+        // a font without these letters (e.g. Russian) would show nothing: then the Minecraft font is used
+        net.minecraft.network.chat.Style style = Ui.style(foreign(line) ? 0 : st.font, st.bold, st.italic, st.underline);
+        String[] words = line.trim().split("\\s+");
+        int textW = lw(f, line, style);
+        float x = (float) sp[0] - textW * sc / 2f, y = (float) sp[1] - 4 * sc;
+        if (st.anim == 0 && idx >= 0) y += (1f - Math.min(1f, fade)) * 6f;   // rises in softly
+
+        g.pose().pushMatrix();
+        g.pose().translate(x, y);
+        g.pose().scale(sc, sc);
+        // box behind the line
+        if (st.box) {
+            int p = st.pad, ba = (int) (st.boxAlpha * fade);
+            g.fill(-p, -p, textW + p, 9 + p, (Math.max(0, Math.min(255, ba)) << 24) | (st.boxColor & 0xFFFFFF));
+            if (st.boxBorder) {
+                int bc = ((int) (255 * fade) << 24) | (st.borderColor & 0xFFFFFF);
+                g.fill(-p - 1, -p - 1, textW + p + 1, -p, bc);
+                g.fill(-p - 1, 9 + p, textW + p + 1, 9 + p + 1, bc);
+                g.fill(-p - 1, -p, -p, 9 + p, bc);
+                g.fill(textW + p, -p, textW + p + 1, 9 + p, bc);
+            }
+        }
+        int px = 0;
+        long now = System.currentTimeMillis();
+        int side = st.side == 0 ? (idx % 2 == 0 ? 1 : 2) : st.side;
+        for (int i = 0; i < words.length; i++) {
+            String wd = words[i] + (i < words.length - 1 ? " " : "");
+            int col;
+            if (!st.words) col = st.color;
+            else if (i < sung) col = st.karaoke ? st.nowColor : st.color;
+            else if (i == sung) col = st.nowColor;
+            else col = st.nextColor;
+            if (st.rainbow && (!st.words || i <= sung)) {
+                float hue = ((now / 12 + i * 25) % 360) / 360f;
+                col = 0xFF000000 | (java.awt.Color.HSBtoRGB(hue, 0.6f, 1f) & 0xFFFFFF);
+            }
+            int a = (int) (((col >>> 24) & 255) * fade);
+            if (a >= 8) {
+                if (st.outline) {
+                    int oc = (a << 24) | (st.outlineColor & 0xFFFFFF);
+                    for (int[] d : new int[][]{{-1, 0}, {1, 0}, {0, -1}, {0, 1}}) ld(g, f, wd, style, px + d[0], d[1], oc, false);
+                }
+                ld(g, f, wd, style, px, 0, (a << 24) | (col & 0xFFFFFF), st.shadow && !st.outline);
+            }
+            px += lw(f, wd, style);
+        }
+        // the next line, small and faint, below
+        if (st.nextLine && idx >= 0) {
+            String nx = Lyrics.text(idx + 1);
+            if (st.upper) nx = nx.toUpperCase(java.util.Locale.ROOT);
+            if (!nx.isBlank()) {
+                float ns = Math.max(0.3f, st.nextSize / 100f);
+                net.minecraft.network.chat.Style nstyle = Ui.style(foreign(nx) ? 0 : st.font, st.bold, st.italic, st.underline);
+                int nw = lw(f, nx, nstyle);
+                float nxX = (textW - nw * ns) / 2f;
+                g.pose().pushMatrix();
+                g.pose().translate(nxX, 11 + (st.box ? st.pad : 0));
+                g.pose().scale(ns, ns);
+                int na = (int) (255 * st.nextAlpha / 100f * fade);
+                if (na >= 8) ld(g, f, nx, nstyle, 0, 0, (na << 24) | (st.color & 0xFFFFFF), st.shadow);
+                g.pose().popMatrix();
+            }
+        }
+        g.pose().popMatrix();
+    }
+
+    private static int lw(net.minecraft.client.gui.Font f, String s, net.minecraft.network.chat.Style st) {
+        return st == null ? f.width(s) : f.width(net.minecraft.network.chat.Component.literal(s).withStyle(st));
+    }
+
+    private static void ld(GuiGraphics g, net.minecraft.client.gui.Font f, String s, net.minecraft.network.chat.Style st, int x, int y, int col, boolean shadow) {
+        if (st == null) g.drawString(f, s, x, y, col, shadow);
+        else g.drawString(f, net.minecraft.network.chat.Component.literal(s).withStyle(st), x, y, col, shadow);
     }
 
     /** World point to GUI pixels; null when it is behind you. */
@@ -163,9 +261,55 @@ final class HudRenderer {
         return n;
     }
 
+    private static long cpuAt;
+    private static int cpuVal;
+
+    /** CPU load of Minecraft (this process), measured once per second. */
+    private static int cpuPercent() {
+        long now = System.currentTimeMillis();
+        if (now - cpuAt > 1000) {
+            cpuAt = now;
+            try {
+                java.lang.management.OperatingSystemMXBean os = java.lang.management.ManagementFactory.getOperatingSystemMXBean();
+                if (os instanceof com.sun.management.OperatingSystemMXBean sun) {
+                    double v = sun.getProcessCpuLoad();
+                    if (v >= 0) cpuVal = (int) Math.round(v * 100);
+                }
+            } catch (Throwable ignored) {}
+        }
+        return cpuVal;
+    }
+
+    private static String gpuName;
+
+    /** Short name of the graphics card, e.g. "GeForce RTX 3060". */
+    private static String gpuName() {
+        if (gpuName == null) {
+            try {
+                String r = com.mojang.blaze3d.systems.RenderSystem.getDevice().getRenderer();
+                int sl = r.indexOf('/');
+                if (sl > 0) r = r.substring(0, sl);
+                gpuName = r.replace("NVIDIA ", "").replace("AMD ", "").replace("(TM)", "").replace("(R)", "").trim();
+            } catch (Throwable t) { gpuName = "-"; }
+        }
+        return gpuName;
+    }
+
     private static String lab(Config.Hud h, String label) { return h.label ? Tr.t(label) : ""; }
 
+    /** HUD texts of this game tick: built once per tick instead of twice per frame (faster at high FPS). */
+    private static final java.util.Map<String, String> LINES = new java.util.HashMap<>();
+
+    /** Called every game tick: the texts are built fresh in the next frame. */
+    static void newTick() { LINES.clear(); sessionCache = null; }
+
     private static String line(String key, Config.Hud h) {
+        String s = LINES.get(key);
+        if (s == null) { s = line0(key, h); LINES.put(key, s); }
+        return s;
+    }
+
+    private static String line0(String key, Config.Hud h) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return "-";
         switch (key) {
@@ -195,6 +339,11 @@ final class HudRenderer {
             case "memory": {
                 Runtime r = Runtime.getRuntime();
                 return lab(h, "RAM: ") + ((r.totalMemory() - r.freeMemory()) >> 20) + " / " + (r.maxMemory() >> 20) + " MB";
+            }
+            case "cpu": return lab(h, "CPU: ") + cpuPercent() + " %";
+            case "gpu": {
+                double u = mc.getGpuUtilization();
+                return lab(h, "GPU: ") + (u > 0 ? Math.round(Math.min(100, u)) + " %" : gpuName());
             }
             case "light": {
                 int l = mc.level == null ? 0 : mc.level.getMaxLocalRawBrightness(mc.player.blockPosition());
@@ -252,13 +401,22 @@ final class HudRenderer {
     }
 
     /** {label, value} pairs flattened: Time, Kills, Deaths, K/D, Pops. */
+    private static String[][] sessionCache;
+
+    /** Built once per game tick (the values only change per tick), not twice per frame. */
     private static String[][] sessionRows() {
+        String[][] c = sessionCache;
+        if (c != null) return c;
         long s = (System.currentTimeMillis() - XLetxzXStyles.START) / 1000;
-        String time = s >= 3600 ? String.format("%d:%02d:%02d", s / 3600, (s / 60) % 60, s % 60) : String.format("%d:%02d", s / 60, s % 60);
-        return new String[][]{
+        String time = s >= 3600 ? (s / 3600) + ":" + two((s / 60) % 60) + ":" + two(s % 60) : (s / 60) + ":" + two(s % 60);
+        c = new String[][]{
             {"Time", time}, {"Kills", String.valueOf(Stats.kills)}, {"Deaths", String.valueOf(Stats.deaths)},
             {"K/D", Stats.kd()}, {"Pops", String.valueOf(Stats.pops)}};
+        sessionCache = c;
+        return c;
     }
+
+    private static String two(long v) { return v < 10 ? "0" + v : String.valueOf(v); }
 
     private static String[] sessionLines() { String[] r = sessionRows()[0]; return r; }
 
@@ -278,7 +436,7 @@ final class HudRenderer {
 
     private static String clock(double sec) {
         int s = (int) sec;
-        return (s / 60) + ":" + String.format("%02d", s % 60);
+        return (s / 60) + ":" + two(s % 60);
     }
 
     // ------------------------------------------------------------ size (unscaled)
@@ -344,7 +502,10 @@ final class HudRenderer {
                     ItemStack st = mc.player.getItemBySlot(ARMOR[i]);
                     int ry = 2 + i * 18;
                     if (st.isEmpty()) continue;
-                    g.renderItem(st, 2, ry);
+                    // plain armour icon: no enchantment glint
+                    ItemStack plain = st.copy();
+                    plain.set(net.minecraft.core.component.DataComponents.ENCHANTMENT_GLINT_OVERRIDE, false);
+                    g.renderItem(plain, 2, ry);
                     if (st.isDamageableItem()) {
                         String v = String.valueOf(st.getMaxDamage() - st.getDamageValue());
                         g.drawString(f, v, 22, ry + 5, h.chroma ? Ui.rainbow(i * 30) : durColor(st), h.shadow);
