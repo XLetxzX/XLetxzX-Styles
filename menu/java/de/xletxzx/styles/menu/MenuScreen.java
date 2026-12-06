@@ -3476,6 +3476,14 @@ public class MenuScreen extends Screen {
             String[] log = {
                 "v" + VERSION + " - XLetxzX Styles",
                 "* Version 1.5",
+                "+ Armor HUD: warning at the top right when a piece is almost broken (which piece + durability left) with a quiet warning sound",
+                "! Pets: animals that walk stay on the ground when you fly up (only flying pets follow you into the air)",
+                "+ Glow Items: choose what glows (every item, your list or groups: valuable, PvP, enchanted, rare, ores, food, XP orbs) and how (haze, sparkles, turning ring, light beam, outline)",
+                "+ Glow Items: colour per item name (rarity) or per group, pulse speed, size, range and outline through walls",
+                "! Chat Hotkeys: while choosing a key, the key is taken for the hotkey (no more typing into the search, Esc only cancels)",
+                "+ Cosmetics: 3D hats, glasses, halos, wings, backpacks, scarves and animals on your shoulders - plus a live preview of your player that you can turn",
+                "+ Cosmetics: your own pictures for every cosmetic and 3D models from the internet (Blockbench .bbmodel / .json) in the folder \"XLetxzX Cosmetics\"",
+                "! Cosmetics: own pictures are shown sharp in the menu and as capes (no more blocky preview)",
                 "+ Extras > Cosmetics: 34 capes, your own pictures as capes (folder \"XLetxzX Capes\") and up to 3 pets that follow you - only you can see them",
                 "+ Extras > Chat Hotkeys: up to 10 keys that send a message or command (e.g. Z = /rtp) - Mode Send (at once) or Type (chat opens with the text)",
                 "! Mod icon: head is 8x8 now (was 9x9) - in name tags, the tab list and server name tags",
@@ -3780,6 +3788,28 @@ public class MenuScreen extends Screen {
         ctx.fill(0, 0, 1, H, edge);
         ctx.fill(W - 1, 0, W, H, edge);
         ctx.getMatrices().popMatrix();
+    }
+
+    /** Chat Hotkeys: while "Press a key..." waits, the key goes there - not into the search field, Esc only cancels. */
+    private boolean capturingKey() {
+        return page == EXTRAS && Boolean.TRUE.equals(Core.call("extrasKeyCapture"));
+    }
+
+    @Override
+    public boolean keyPressed(net.minecraft.client.input.KeyInput input) {
+        if (capturingKey()) {
+            Core.call("extrasCaptureKey", input.key());
+            if (extrasSearch != null) extrasSearch.setFocused(false);
+            setFocused(null);
+            return true;
+        }
+        return super.keyPressed(input);
+    }
+
+    @Override
+    public boolean charTyped(net.minecraft.client.input.CharInput input) {
+        if (capturingKey()) return true;
+        return super.charTyped(input);
     }
 
     @Override
