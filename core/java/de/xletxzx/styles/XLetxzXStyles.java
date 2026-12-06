@@ -237,7 +237,9 @@ public class XLetxzXStyles implements ClientModInitializer {
         boolean dead = !removed && (lastTarget.isDeadOrDying() || lastTarget.getHealth() <= 0f);
         // duel servers: the beaten player is taken away right after the last hit, while he was low
         // (a mace or spear hit can kill from full health: right after a hit it counts at any health)
-        boolean vanished = removed && (now - lastHit < 1200 || (now - lastHit < 3000 && lastHealth <= 8f));
+        // (only when he was really low: a player who just pearls away or walks out of sight is not dead -
+        //  a real death from full health is seen as "dead" above, Minecraft sends it before removing him)
+        boolean vanished = removed && lastHealth <= 6f && now - lastHit < 1500;
         if (dead || vanished) {
             killNow(mc, c);
             lastTarget = null;
@@ -269,6 +271,14 @@ public class XLetxzXStyles implements ClientModInitializer {
         return false;
     }
 
+    /** A living player stands on this spot (within one block): then nobody died there. */
+    private static boolean aliveAt(Minecraft mc, double[] p) {
+        for (net.minecraft.world.entity.player.Player pl : mc.level.players()) {
+            if (pl.isAlive() && !pl.isDeadOrDying() && pl.getHealth() > 0f && pl.distanceToSqr(p[0], p[1], p[2]) < 1.0) return true;
+        }
+        return false;
+    }
+
     /** Deaths right where a totem was popped: checked again after a moment. */
     private static final java.util.List<double[]> PENDING = new java.util.ArrayList<>();
 
@@ -286,6 +296,8 @@ public class XLetxzXStyles implements ClientModInitializer {
             // a totem pop is never a kill: a player (or you) near the spot who popped and is still alive -> no animation
             // (the totem pop sound is played by itself, it is not touched here)
             if (popAround(mc, p)) { System.out.println("[XLetxzX] totem pop - no kill animation"); continue; }
+            // last check: somebody is still standing right there, alive -> nobody died here
+            if (aliveAt(mc, p)) { System.out.println("[XLetxzX] player still alive there - no kill animation"); continue; }
             System.out.println("[XLetxzX] kill detected - playing " + KillFx.ANIMS[Math.max(0, Math.min(KillFx.ANIMS.length - 1, Config.get().kill.anim))]);
             KillFx.playAt(mc, p[0], p[1], p[2], p[3]);
         }
@@ -323,13 +335,14 @@ public class XLetxzXStyles implements ClientModInitializer {
             killNow(mc, Config.get());
         }
         wasDying = meDying;
-        boolean jumped = myPos != null && Math.abs(me[0] - myPos[0]) + Math.abs(me[1] - myPos[1]) + Math.abs(me[2] - myPos[2]) > 12;
+        // a real teleport (duel end, lobby ...) - not an ender pearl or a wind charge jump
+        boolean jumped = myPos != null && Math.abs(me[0] - myPos[0]) + Math.abs(me[1] - myPos[1]) + Math.abs(me[2] - myPos[2]) > 80;
         // duel servers: the loser is removed and YOU are teleported away in the same moment - the one who was
         // hurt and low just before still counts as a death (only the lowest one, and not when you died yourself)
         if (jumped && !meDying && now >= ignoreUntil) {
             double[] best = null;
             for (double[] w : WATCH.values()) {
-                if (now - (long) w[4] < 2500 && w[5] <= 10f && w[6] < 48 && (best == null || w[5] < best[5])) best = w;
+                if (now - (long) w[4] < 1500 && w[5] <= 6f && w[6] < 48 && (best == null || w[5] < best[5])) best = w;
             }
             if (best != null) {
                 lastPos = new double[]{best[0], best[1], best[2], best[3]};
@@ -386,12 +399,13 @@ public class XLetxzXStyles implements ClientModInitializer {
         boolean dead = name != null;   // really died in front of you
         // "Any death": every real death counts; a player who vanishes counts when he was hurt in the last
         // 3 seconds (or was low) - vanishing at full health without a hit is somebody leaving, not dying
-        boolean hurtJustNow = now - (long) w[4] < (any ? 3000 : 1500);
+        // a player who only disappears (pearl, out of sight, vanish, leaving) is NOT dead - only when he was
+        // really low and hit just before (duel servers that take the loser away at once)
+        boolean hurtJustNow = now - (long) w[4] < 1500;
         boolean youFought = any || now - lastFight < 3000;   // "Any death": who killed does not matter
         boolean close = w[6] < (any ? 64 : 24);
-        boolean low = w[5] < 19.5f;
-        boolean ok = any ? (dead || (hurtJustNow && low) || (w[5] <= 6f && now - (long) w[4] < 8000))
-                         : (hurtJustNow && (dead || low));
+        boolean low = w[5] <= 6f;
+        boolean ok = dead || (hurtJustNow && low);
         if (ok && youFought && close) {
             lastPos = new double[]{w[0], w[1], w[2], w[3]};
             lastWasPlayer = true;
@@ -410,8 +424,9 @@ public class XLetxzXStyles implements ClientModInitializer {
         Config.Kill kk = Config.get().kill;
         boolean chatLine = t.contains("»") || t.startsWith("<") || t.matches("^[^ ]{3,16}: .*");
         if (kk != null && kk.anyDeath && !chatLine) {
-            boolean deathMsg = t.contains(" by ") || t.contains(" von ");
-            for (String w : KILL_WORDS) if (t.contains(w)) { deathMsg = true; break; }
+            // only real death messages: a kill word must be in it ("by" / "von" alone is in many normal messages)
+            boolean deathMsg = false;
+            for (String w : KILL_WORDS) if (t.contains(w) && !w.equals("gewonnen") && !w.equals("won the duel")) { deathMsg = true; break; }
             if (deathMsg) {
                 int cut = t.indexOf(" by ");
                 if (cut < 0) cut = t.indexOf(" von ");
@@ -436,7 +451,8 @@ public class XLetxzXStyles implements ClientModInitializer {
         // Minecraft death messages: "<victim> was blown up by <killer>", "<victim> was slain by <killer>",
         // German "<victim> wurde von <killer> ..." - any death "by YOU" is your kill (crystals, anchors, spear, mace, bow ...)
         int by = Math.max(t.indexOf(" by " + me), t.indexOf(" von " + me));
-        if (by > 0) {
+        // a Minecraft death message always says "was ..." / "wurde ..." ("Kit by XLetxzX" is none)
+        if (by > 0 && !chatLine && (t.contains(" was ") || t.contains(" wurde ") || t.contains(" got "))) {
             String before = t.substring(0, by);
             for (java.util.Map.Entry<String, double[]> e : NEAR.entrySet()) {
                 if (e.getKey().length() < 3 || !before.contains(e.getKey())) continue;
@@ -453,7 +469,7 @@ public class XLetxzXStyles implements ClientModInitializer {
         }
         boolean killWord = false;
         for (String w : KILL_WORDS) if (t.contains(w)) { killWord = true; break; }
-        if (!killWord) return;
+        if (!killWord || chatLine) return;
         // the one you hit last
         if (lastName != null && !lastName.isEmpty() && System.currentTimeMillis() - lastHit < 8000
                 && t.contains(lastName.toLowerCase(java.util.Locale.ROOT))) {
