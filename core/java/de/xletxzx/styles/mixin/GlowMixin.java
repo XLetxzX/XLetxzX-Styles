@@ -17,6 +17,6 @@ public abstract class GlowMixin {
 
     @Inject(method = "method_22861", at = @At("HEAD"), cancellable = true, require = 0)
     private void xletxzx$glowColor(CallbackInfoReturnable<Integer> cir) {
-        if (Glow.matches(this)) cir.setReturnValue(Glow.color());
+        if (Glow.matches(this)) cir.setReturnValue(Glow.outlineColor(this));
     }
 }
