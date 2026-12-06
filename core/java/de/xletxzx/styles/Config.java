@@ -186,6 +186,10 @@ public class Config {
         public boolean[] show = {true, true, true, true};
         public boolean[] ownColor = {false, false, false, false};
         public int[] color = {0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF};
+        /** Warning at the top right when a piece is almost broken (also when the Armor HUD itself is off). */
+        public boolean warn = true, warnSound = true;
+        public int warnAt = 10;        // percent left
+        public int warnVolume = 30;    // percent - quiet by default
     }
     public ArmorHud armorHud = new ArmorHud();
 

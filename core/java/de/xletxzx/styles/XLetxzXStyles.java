@@ -110,7 +110,7 @@ public class XLetxzXStyles implements ClientModInitializer {
         // save everything once more when the game closes, so nothing you changed is lost
         net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_STOPPING.register(client -> {
             try { Config.save(); System.out.println("[XLetxzX] settings saved on exit - " + Config.handInfo()); } catch (Throwable ignored) {}        });
-        HudRenderCallback.EVENT.register((g, delta) -> HudRenderer.render(g));
+        HudRenderCallback.EVENT.register((g, delta) -> { HudRenderer.render(g); try { ArmorWarn.render(g); } catch (Throwable ignored) {} });
         Crosshair.register();
         ItemHighlighter.register();
         ChatMove.register();
@@ -140,6 +140,7 @@ public class XLetxzXStyles implements ClientModInitializer {
         Particles.tick();
         try { ChatHotkeys.tick(mc); } catch (Throwable ignored) {}
         try { Cosmetics.tick(mc); } catch (Throwable ignored) {}
+        try { ArmorWarn.tick(mc); } catch (Throwable ignored) {}
         PostFx.tick(mc);
         Cpvp.tick(mc);
         Glow.tick(mc);

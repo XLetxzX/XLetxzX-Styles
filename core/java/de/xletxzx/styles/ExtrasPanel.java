@@ -1168,7 +1168,7 @@ final class ExtrasPanel {
         {"Background FPS", "4", "Performance"}, {"Particle limit", "4", "Performance"}, {"Far particles", "4", "Performance"}, {"Hide far chests", "4", "Performance"}, {"Far players simple", "4", "Performance"}, {"Dropped items", "4", "Performance"},
         {"Names", "29", "Names"}, {"Own name in F5", "29", "Names"},
         {"Cosmetics", "35", "Cosmetics"}, {"Cape", "35", "Cosmetics"}, {"Capes", "35", "Cosmetics"}, {"Pets", "35", "Cosmetics"}, {"Kuscheltiere", "35", "Cosmetics"}, {"Hats", "35", "Cosmetics"}, {"Wings", "35", "Cosmetics"}, {"Halo", "35", "Cosmetics"}, {"Glasses", "35", "Cosmetics"}, {"Shoulder pet", "35", "Cosmetics"}, {"Parrot on shoulder", "35", "Cosmetics"}, {"Blockbench model", "35", "Cosmetics"}, {"3D Cosmetics", "35", "Cosmetics"}, {"Own cape picture", "35", "Cosmetics"}, {"Chat Hotkeys", "34", "Chat Hotkeys"}, {"Hotkey", "34", "Chat Hotkeys"}, {"Command key", "34", "Chat Hotkeys"},
-        {"Armor HUD", "32", "Armor HUD"}, {"Armor glint", "32", "Armor HUD"}, {"Armor trims", "32", "Armor HUD"}, {"Glow Items", "33", "Glow Items"}, {"Light beam", "33", "Glow Items"}, {"Sparkles", "33", "Glow Items"}, {"Glow outline", "33", "Glow Items"}, {"XP orbs glow", "33", "Glow Items"},
+        {"Armor HUD", "32", "Armor HUD"}, {"Armor warning", "32", "Armor HUD"}, {"Armor almost broken", "32", "Armor HUD"}, {"Armor glint", "32", "Armor HUD"}, {"Armor trims", "32", "Armor HUD"}, {"Glow Items", "33", "Glow Items"}, {"Light beam", "33", "Glow Items"}, {"Sparkles", "33", "Glow Items"}, {"Glow outline", "33", "Glow Items"}, {"XP orbs glow", "33", "Glow Items"},
         {"Durability Guard", "30", "Durability Guard"}, {"Durability", "30", "Durability Guard"}, {"Particles", "31", "Particles"}, {"Mace particles", "31", "Particles"}, {"Hit particles", "31", "Particles"}, {"Scoreboard", "12", "Scoreboard"}, {"Replace server scoreboard", "12", "Scoreboard"},
         {"Block Highlight outline", "6", "Block Highlight"}, {"Block Highlight layers", "6", "Block Highlight"}, {"Block Highlight fill", "6", "Block Highlight"},
         {"Block Highlight shape", "6", "Block Highlight"}, {"Block Highlight rainbow", "6", "Block Highlight"},
@@ -1380,6 +1380,17 @@ final class ExtrasPanel {
         int mw = (w - 9) / 4;
         for (int i = 0; i < DURA_MODES.length; i++) if (Ui.button(DURA_MODES[i], x + i * (mw + 3), y, mw, 16, a.dura == i)) a.dura = i;
         y += 24;
+
+        y = section("Warning when almost broken", x, y, w);
+        a.warn = togD("Warning at the top right", "Shows which piece is almost broken and how much durability is left.", x, y, w, a.warn); y += 30;
+        if (a.warn) {
+            a.warnAt = sl("awat", "Warn at", a.warnAt + " % left", x, y, w, a.warnAt, 1, 50); y += 28;
+            a.warnSound = togD("Warning sound", "A quiet bell - again when it gets even lower.", x, y, w, a.warnSound); y += 30;
+            if (a.warnSound) { a.warnVolume = sl("awvol", "Sound volume", a.warnVolume + " %", x, y, w, a.warnVolume, 5, 100); y += 28; }
+            if (Ui.button("Test warning", x, y, 110, 16, false)) ArmorWarn.test();
+            Ui.text(Ui.fit("Works even when the Armor HUD itself is off.", w - 120), x + 118, y + 4, Ui.muted());
+            y += 24;
+        }
 
         y = section("Pieces", x, y, w);
         for (int i = 0; i < 4; i++) {
