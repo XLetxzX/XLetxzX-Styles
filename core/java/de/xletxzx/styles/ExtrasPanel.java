@@ -15,11 +15,11 @@ import java.util.Set;
 
 /** EXTRAS content of the XLetxzX menu (drawn inside the menu window). */
 final class ExtrasPanel {
-    static final int HUD = 1, FEATURES = 2, TWEAKS = 3, PERF = 4, PACKLIST = 5, BLOCK = 6, FONTS = 7, CROSS = 8, HIT = 9, NICK = 10, ITEMHL = 11, SCORE = 12, SHIELD = 13, PHYS = 14, BLUR = 15, SATU = 16, CPVP = 17, OPAC = 18, VIEWMODEL = 19, SPOTIFY = 20, KILL = 21, POP = 22, SKY = 23, HAND = 24, CHAMS = 25, SFIX = 26, SHADE = 27, FULLB = 28, NAMES = 29, DURA = 30, PARTS = 31, ARMORT = 32, GLOWT = 33, CHATK = 34, COS = 35;
-    static final int[] SIDE_TABS = {HUD, COS, ARMORT, GLOWT, FEATURES, CHATK, SPOTIFY, KILL, SKY, TWEAKS, PERF, CPVP, HAND, DURA, PARTS, POP, CHAMS, VIEWMODEL, BLOCK, CROSS, HIT, SHIELD, SFIX, SHADE, FULLB, PHYS, BLUR, SATU, OPAC, NICK, NAMES, SCORE, ITEMHL, FONTS};
-    private static final String[] TABS = {"", "HUD Modules", "Features", "Tweaks", "Performance", "Pack list", "Block Highlight", "Fonts", "Crosshair", "Hit Color", "Nick", "Item Highlighter", "Scoreboard", "Shield Status", "Item Physics", "Motion Blur", "Colour Saturation", "CPvP", "Opacity Editor", "View Model", "Spotify HUD + Lyrics", "Kill Animation", "Pop Counter", "Skys", "Small Handheld Items", "Pop Chams", "🛡 Shield Fixes", "Simply No Shading", "Fullbright", "Names", "Durability Guard", "Particles", "Armor HUD", "Glow Items", "Chat Hotkeys", "Cosmetics"};
-    private static final String[] GLYPH = {"","@crafting_table","@nether_star","@comparator","@firework_rocket","@bookshelf","@glowstone","@spectral_arrow","@diamond_sword","@name_tag","@spyglass","@oak_sign","@writable_book","@shield","@dropper","@ender_eye","@red_dye","@end_crystal","@glass","@armor_stand","@music_disc_cat","@wither_skeleton_skull","@totem_of_undying","@daylight_detector","@iron_sword","@ghast_tear","@shield","@white_concrete","@glowstone","@player_head","@anvil","@blaze_powder","@diamond_chestplate","@glow_ink_sac","@writable_book","@elytra"};
-    private static final int[] GCOL = {0, 0xFF3D8BFF, 0xFFFFB02E, 0xFFFF5C5C, 0xFFFF8A3D, 0xFFB07CFF, 0xFF3DD5FF, 0xFFFF4FA3, 0xFF3DDC84, 0xFFFF5C5C, 0xFFFFB02E, 0xFF3DD5FF, 0xFFB07CFF, 0xFF3D8BFF, 0xFFFFB02E, 0xFF3DD5FF, 0xFFFF4FA3, 0xFFFF5C5C, 0xFFB07CFF, 0xFF3DDC84, 0xFF1DB954, 0xFFFF4040, 0xFFFFB02E, 0xFF3DD5FF, 0xFF3DDC84, 0xFFB07CFF, 0xFF3D8BFF, 0xFF9A9CB8, 0xFFFFC83D, 0xFF3DD5FF, 0xFFFF8A3D, 0xFFFFB02E, 0xFF3DD5FF, 0xFF3DDC84, 0xFFFFB02E, 0xFFFF4FA3};
+    static final int HUD = 1, FEATURES = 2, TWEAKS = 3, PERF = 4, PACKLIST = 5, BLOCK = 6, FONTS = 7, CROSS = 8, HIT = 9, NICK = 10, ITEMHL = 11, SCORE = 12, SHIELD = 13, PHYS = 14, BLUR = 15, SATU = 16, CPVP = 17, OPAC = 18, VIEWMODEL = 19, SPOTIFY = 20, KILL = 21, POP = 22, SKY = 23, HAND = 24, CHAMS = 25, SFIX = 26, SHADE = 27, FULLB = 28, NAMES = 29, DURA = 30, PARTS = 31, ARMORT = 32, GLOWT = 33, CHATK = 34, COS = 35, AURA = 36;
+    static final int[] SIDE_TABS = {HUD, COS, AURA, ARMORT, GLOWT, FEATURES, CHATK, SPOTIFY, KILL, SKY, TWEAKS, PERF, CPVP, HAND, DURA, PARTS, POP, CHAMS, VIEWMODEL, BLOCK, CROSS, HIT, SHIELD, SFIX, SHADE, FULLB, PHYS, BLUR, SATU, OPAC, NICK, NAMES, SCORE, ITEMHL, FONTS};
+    private static final String[] TABS = {"", "HUD Modules", "Features", "Tweaks", "Performance", "Pack list", "Block Highlight", "Fonts", "Crosshair", "Hit Color", "Nick", "Item Highlighter", "Scoreboard", "Shield Status", "Item Physics", "Motion Blur", "Colour Saturation", "CPvP", "Opacity Editor", "View Model", "Spotify HUD + Lyrics", "Kill Animation", "Pop Counter", "Skys", "Small Handheld Items", "Pop Chams", "🛡 Shield Fixes", "Simply No Shading", "Fullbright", "Names", "Durability Guard", "Particles", "Armor HUD", "Glow Items", "Chat Hotkeys", "Cosmetics", "Aura"};
+    private static final String[] GLYPH = {"","@crafting_table","@nether_star","@comparator","@firework_rocket","@bookshelf","@glowstone","@spectral_arrow","@diamond_sword","@name_tag","@spyglass","@oak_sign","@writable_book","@shield","@dropper","@ender_eye","@red_dye","@end_crystal","@glass","@armor_stand","@music_disc_cat","@wither_skeleton_skull","@totem_of_undying","@daylight_detector","@iron_sword","@ghast_tear","@shield","@white_concrete","@glowstone","@player_head","@anvil","@blaze_powder","@diamond_chestplate","@glow_ink_sac","@writable_book","@elytra","@amethyst_shard"};
+    private static final int[] GCOL = {0, 0xFF3D8BFF, 0xFFFFB02E, 0xFFFF5C5C, 0xFFFF8A3D, 0xFFB07CFF, 0xFF3DD5FF, 0xFFFF4FA3, 0xFF3DDC84, 0xFFFF5C5C, 0xFFFFB02E, 0xFF3DD5FF, 0xFFB07CFF, 0xFF3D8BFF, 0xFFFFB02E, 0xFF3DD5FF, 0xFFFF4FA3, 0xFFFF5C5C, 0xFFB07CFF, 0xFF3DDC84, 0xFF1DB954, 0xFFFF4040, 0xFFFFB02E, 0xFF3DD5FF, 0xFF3DDC84, 0xFFB07CFF, 0xFF3D8BFF, 0xFF9A9CB8, 0xFFFFC83D, 0xFF3DD5FF, 0xFFFF8A3D, 0xFFFFB02E, 0xFF3DD5FF, 0xFF3DDC84, 0xFFFFB02E, 0xFFFF4FA3, 0xFFB07CFF};
     private static final String[] MODES = {"Text", "Border", "Background"};
     static final int SIDE = 130;
 
@@ -102,6 +102,7 @@ final class ExtrasPanel {
                 case GLOWT: end = glowTab(cx, py, cw); break;
                 case CHATK: end = chatKeysTab(cx, py, cw); break;
                 case COS: end = cosTab(cx, py, cw); break;
+                case AURA: end = auraTab(cx, py, cw); break;
                 case ITEMHL: end = items(cx, py, cw); break;
                 case SHIELD: end = shieldTab(cx, py, cw); break;
                 case PHYS: end = physTab(cx, py, cw); break;
@@ -220,7 +221,7 @@ final class ExtrasPanel {
                 y += 16;
             }
             String count = i == HUD ? hudOn + "/" + listedHud()
-                : i == FEATURES ? featuresOn() + "/2" : i == KILL ? (Config.get().kill.on ? "on" : "off") : i == POP ? (Config.get().cpvp.popCounter ? "on" : "off") : i == SKY ? String.valueOf(Skys.found.size()) : i == SPOTIFY ? ((Config.get().hud.get("spotify").on ? 1 : 0) + (Config.get().hud.get("lyrics").on ? 1 : 0)) + "/2" : i == TWEAKS ? tweaksOn() + "/5" : i == BLOCK ? blockOn() + "/4" : i == CROSS ? (Config.get().cross.on ? "on" : "off") : i == HIT ? (Config.get().hit.on ? "on" : "off") : i == NICK ? (Config.get().nick.on ? "on" : "off") : i == NAMES ? (Config.get().names.own ? "on" : "off") : i == SCORE ? (Config.get().sb.replace ? "on" : "off") : i == DURA ? (Config.get().dur.on ? "on" : "off") : i == ARMORT ? (Config.get().hud.get("armor").on ? "on" : "off") : i == CHATK ? Config.get().chatKeys.list.size() + "/10" : i == COS ? cosOn() :i == GLOWT ? (Config.get().hud.get("glow").on ? "on" : "off") :i == PARTS ? String.valueOf(partsOff()) :i == ITEMHL ? (Config.get().ihl.on ? "on" : "off") : i == SHIELD ? (Config.get().shield.on ? "on" : "off") : i == PHYS ? (Config.get().phys.on ? "on" : "off") : i == BLUR ? (Config.get().post.blurOn ? "on" : "off") : i == SATU ? (Config.get().post.satOn ? "on" : "off") : i == CPVP ? cpvpOn() + "/7" : i == CHAMS ? (Config.get().cpvp.popChams ? "on" : "off") : i == SFIX ? (Config.get().shieldFix.on ? "on" : "off") : i == SHADE ? (Config.get().light.noShade ? "on" : "off") : i == FULLB ? (Config.get().light.fullbright ? "on" : "off") : i == HAND ? handOn() + "/6" : i == OPAC ? (Config.get().opac.any() ? "on" : "off") : i == VIEWMODEL ? (Config.get().vm.on ? "on" : "off") : "";
+                : i == FEATURES ? featuresOn() + "/2" : i == KILL ? (Config.get().kill.on ? "on" : "off") : i == POP ? (Config.get().cpvp.popCounter ? "on" : "off") : i == SKY ? String.valueOf(Skys.found.size()) : i == SPOTIFY ? ((Config.get().hud.get("spotify").on ? 1 : 0) + (Config.get().hud.get("lyrics").on ? 1 : 0)) + "/2" : i == TWEAKS ? tweaksOn() + "/5" : i == BLOCK ? blockOn() + "/4" : i == CROSS ? (Config.get().cross.on ? "on" : "off") : i == HIT ? (Config.get().hit.on ? "on" : "off") : i == NICK ? (Config.get().nick.on ? "on" : "off") : i == NAMES ? (Config.get().names.own ? "on" : "off") : i == SCORE ? (Config.get().sb.replace ? "on" : "off") : i == DURA ? (Config.get().dur.on ? "on" : "off") : i == ARMORT ? (Config.get().hud.get("armor").on ? "on" : "off") : i == CHATK ? Config.get().chatKeys.list.size() + "/10" : i == COS ? cosOn() : i == AURA ? (Config.get().trail.on ? "on" : "off") :i == GLOWT ? (Config.get().hud.get("glow").on ? "on" : "off") :i == PARTS ? String.valueOf(partsOff()) :i == ITEMHL ? (Config.get().ihl.on ? "on" : "off") : i == SHIELD ? (Config.get().shield.on ? "on" : "off") : i == PHYS ? (Config.get().phys.on ? "on" : "off") : i == BLUR ? (Config.get().post.blurOn ? "on" : "off") : i == SATU ? (Config.get().post.satOn ? "on" : "off") : i == CPVP ? cpvpOn() + "/7" : i == CHAMS ? (Config.get().cpvp.popChams ? "on" : "off") : i == SFIX ? (Config.get().shieldFix.on ? "on" : "off") : i == SHADE ? (Config.get().light.noShade ? "on" : "off") : i == FULLB ? (Config.get().light.fullbright ? "on" : "off") : i == HAND ? handOn() + "/6" : i == OPAC ? (Config.get().opac.any() ? "on" : "off") : i == VIEWMODEL ? (Config.get().vm.on ? "on" : "off") : "";
             if (y + 19 > top - 2 && y < bot && navRow(i, x0 + 4, y, SIDE - 8, 19, count)) { setTab(i); query = ""; }
             y += 20;
         }
@@ -1167,7 +1168,7 @@ final class ExtrasPanel {
         {"Shadows", "4", "Performance"}, {"Particles", "4", "Performance"}, {"Clouds", "4", "Performance"}, {"Cull entities", "4", "Performance"}, {"Engine boost", "4", "Performance"},
         {"Background FPS", "4", "Performance"}, {"Particle limit", "4", "Performance"}, {"Far particles", "4", "Performance"}, {"Hide far chests", "4", "Performance"}, {"Far players simple", "4", "Performance"}, {"Dropped items", "4", "Performance"},
         {"Names", "29", "Names"}, {"Own name in F5", "29", "Names"},
-        {"Cosmetics", "35", "Cosmetics"}, {"Cape", "35", "Cosmetics"}, {"Capes", "35", "Cosmetics"}, {"Pets", "35", "Cosmetics"}, {"Kuscheltiere", "35", "Cosmetics"}, {"Hats", "35", "Cosmetics"}, {"Wings", "35", "Cosmetics"}, {"Halo", "35", "Cosmetics"}, {"Glasses", "35", "Cosmetics"}, {"Shoulder pet", "35", "Cosmetics"}, {"Parrot on shoulder", "35", "Cosmetics"}, {"Blockbench model", "35", "Cosmetics"}, {"3D Cosmetics", "35", "Cosmetics"}, {"Own cape picture", "35", "Cosmetics"}, {"Chat Hotkeys", "34", "Chat Hotkeys"}, {"Hotkey", "34", "Chat Hotkeys"}, {"Command key", "34", "Chat Hotkeys"},
+        {"Aura", "36", "Aura"}, {"Trail", "36", "Aura"}, {"Particle trail", "36", "Aura"}, {"Creeper Charge", "35", "Cosmetics"}, {"Body effects", "35", "Cosmetics"}, {"Cosmetics", "35", "Cosmetics"}, {"Cape", "35", "Cosmetics"}, {"Capes", "35", "Cosmetics"}, {"Pets", "35", "Cosmetics"}, {"Kuscheltiere", "35", "Cosmetics"}, {"Hats", "35", "Cosmetics"}, {"Wings", "35", "Cosmetics"}, {"Halo", "35", "Cosmetics"}, {"Glasses", "35", "Cosmetics"}, {"Shoulder pet", "35", "Cosmetics"}, {"Parrot on shoulder", "35", "Cosmetics"}, {"Blockbench model", "35", "Cosmetics"}, {"3D Cosmetics", "35", "Cosmetics"}, {"Own cape picture", "35", "Cosmetics"}, {"Chat Hotkeys", "34", "Chat Hotkeys"}, {"Hotkey", "34", "Chat Hotkeys"}, {"Command key", "34", "Chat Hotkeys"},
         {"Armor HUD", "32", "Armor HUD"}, {"Armor warning", "32", "Armor HUD"}, {"Armor almost broken", "32", "Armor HUD"}, {"Armor glint", "32", "Armor HUD"}, {"Armor trims", "32", "Armor HUD"}, {"Glow Items", "33", "Glow Items"}, {"Light beam", "33", "Glow Items"}, {"Sparkles", "33", "Glow Items"}, {"Glow outline", "33", "Glow Items"}, {"XP orbs glow", "33", "Glow Items"},
         {"Durability Guard", "30", "Durability Guard"}, {"Durability", "30", "Durability Guard"}, {"Particles", "31", "Particles"}, {"Mace particles", "31", "Particles"}, {"Hit particles", "31", "Particles"}, {"Scoreboard", "12", "Scoreboard"}, {"Replace server scoreboard", "12", "Scoreboard"},
         {"Block Highlight outline", "6", "Block Highlight"}, {"Block Highlight layers", "6", "Block Highlight"}, {"Block Highlight fill", "6", "Block Highlight"},
@@ -1538,6 +1539,43 @@ final class ExtrasPanel {
         return false;
     }
 
+    private static String cosTip;
+    private static int cosTipX, cosTipY;
+
+    /** A picture tile (like a shop): green frame when chosen, name only as a small tooltip. True when clicked. */
+    private boolean cosTile(int x, int y, int sz, boolean on, String name) {
+        if (y + sz < viewTop || y > viewBot) return false;
+        boolean hv = Ui.hover(x, y, sz, sz) && Ui.hover(x, viewTop, sz, viewBot - viewTop);
+        Ui.rrect(x, y, sz, sz, 5, hv ? 0xFF2C3040 : 0xFF1B1E29);
+        Ui.g.fillGradient(x + 1, y + 1, x + sz - 1, y + sz / 2, 0x14FFFFFF, 0x00FFFFFF);
+        int fr = on ? 0xFF3DDC84 : hv ? 0x88FFFFFF : 0x30FFFFFF;
+        Ui.border(x, y, sz, sz, fr);
+        if (on) Ui.border(x + 1, y + 1, sz - 2, sz - 2, 0xAA3DDC84);
+        if (hv) { cosTip = name; cosTipX = Ui.mx; cosTipY = Ui.my; }
+        if (hv && Ui.pressed) { Ui.pressed = false; return true; }
+        return false;
+    }
+
+    /** The 3D picture of a cosmetic (the one under the mouse turns). */
+    private static void cosIcon(Cosmetics3D.Shape s, String pic, boolean spin, int x, int y, int sz) {
+        try {
+            net.minecraft.resources.Identifier id = CosmeticIcons.icon(s, pic, spin);
+            if (id == null) return;
+            int t = CosmeticIcons.SIZE;
+            Ui.g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, id, x, y, 0f, 0f, sz, sz, t, t, t, t);
+        } catch (Throwable ignored) {}
+    }
+
+    /** The small name box next to the mouse (drawn last, on top). */
+    private static void cosTooltip() {
+        if (cosTip == null) return;
+        int w = Ui.w(cosTip) + 10, x = cosTipX + 10, y = cosTipY - 16;
+        Ui.rrect(x, y, w, 14, 3, 0xF0101018);
+        Ui.border(x, y, w, 14, 0x553DDC84);
+        Ui.text(cosTip, x + 5, y + 3, 0xFFFFFFFF);
+        cosTip = null;
+    }
+
     /** Your player, turnable with the mouse, drawn by Minecraft itself (cape + cosmetics exactly like in the game). */
     private int cosPreview(int x, int y, int w) {
         int bw = Math.min(150, w / 2), bh = 180;
@@ -1592,128 +1630,277 @@ final class ExtrasPanel {
         y += 38;
         y = cosPreview(x, y, w);
 
-        // ---- capes
-        y = section("Cape", x, y, w);
-        if (Ui.button("No cape", x, y, 80, 16, c.cape == null || c.cape.isEmpty())) { c.cape = ""; Config.save(); }
-        String[] hn = {null};
-        int cols = Math.max(1, (w + 6) / 38), row = 0, col = 0;
-        int gy = y + 24;
-        for (Cosmetics.Cape cp : Cosmetics.CAPES) {
-            String key = "gen:" + cp.key;
-            if (capeTile(cp.thumb(), null, cp.name, key.equals(c.cape), x + 2 + col * 38, gy + row * 50, hn)) { c.cape = key; Config.save(); }
-            if (++col >= cols) { col = 0; row++; }
+        // ---- sections: one at a time (Capes, Wings, Hats ...)
+        String[][] cats = {{"capes", "Capes", "red_banner"}, {"wings", "Wings", "elytra"}, {"hat", "Hats", "leather_helmet"}, {"face", "Face", "tinted_glass"},
+            {"above", "Above Head", "nether_star"}, {"back", "Back", "chest"}, {"body", "Neck", "red_wool"}, {"shoulder", "Shoulders", "parrot_spawn_egg"},
+            {"aura", "Auras", "amethyst_shard"}, {"effects", "Effects", "creeper_head"}, {"pets", "Pets", "bone"}, {"files", "My Files", "writable_book"}};
+        int cbw = Math.max(84, Math.min(118, (w - 3 * 4) / 4)), cx0 = x, cy0 = y;
+        for (String[] ct : cats) {
+            if (cx0 + cbw > x + w) { cx0 = x; cy0 += 24; }
+            boolean on = ct[0].equals(cosCat), hv = Ui.hover(cx0, cy0, cbw, 20);
+            Ui.rrect(cx0, cy0, cbw, 20, 4, on ? Ui.alpha(Ui.accent(), 150) : hv ? 0xFF2C3040 : 0xFF1B1E29);
+            Ui.border(cx0, cy0, cbw, 20, on ? 0xFF3DDC84 : 0x30FFFFFF);
+            badge("@" + ct[2], 0xFF3DDC84, cx0 + 2, cy0 + 2);
+            boolean worn = cosWorn(ct[0], c);
+            Ui.text(Ui.fit(ct[1], cbw - 30), cx0 + 21, cy0 + 6, on || hv ? 0xFFFFFFFF : 0xFFDDDDEE);
+            if (worn) Ui.rrect(cx0 + cbw - 7, cy0 + 3, 4, 4, 2, 0xFF3DDC84);
+            if (hv && Ui.pressed) { Ui.pressed = false; cosCat = ct[0]; }
+            cx0 += cbw + 4;
         }
-        for (Cosmetics.Pic p : Cosmetics.pics()) {   // your pictures as capes, right after the built-in ones
-            String key = "file:" + p.file;
-            if (capeTile(p.thumb, p.file, p.file, key.equals(c.cape), x + 2 + col * 38, gy + row * 50, hn)) { c.cape = key; Config.save(); }
-            if (++col >= cols) { col = 0; row++; }
-        }
-        y = gy + (row + (col > 0 ? 1 : 0)) * 50;
-        String selName = "none";
-        if (c.cape != null && c.cape.startsWith("gen:")) { Cosmetics.Cape cp = Cosmetics.cape(c.cape.substring(4)); if (cp != null) selName = cp.name; }
-        else if (c.cape != null && c.cape.startsWith("file:")) selName = c.cape.substring(5);
-        Ui.text(Ui.fit(hn[0] != null ? hn[0] : "Selected: " + selName, w - 90), x + 90, gy - 20, hn[0] != null ? 0xFFFFFFFF : Ui.accent());
-        y += 6;
+        y = cy0 + 30;
+        String catName = "";
+        for (String[] ct : cats) if (ct[0].equals(cosCat)) catName = ct[1];
+        y = section(catName, x, y, w);
+        int row = 0, col = 0;
 
-        // ---- own pictures + models
-        y = section("Your pictures and 3D models", x, y, w);
-        Ui.text(Ui.fit("Put pictures (PNG / JPG) into the folder \"XLetxzX Cosmetics\" - the mod makes a cape, hat, wings ... out of them.", w), x, y, Ui.muted()); y += 12;
-        Ui.text(Ui.fit("3D models from the internet work too: Blockbench files (.bbmodel) or Minecraft models (.json + .png).", w), x, y, Ui.muted()); y += 16;
-        if (Ui.button("Open folder", x, y, 90, 16, false)) { after = () -> OpenUtil.open(Cosmetics.folder3d()); }
-        if (Ui.button("Reload", x + 96, y, 70, 16, false)) { after = () -> { Cosmetics.rescan(); toast(Cosmetics.pics.size() + " pictures, " + Cosmetics3D.MODELS.size() + " models found."); }; }
-        Ui.text(Cosmetics.pics().size() + " pictures, " + Cosmetics3D.models().size() + " models", x + 174, y + 4, Ui.accent());
-        y += 24;
-        for (Cosmetics3D.Shape m : Cosmetics3D.models()) {
-            if (m.error == null) continue;
-            Ui.text(Ui.fit(m.key + ": " + m.error, w), x, y, 0xFFFF6A6A); y += 11;
-        }
-        y += 4;
-
-        // ---- 3D cosmetics, one place at a time
-        y = section("3D Cosmetics", x, y, w);
-        int tw = Math.max(60, Math.min(110, (w - 6 * 4) / 4)), tx = x, ty = y;
-        for (int i = 0; i < Cosmetics3D.SLOTS.length; i++) {
-            String s = Cosmetics3D.SLOTS[i];
-            String v = c.slot.get(s);
-            boolean has = v != null && !v.isEmpty();
-            if (tx + tw > x + w) { tx = x; ty += 20; }
-            if (Ui.button((has ? "* " : "") + Cosmetics3D.SLOT_NAMES[i], tx, ty, tw, 16, s.equals(cosSlot))) cosSlot = s;
-            tx += tw + 4;
-        }
-        y = ty + 24;
-        String slot = cosSlot;
-        String cur = c.slot.getOrDefault(slot, "");
-        int ow = 104, ocols = Math.max(1, (w + 4) / (ow + 4));
-        row = 0; col = 0;
-        List<String[]> opts = new ArrayList<>();
-        opts.add(new String[]{"", "None"});
-        for (Cosmetics3D.Shape s : Cosmetics3D.BUILTIN) if (s.slot.equals(Cosmetics3D.kind(slot))) opts.add(new String[]{"gen:" + s.key, s.name});
-        for (Cosmetics3D.Shape m : Cosmetics3D.models()) if (m.error == null) opts.add(new String[]{"model:" + m.key, "[3D] " + m.name});
-        for (String[] o : opts) {
-            int bx = x + col * (ow + 4), by = y + row * 20;
-            if (Ui.button(Ui.fit(o[1], ow - 6), bx, by, ow, 17, o[0].equals(cur))) {
-                if (o[0].isEmpty()) c.slot.remove(slot); else c.slot.put(slot, o[0]);
-                Config.save();
+        if (cosCat.equals("capes")) {
+            if (Ui.button("No cape", x, y, 80, 16, c.cape == null || c.cape.isEmpty())) { c.cape = ""; Config.save(); }
+            String[] hn = {null};
+            int cols = Math.max(1, (w + 6) / 38);
+            int gy = y + 24;
+            for (Cosmetics.Cape cp : Cosmetics.CAPES) {
+                String key = "gen:" + cp.key;
+                if (capeTile(cp.thumb(), null, cp.name, key.equals(c.cape), x + 2 + col * 38, gy + row * 50, hn)) { c.cape = key; Config.save(); }
+                if (++col >= cols) { col = 0; row++; }
             }
-            if (++col >= ocols) { col = 0; row++; }
-        }
-        y += (row + (col > 0 ? 1 : 0)) * 20 + 6;
-
-        if (!cur.isEmpty()) {
-            // the look: own colours or one of your pictures
-            Ui.text("Look:", x, y + 8, Ui.text());
-            String pic = c.slotPic.getOrDefault(slot, "");
-            boolean model = cur.startsWith("model:");
-            if (Ui.button(model ? "Model's own" : "Normal colours", x + 36, y + 3, 96, 16, pic.isEmpty())) { c.slotPic.remove(slot); Config.save(); }
-            int px = x + 138;
+            for (Cosmetics.Pic p : Cosmetics.pics()) {   // your pictures as capes, right after the built-in ones
+                String key = "file:" + p.file;
+                if (capeTile(p.thumb, p.file, p.file, key.equals(c.cape), x + 2 + col * 38, gy + row * 50, hn)) { c.cape = key; Config.save(); }
+                if (++col >= cols) { col = 0; row++; }
+            }
+            y = gy + (row + (col > 0 ? 1 : 0)) * 50;
+            String selName = "none";
+            if (c.cape != null && c.cape.startsWith("gen:")) { Cosmetics.Cape cp = Cosmetics.cape(c.cape.substring(4)); if (cp != null) selName = cp.name; }
+            else if (c.cape != null && c.cape.startsWith("file:")) selName = c.cape.substring(5);
+            Ui.text(Ui.fit(hn[0] != null ? hn[0] : "Selected: " + selName, w - 90), x + 90, gy - 20, hn[0] != null ? 0xFFFFFFFF : Ui.accent());
+            y += 6;
+            Ui.text(Ui.fit("Your own pictures are here too - put them into \"My Files\".", w), x, y, Ui.muted()); y += 14;
+        } else if (cosCat.equals("files")) {
+            Ui.text(Ui.fit("Put pictures (PNG / JPG) into the folder \"XLetxzX Cosmetics\" - the mod makes a cape, hat, wings ... out of them.", w), x, y, Ui.muted()); y += 12;
+            Ui.text(Ui.fit("3D models from the internet work too: Blockbench files (.bbmodel) or Minecraft models (.json + .png).", w), x, y, Ui.muted()); y += 12;
+            Ui.text(Ui.fit("Pictures: pick one under \"Look\" of any cosmetic or as a cape. Models: they show up in every section.", w), x, y, Ui.muted()); y += 16;
+            if (Ui.button("Open folder", x, y, 90, 16, false)) { after = () -> OpenUtil.open(Cosmetics.folder3d()); }
+            if (Ui.button("Reload", x + 96, y, 70, 16, false)) { after = () -> { Cosmetics.rescan(); toast(Cosmetics.pics.size() + " pictures, " + Cosmetics3D.MODELS.size() + " models found."); }; }
+            Ui.text(Cosmetics.pics().size() + " pictures, " + Cosmetics3D.models().size() + " models", x + 174, y + 4, Ui.accent());
+            y += 24;
+            for (Cosmetics3D.Shape m : Cosmetics3D.models()) {
+                if (m.error == null) continue;
+                Ui.text(Ui.fit(m.key + ": " + m.error, w), x, y, 0xFFFF6A6A); y += 11;
+            }
+            int ts = 48, tg = 6, tcols = Math.max(1, (w + tg) / (ts + tg));
             for (Cosmetics.Pic p : Cosmetics.pics()) {
-                if (px + 24 > x + w) { px = x + 36; y += 28; }
-                boolean on = p.file.equals(pic), phv = Ui.hover(px, y, 24, 24);
-                Ui.rrect(px - 1, y - 1, 26, 26, 3, on ? Ui.alpha(Ui.accent(), 180) : phv ? 0x44FFFFFF : 0x18FFFFFF);
-                if (!picture(p.file, px + 1, y + 1, 22, 22, false)) capePic(p.thumb, px + 7, y + 4, 1);
-                if (phv) { Ui.text(Ui.fit(p.file, w), x, y + 28, 0xFFFFFFFF); }
-                if (phv && Ui.pressed) { Ui.pressed = false; c.slotPic.put(slot, p.file); Config.save(); }
-                px += 28;
+                int bx = x + col * (ts + tg), by = y + row * (ts + tg);
+                cosTile(bx, by, ts, false, p.file);
+                if (by + ts >= viewTop && by <= viewBot) picture(p.file, bx + 3, by + 3, ts - 6, ts - 6, false);
+                if (++col >= tcols) { col = 0; row++; }
             }
-            y += 30;
-            if (Cosmetics.pics().isEmpty()) { Ui.text(Ui.fit("Put pictures into the \"XLetxzX Cosmetics\" folder to give it your own look.", w), x, y - 4, Ui.muted()); y += 10; }
-            int sc = c.slotScale.getOrDefault(slot, 100);
-            sc = sl("cs_" + slot, "Size", sc + " %", x, y + 4, w, sc, 25, 300); c.slotScale.put(slot, sc); y += 30;
-            int up = c.slotY.getOrDefault(slot, 0);
-            up = sl("cy_" + slot, "Higher / lower", up + " px", x, y + 4, w, up, -16, 16); c.slotY.put(slot, up); y += 30;
-            int turn = c.slotTurn.getOrDefault(slot, 0);
-            Ui.text("Turn", x, y + 4, Ui.text());
-            if (Ui.button(turn + "°", x + w - 60, y, 60, 16, false)) { c.slotTurn.put(slot, (turn + 90) % 360); Config.save(); }
-            y += 22;
-            if (Ui.button("Reset size / height / turn", x, y, 170, 16, false)) { c.slotScale.remove(slot); c.slotY.remove(slot); c.slotTurn.remove(slot); Config.save(); }
-            y += 22;
-        }
-        y += 6;
+            for (Cosmetics3D.Shape m : Cosmetics3D.models()) {
+                if (m.error != null) continue;
+                int bx = x + col * (ts + tg), by = y + row * (ts + tg);
+                boolean hv = Ui.hover(bx, by, ts, ts) && Ui.hover(bx, viewTop, ts, viewBot - viewTop);
+                cosTile(bx, by, ts, false, m.name + " (3D model)");
+                if (by + ts >= viewTop && by <= viewBot) cosIcon(m, "", hv, bx + 4, by + 4, ts - 8);
+                if (++col >= tcols) { col = 0; row++; }
+            }
+            y += (row + (col > 0 ? 1 : 0)) * (ts + tg) + 6;
+        } else if (cosCat.equals("effects")) {
+            String[][] fx = {{"", "None", ""}, {"creeper", "Creeper Charge", "creeper_head"}, {"wither", "Wither Shield", "wither_skeleton_skull"},
+                {"wind", "Wind", "wind_charge"}, {"glint", "Enchanted Shine", "enchanted_book"}};
+            int fs = 48, fgap = 6;
+            for (int i = 0; i < fx.length; i++) {
+                int bx = x + i * (fs + fgap);
+                boolean on = fx[i][0].equals(c.effect == null ? "" : c.effect);
+                if (cosTile(bx, y, fs, on, fx[i][1])) { c.effect = fx[i][0]; Config.save(); }
+                if (y + fs >= viewTop && y <= viewBot) {
+                    if (fx[i][2].isEmpty()) Ui.textC("✕", bx + fs / 2, y + fs / 2 - 4, 0xFFFF6A6A);
+                    else {
+                        net.minecraft.world.item.ItemStack st = iconStack(fx[i][2]);
+                        Ui.g.pose().pushMatrix();
+                        Ui.g.pose().translate(bx + fs / 2f - 16, y + fs / 2f - 16);
+                        Ui.g.pose().scale(2f, 2f);
+                        Ui.g.renderItem(st, 0, 0);
+                        Ui.g.pose().popMatrix();
+                    }
+                }
+            }
+            y += fs + 10;
+            if (c.effect != null && !c.effect.isEmpty() && !c.effect.equals("glint")) {
+                c.effectRainbow = tog("Rainbow colours", x, y, w, c.effectRainbow); y += 22;
+                if (!c.effectRainbow) {
+                    if (fold("cfxc", "Effect colour", x, y, w, c.effectColor)) { y += 22; c.effectColor = Ui.colorEditor("cfxcol", x, y, w, c.effectColor); y += 130; } else y += 24;
+                }
+                c.effectStrength = sl("cfxs", "Strength", c.effectStrength + " %", x, y, w, c.effectStrength, 10, 100); y += 28;
+                c.effectSpeed = sl("cfxv", "Speed", c.effectSpeed + " %", x, y, w, c.effectSpeed, 10, 400); y += 30;
+            } else if ("glint".equals(c.effect)) {
+                c.effectSpeed = sl("cfxv", "Speed", c.effectSpeed + " %", x, y, w, c.effectSpeed, 10, 400); y += 30;
+            }
+        } else if (cosCat.equals("pets")) {
+            Ui.text(Ui.fit("Up to " + Cosmetics.MAX_PETS + " animals follow you everywhere. Click one to add or remove it.", w), x, y, Ui.muted()); y += 14;
+            Ui.text(c.pets.size() + "/" + Cosmetics.MAX_PETS + " chosen", x, y + 2, Ui.accent());
+            if (!c.pets.isEmpty() && Ui.button("Remove all", x + w - 80, y - 2, 80, 16, false)) { c.pets.clear(); Config.save(); }
+            y += 18;
+            int ps = 40, pg = 6, pcols = Math.max(1, (w + pg) / (ps + pg));
+            for (String[] p : Cosmetics.PETS) {
+                boolean on = c.pets.contains(p[0]);
+                int bx = x + col * (ps + pg), by = y + row * (ps + pg);
+                if (cosTile(bx, by, ps, on, p[1])) {
+                    if (on) c.pets.remove(p[0]);
+                    else if (c.pets.size() >= Cosmetics.MAX_PETS) toast("At most " + Cosmetics.MAX_PETS + " pets - remove one first.");
+                    else c.pets.add(p[0]);
+                    Config.save();
+                }
+                if (by + ps >= viewTop && by <= viewBot) {   // the spawn egg, big
+                    net.minecraft.world.item.ItemStack egg = iconStack(p[0] + "_spawn_egg");
+                    if (!egg.isEmpty()) {
+                        Ui.g.pose().pushMatrix();
+                        Ui.g.pose().translate(bx + ps / 2f - 12, by + ps / 2f - 12);
+                        Ui.g.pose().scale(1.5f, 1.5f);
+                        Ui.g.renderItem(egg, 0, 0);
+                        Ui.g.pose().popMatrix();
+                    }
+                }
+                if (++col >= pcols) { col = 0; row++; }
+            }
+            y += (row + (col > 0 ? 1 : 0)) * (ps + pg) + 8;
+            c.babies = togD("Baby animals", "Pets are small and cute (when the animal has a baby).", x, y, w, c.babies); y += 30;
+            c.petDist = sl("cpd", "Distance behind you", c.petDist + " blocks", x, y, w, c.petDist, 1, 6); y += 28;
+            Ui.text("Pets can not be hit, do not push you and make no sounds.", x, y + 2, Ui.muted()); y += 16;
+        } else {
+            // a place on the body: every choice is a 3D picture tile
+            String slot = cosCat;
+            if (cosCat.equals("shoulder")) {
+                if (Ui.button("Left shoulder", x, y, 100, 16, cosShoulder.equals("shoulderL"))) cosShoulder = "shoulderL";
+                if (Ui.button("Right shoulder", x + 104, y, 100, 16, cosShoulder.equals("shoulderR"))) cosShoulder = "shoulderR";
+                y += 24;
+                slot = cosShoulder;
+            }
+            if (cosCat.equals("aura")) { Ui.text(Ui.fit("Auras stay around you. For a trail behind you while walking see Extras > Aura.", w), x, y, Ui.muted()); y += 14; }
+            String cur = c.slot.getOrDefault(slot, "");
+            int ts = 48, tg = 6, tcols = Math.max(1, (w + tg) / (ts + tg));
+            String lookPic = c.slotPic.getOrDefault(slot, "");
+            List<Object[]> opts = new ArrayList<>();
+            opts.add(new Object[]{"", "None", null});
+            for (Cosmetics3D.Shape s : Cosmetics3D.BUILTIN) if (s.slot.equals(Cosmetics3D.kind(slot))) opts.add(new Object[]{"gen:" + s.key, s.name, s});
+            for (Cosmetics3D.Shape m : Cosmetics3D.models()) if (m.error == null) opts.add(new Object[]{"model:" + m.key, m.name + " (3D model)", m});
+            for (Object[] o : opts) {
+                int bx = x + col * (ts + tg), by = y + row * (ts + tg);
+                String key = (String) o[0];
+                boolean on = key.equals(cur);
+                boolean hv = Ui.hover(bx, by, ts, ts) && Ui.hover(bx, viewTop, ts, viewBot - viewTop);
+                if (cosTile(bx, by, ts, on, (String) o[1])) {
+                    if (key.isEmpty()) c.slot.remove(slot); else c.slot.put(slot, key);
+                    Config.save();
+                }
+                if (by + ts >= viewTop && by <= viewBot) {
+                    if (o[2] == null) Ui.textC("✕", bx + ts / 2, by + ts / 2 - 4, 0xFFFF6A6A);
+                    else cosIcon((Cosmetics3D.Shape) o[2], on ? lookPic : "", hv, bx + 4, by + 4, ts - 8);
+                }
+                if (++col >= tcols) { col = 0; row++; }
+            }
+            y += (row + (col > 0 ? 1 : 0)) * (ts + tg) + 6;
 
-        // ---- pets
-        y = section("Pets", x, y, w);
-        Ui.text(Ui.fit("Up to " + Cosmetics.MAX_PETS + " animals follow you everywhere. Click one to add or remove it.", w), x, y, Ui.muted()); y += 14;
-        Ui.text(c.pets.size() + "/" + Cosmetics.MAX_PETS + " chosen", x, y + 2, Ui.accent());
-        if (!c.pets.isEmpty() && Ui.button("Remove all", x + w - 80, y - 2, 80, 16, false)) { c.pets.clear(); Config.save(); }
-        y += 18;
-        int pw = 96, pcols = Math.max(1, (w + 4) / (pw + 4));
-        row = 0; col = 0;
-        for (String[] p : Cosmetics.PETS) {
-            boolean on = c.pets.contains(p[0]);
-            int bx = x + col * (pw + 4), by = y + row * 22;
-            if (Ui.button("      " + p[1], bx, by, pw, 20, on)) {
-                if (on) c.pets.remove(p[0]);
-                else if (c.pets.size() >= Cosmetics.MAX_PETS) toast("At most " + Cosmetics.MAX_PETS + " pets - remove one first.");
-                else c.pets.add(p[0]);
-                Config.save();
+            if (!cur.isEmpty()) {
+                // the look: own colours or one of your pictures
+                Ui.text("Look:", x, y + 8, Ui.text());
+                String pic = c.slotPic.getOrDefault(slot, "");
+                boolean model = cur.startsWith("model:");
+                if (Ui.button(model ? "Model's own" : "Normal colours", x + 36, y + 3, 96, 16, pic.isEmpty())) { c.slotPic.remove(slot); Config.save(); }
+                int px = x + 138;
+                for (Cosmetics.Pic p : Cosmetics.pics()) {
+                    if (px + 24 > x + w) { px = x + 36; y += 28; }
+                    boolean on = p.file.equals(pic), phv = Ui.hover(px, y, 24, 24);
+                    Ui.rrect(px - 1, y - 1, 26, 26, 3, on ? Ui.alpha(Ui.accent(), 180) : phv ? 0x44FFFFFF : 0x18FFFFFF);
+                    if (!picture(p.file, px + 1, y + 1, 22, 22, false)) capePic(p.thumb, px + 7, y + 4, 1);
+                    if (phv) { cosTip = p.file; cosTipX = Ui.mx; cosTipY = Ui.my; }
+                    if (phv && Ui.pressed) { Ui.pressed = false; c.slotPic.put(slot, p.file); Config.save(); }
+                    px += 28;
+                }
+                y += 30;
+                if (Cosmetics.pics().isEmpty()) { Ui.text(Ui.fit("Put pictures into \"My Files\" to give it your own look.", w), x, y - 4, Ui.muted()); y += 10; }
+                int sc = c.slotScale.getOrDefault(slot, 100);
+                sc = sl("cs_" + slot, "Size", sc + " %", x, y + 4, w, sc, 25, 300); c.slotScale.put(slot, sc); y += 30;
+                int up = c.slotY.getOrDefault(slot, 0);
+                up = sl("cy_" + slot, "Higher / lower", up + " px", x, y + 4, w, up, -16, 16); c.slotY.put(slot, up); y += 30;
+                int turn = c.slotTurn.getOrDefault(slot, 0);
+                Ui.text("Turn", x, y + 4, Ui.text());
+                if (Ui.button(turn + "°", x + w - 60, y, 60, 16, false)) { c.slotTurn.put(slot, (turn + 90) % 360); Config.save(); }
+                y += 22;
+                if (Ui.button("Reset size / height / turn", x, y, 170, 16, false)) { c.slotScale.remove(slot); c.slotY.remove(slot); c.slotTurn.remove(slot); Config.save(); }
+                y += 22;
             }
-            badge("@" + p[0] + "_spawn_egg", 0xFFFF4FA3, bx + 3, by + 2);
-            if (++col >= pcols) { col = 0; row++; }
         }
-        y += (row + (col > 0 ? 1 : 0)) * 22 + 8;
-        c.babies = togD("Baby animals", "Pets are small and cute (when the animal has a baby).", x, y, w, c.babies); y += 30;
-        c.petDist = sl("cpd", "Distance behind you", c.petDist + " blocks", x, y, w, c.petDist, 1, 6); y += 28;
-        Ui.text("Pets can not be hit, do not push you and make no sounds.", x, y + 2, Ui.muted()); y += 16;
+        cosTooltip();
+        return y + 24;
+    }
+
+    private static String cosCat = "hat", cosShoulder = "shoulderL";
+
+    /** True when something of this section is worn (small green dot on the section button). */
+    private static boolean cosWorn(String cat, Config.Cosmetics c) {
+        switch (cat) {
+            case "capes": return c.cape != null && !c.cape.isEmpty();
+            case "effects": return c.effect != null && !c.effect.isEmpty();
+            case "pets": return !c.pets.isEmpty();
+            case "files": return false;
+            case "shoulder": return !c.slot.getOrDefault("shoulderL", "").isEmpty() || !c.slot.getOrDefault("shoulderR", "").isEmpty();
+            default: return !c.slot.getOrDefault(cat, "").isEmpty();
+        }
+    }
+
+    // ================================================================ AURA (trail)
+    private int auraTab(int x, int y, int w) {
+        Config.Trail t = Config.get().trail;
+        y = header("amethyst_shard", "Aura", "A trail behind you while you walk - only you see it", x, y, w);
+        t.on = togD("Aura trail", "Particles behind you while you walk. Only on your screen.", x, y, w, t.on); y += 32;
+
+        y = section("Look", x, y, w);
+        int ts = 40, tg = 6, cols = Math.max(1, (w + tg) / (ts + tg)), row = 0, col = 0;
+        for (int i = 0; i < AuraTrail.STYLES.length; i++) {
+            int bx = x + col * (ts + tg), by = y + row * (ts + tg);
+            if (cosTile(bx, by, ts, t.style == i, (String) AuraTrail.STYLES[i][0])) { t.style = i; Config.save(); }
+            if (by + ts >= viewTop && by <= viewBot) {
+                net.minecraft.world.item.ItemStack st = iconStack((String) AuraTrail.STYLES[i][1]);
+                if (st.isEmpty()) st = iconStack("blaze_powder");
+                Ui.g.pose().pushMatrix();
+                Ui.g.pose().translate(bx + ts / 2f - 12, by + ts / 2f - 12);
+                Ui.g.pose().scale(1.5f, 1.5f);
+                Ui.g.renderItem(st, 0, 0);
+                Ui.g.pose().popMatrix();
+                if (AuraTrail.usesColour(i)) Ui.rrect(bx + ts - 9, by + 3, 6, 6, 3, 0xFF000000 | AuraTrail.colour(t, 0));
+            }
+            if (++col >= cols) { col = 0; row++; }
+        }
+        y += (row + (col > 0 ? 1 : 0)) * (ts + tg) + 4;
+        Ui.text(Ui.fit("Now: " + AuraTrail.STYLES[Math.max(0, Math.min(AuraTrail.STYLES.length - 1, t.style))][0]
+            + (AuraTrail.usesColour(t.style) ? "  (uses your colours)" : "  (Minecraft's own colours)"), w), x, y, Ui.accent());
+        y += 16;
+
+        y = section("Colour", x, y, w);
+        String[] cm = {"One colour", "Rainbow", "Two colours"};
+        int bw = (w - 8) / 3;
+        for (int i = 0; i < 3; i++) if (Ui.button(cm[i], x + i * (bw + 4), y, bw, 18, t.colorMode == i)) t.colorMode = i;
+        y += 26;
+        if (t.colorMode != 1) {
+            if (fold("trc1", t.colorMode == 2 ? "First colour" : "Colour", x, y, w, t.color)) { y += 22; t.color = Ui.colorEditor("trcol1", x, y, w, t.color); y += 130; } else y += 24;
+        }
+        if (t.colorMode == 2 || t.style == 3) {
+            if (fold("trc2", "Second colour", x, y, w, t.color2)) { y += 22; t.color2 = Ui.colorEditor("trcol2", x, y, w, t.color2); y += 130; } else y += 24;
+        }
+        if (!AuraTrail.usesColour(t.style)) { Ui.text(Ui.fit("This look has its own colours - pick Colour Dust, Sparkles, Rainbow Ring or Fade Trail for yours.", w), x, y, Ui.muted()); y += 14; }
+
+        y = section("Shape", x, y, w);
+        String[] hm = {"At the feet", "Whole body", "Ring around you"};
+        for (int i = 0; i < 3; i++) if (Ui.button(hm[i], x + i * (bw + 4), y, bw, 18, t.height == i)) t.height = i;
+        y += 26;
+        t.density = sl("trd", "Amount", t.density + "", x, y, w, t.density, 1, 12); y += 28;
+        t.size = sl("trs", "Size", t.size + " %", x, y, w, t.size, 25, 250); y += 30;
+
+        y = section("When", x, y, w);
+        t.onlySprint = togD("Only while sprinting", "No trail while you walk slowly.", x, y, w, t.onlySprint); y += 30;
+        t.standing = togD("Also while standing", "A calm aura around you when you do not move.", x, y, w, t.standing); y += 30;
+        t.firstPerson = togD("Also in first person", "Off = only in F5 (third person).", x, y, w, t.firstPerson); y += 32;
+        Ui.text(Ui.fit("Tip: Cosmetics > 3D Cosmetics > Aura has auras that stay around you (rings, orbs, fire ...).", w), x, y, Ui.muted()); y += 14;
+        cosTooltip();
         return y + 24;
     }
 

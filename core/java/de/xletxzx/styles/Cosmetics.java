@@ -145,6 +145,7 @@ public final class Cosmetics {
         pics = out;
         dirty = true;
         Cosmetics3D.reload();
+        try { CosmeticIcons.clear(); } catch (Throwable ignored) {}
     }
 
     /** Pixels {w, h, argb...} of a picture from the folders, or null. */

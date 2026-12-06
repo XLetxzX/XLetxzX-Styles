@@ -220,6 +220,10 @@ public class Config {
         public java.util.Map<String, Integer> slotTurn = new java.util.HashMap<>();   // 0/90/180/270 degrees
         public boolean hideUnderHelmet = true;
         public boolean animate = true;
+        /** Body effect over your whole skin: "" none, "creeper" (charged creeper), "wither", "wind", "glint". */
+        public String effect = "";
+        public int effectColor = 0xFF5AB4FF, effectSpeed = 100, effectStrength = 60;
+        public boolean effectRainbow = false;
         void fix() {
             if (pets == null) pets = new ArrayList<>();
             if (slot == null) slot = new java.util.HashMap<>(); else slot = new java.util.HashMap<>(slot);
@@ -228,9 +232,27 @@ public class Config {
             if (slotY == null) slotY = new java.util.HashMap<>(); else slotY = new java.util.HashMap<>(slotY);
             if (slotTurn == null) slotTurn = new java.util.HashMap<>(); else slotTurn = new java.util.HashMap<>(slotTurn);
             if (cape == null) cape = "";
+            // wings used to be under "back": move them to their own place
+            String bk = slot.get("back");
+            if (bk != null && (bk.equals("gen:angel") || bk.equals("gen:devil") || bk.equals("gen:butterfly") || bk.equals("gen:dragon"))) {
+                slot.remove("back");
+                if (!slot.containsKey("wings")) slot.put("wings", bk);
+            }
         }
     }
     public Cosmetics cos = new Cosmetics();
+
+    /** Aura (Extras): a trail of particles behind you while you walk - only you see it. */
+    public static class Trail {
+        public boolean on = false;
+        public int style = 0;                       // see AuraTrail.STYLES
+        public int colorMode = 0;                   // 0 one colour, 1 rainbow, 2 fade between two colours
+        public int color = 0xFF3DD5FF, color2 = 0xFFB07CFF;
+        public int density = 4, size = 100;
+        public int height = 0;                      // 0 at the feet, 1 whole body, 2 ring around you
+        public boolean onlyMoving = true, onlySprint = false, firstPerson = true, standing = false;
+    }
+    public Trail trail = new Trail();
 
     /** Custom scoreboard (sidebar). */
     public static class Sb {
@@ -674,6 +696,8 @@ public class Config {
         if (armorHud == null) armorHud = new ArmorHud();
         if (cos == null) cos = new Cosmetics();
         cos.fix();
+        if (cos.effect == null) cos.effect = "";
+        if (trail == null) trail = new Trail();
         if (cos.cape == null) cos.cape = "";
         if (cos.pets == null) cos.pets = new ArrayList<>();
         if (chatKeys == null) chatKeys = new ChatKeys();
