@@ -169,7 +169,7 @@ public final class ModIcons {
         Tag t = new Tag();
         t.x = pos.x; t.y = pos.y; t.z = pos.z;
         t.m = m;
-        t.iconX = lx - 11f;   // 9 pixel icon + 2 pixel gap, in front of the whole name line (never inside the text)
+        t.iconX = lx - 10f;   // 8 pixel icon + 2 pixel gap, in front of the whole name line (never inside the text)
         t.iconY = line * lh;
         t.midX = lx + lw / 2f;
         t.text = td.textRenderState().text();
@@ -263,7 +263,7 @@ public final class ModIcons {
 
     private static void icon(Minecraft mc, GuiGraphics g, int x, int y) {
         try {   // the icon picture itself (does not depend on fonts)
-            g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, TEX, x, y - 1, 0f, 0f, 9, 9, 54, 54, 54, 54);   // 6x6 head (54x54 texture) drawn 9x9: the whole text line, centred on the letters
+            g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, TEX, x, y, 0f, 0f, 8, 8, 54, 54, 54, 54);   // head (54x54 texture) drawn 8x8, on the line of the letters
         } catch (Throwable ex) {
             g.drawString(mc.font, OnlineCounter.icon(), x, y, 0xFFFFFFFF, false);
         }
@@ -351,7 +351,7 @@ public final class ModIcons {
             float s = (float) (pr.F * 0.025 / s0[2]);                   // GUI pixels per name tag pixel
             if (s < 0.15f) continue;
             int full = mc.font.width(t.text);
-            int ix = -full / 2 - 11;   // name on an armor stand: right in front of it, 2 pixel gap
+            int ix = -full / 2 - 10;   // name on an armor stand: right in front of it, 2 pixel gap
             g.pose().pushMatrix();
             g.pose().translate((float) s0[0], (float) s0[1]);
             g.pose().scale(s, s);

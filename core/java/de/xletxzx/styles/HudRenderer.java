@@ -134,7 +134,9 @@ final class HudRenderer {
         // word timing: the words come one after another in the first ~85 % of the line; each word takes at least
         // 160 ms and at most 700 ms, so they are never too fast and never hang behind
         double lineMs = Math.max(400, (t1 - t0) * 0.85);
-        double per = Math.max(160, Math.min(700, lineMs / Math.max(1, words.length))) * 100.0 / Math.max(25, st.speed);
+        double per = st.wps > 0
+            ? 1000.0 / Math.min(10, st.wps)   // fixed: e.g. 3 words per second = a new word every 333 ms
+            : Math.max(160, Math.min(700, lineMs / Math.max(1, words.length))) * 100.0 / Math.max(25, st.speed);
         int sung = st.words ? (int) Math.floor(into / per) : Integer.MAX_VALUE;
         float pop = st.anim == 2 ? 0.85f + 0.15f * Math.min(1f, into / (float) fm) : 1f;
         worldLine(g, mc, st, line, sung, fade, pop, lyAnchor, cam, F, gw, gh, idx);

@@ -15,11 +15,11 @@ import java.util.Set;
 
 /** EXTRAS content of the XLetxzX menu (drawn inside the menu window). */
 final class ExtrasPanel {
-    static final int HUD = 1, FEATURES = 2, TWEAKS = 3, PERF = 4, PACKLIST = 5, BLOCK = 6, FONTS = 7, CROSS = 8, HIT = 9, NICK = 10, ITEMHL = 11, SCORE = 12, SHIELD = 13, PHYS = 14, BLUR = 15, SATU = 16, CPVP = 17, OPAC = 18, VIEWMODEL = 19, SPOTIFY = 20, KILL = 21, POP = 22, SKY = 23, HAND = 24, CHAMS = 25, SFIX = 26, SHADE = 27, FULLB = 28, NAMES = 29, DURA = 30, PARTS = 31, ARMORT = 32, GLOWT = 33;
-    static final int[] SIDE_TABS = {HUD, ARMORT, GLOWT, FEATURES, SPOTIFY, KILL, SKY, TWEAKS, PERF, CPVP, HAND, DURA, PARTS, POP, CHAMS, VIEWMODEL, BLOCK, CROSS, HIT, SHIELD, SFIX, SHADE, FULLB, PHYS, BLUR, SATU, OPAC, NICK, NAMES, SCORE, ITEMHL, FONTS};
-    private static final String[] TABS = {"", "HUD Modules", "Features", "Tweaks", "Performance", "Pack list", "Block Highlight", "Fonts", "Crosshair", "Hit Color", "Nick", "Item Highlighter", "Scoreboard", "Shield Status", "Item Physics", "Motion Blur", "Colour Saturation", "CPvP", "Opacity Editor", "View Model", "Spotify HUD + Lyrics", "Kill Animation", "Pop Counter", "Skys", "Small Handheld Items", "Pop Chams", "🛡 Shield Fixes", "Simply No Shading", "Fullbright", "Names", "Durability Guard", "Particles", "Armor HUD", "Glow Items"};
-    private static final String[] GLYPH = {"","@crafting_table","@nether_star","@comparator","@firework_rocket","@bookshelf","@glowstone","@spectral_arrow","@diamond_sword","@name_tag","@spyglass","@oak_sign","@writable_book","@shield","@dropper","@ender_eye","@red_dye","@end_crystal","@glass","@armor_stand","@music_disc_cat","@wither_skeleton_skull","@totem_of_undying","@daylight_detector","@iron_sword","@ghast_tear","@shield","@white_concrete","@glowstone","@player_head","@anvil","@blaze_powder","@diamond_chestplate","@glow_ink_sac"};
-    private static final int[] GCOL = {0, 0xFF3D8BFF, 0xFFFFB02E, 0xFFFF5C5C, 0xFFFF8A3D, 0xFFB07CFF, 0xFF3DD5FF, 0xFFFF4FA3, 0xFF3DDC84, 0xFFFF5C5C, 0xFFFFB02E, 0xFF3DD5FF, 0xFFB07CFF, 0xFF3D8BFF, 0xFFFFB02E, 0xFF3DD5FF, 0xFFFF4FA3, 0xFFFF5C5C, 0xFFB07CFF, 0xFF3DDC84, 0xFF1DB954, 0xFFFF4040, 0xFFFFB02E, 0xFF3DD5FF, 0xFF3DDC84, 0xFFB07CFF, 0xFF3D8BFF, 0xFF9A9CB8, 0xFFFFC83D, 0xFF3DD5FF, 0xFFFF8A3D, 0xFFFFB02E, 0xFF3DD5FF, 0xFF3DDC84};
+    static final int HUD = 1, FEATURES = 2, TWEAKS = 3, PERF = 4, PACKLIST = 5, BLOCK = 6, FONTS = 7, CROSS = 8, HIT = 9, NICK = 10, ITEMHL = 11, SCORE = 12, SHIELD = 13, PHYS = 14, BLUR = 15, SATU = 16, CPVP = 17, OPAC = 18, VIEWMODEL = 19, SPOTIFY = 20, KILL = 21, POP = 22, SKY = 23, HAND = 24, CHAMS = 25, SFIX = 26, SHADE = 27, FULLB = 28, NAMES = 29, DURA = 30, PARTS = 31, ARMORT = 32, GLOWT = 33, CHATK = 34;
+    static final int[] SIDE_TABS = {HUD, ARMORT, GLOWT, FEATURES, CHATK, SPOTIFY, KILL, SKY, TWEAKS, PERF, CPVP, HAND, DURA, PARTS, POP, CHAMS, VIEWMODEL, BLOCK, CROSS, HIT, SHIELD, SFIX, SHADE, FULLB, PHYS, BLUR, SATU, OPAC, NICK, NAMES, SCORE, ITEMHL, FONTS};
+    private static final String[] TABS = {"", "HUD Modules", "Features", "Tweaks", "Performance", "Pack list", "Block Highlight", "Fonts", "Crosshair", "Hit Color", "Nick", "Item Highlighter", "Scoreboard", "Shield Status", "Item Physics", "Motion Blur", "Colour Saturation", "CPvP", "Opacity Editor", "View Model", "Spotify HUD + Lyrics", "Kill Animation", "Pop Counter", "Skys", "Small Handheld Items", "Pop Chams", "🛡 Shield Fixes", "Simply No Shading", "Fullbright", "Names", "Durability Guard", "Particles", "Armor HUD", "Glow Items", "Chat Hotkeys"};
+    private static final String[] GLYPH = {"","@crafting_table","@nether_star","@comparator","@firework_rocket","@bookshelf","@glowstone","@spectral_arrow","@diamond_sword","@name_tag","@spyglass","@oak_sign","@writable_book","@shield","@dropper","@ender_eye","@red_dye","@end_crystal","@glass","@armor_stand","@music_disc_cat","@wither_skeleton_skull","@totem_of_undying","@daylight_detector","@iron_sword","@ghast_tear","@shield","@white_concrete","@glowstone","@player_head","@anvil","@blaze_powder","@diamond_chestplate","@glow_ink_sac","@writable_book"};
+    private static final int[] GCOL = {0, 0xFF3D8BFF, 0xFFFFB02E, 0xFFFF5C5C, 0xFFFF8A3D, 0xFFB07CFF, 0xFF3DD5FF, 0xFFFF4FA3, 0xFF3DDC84, 0xFFFF5C5C, 0xFFFFB02E, 0xFF3DD5FF, 0xFFB07CFF, 0xFF3D8BFF, 0xFFFFB02E, 0xFF3DD5FF, 0xFFFF4FA3, 0xFFFF5C5C, 0xFFB07CFF, 0xFF3DDC84, 0xFF1DB954, 0xFFFF4040, 0xFFFFB02E, 0xFF3DD5FF, 0xFF3DDC84, 0xFFB07CFF, 0xFF3D8BFF, 0xFF9A9CB8, 0xFFFFC83D, 0xFF3DD5FF, 0xFFFF8A3D, 0xFFFFB02E, 0xFF3DD5FF, 0xFF3DDC84, 0xFFFFB02E};
     private static final String[] MODES = {"Text", "Border", "Background"};
     static final int SIDE = 130;
 
@@ -100,6 +100,7 @@ final class ExtrasPanel {
                 case PARTS: end = partsTab(cx, py, cw); break;
                 case ARMORT: end = armorTab(cx, py, cw); break;
                 case GLOWT: end = glowTab(cx, py, cw); break;
+                case CHATK: end = chatKeysTab(cx, py, cw); break;
                 case ITEMHL: end = items(cx, py, cw); break;
                 case SHIELD: end = shieldTab(cx, py, cw); break;
                 case PHYS: end = physTab(cx, py, cw); break;
@@ -175,10 +176,20 @@ final class ExtrasPanel {
         if (y >= viewTop - 2 && y + 16 <= viewBot + 2) { ctxOn = true; ctxId = id; ctxHint = hint; ctxX = x; ctxY = y; ctxW = w; }
     }
 
-    static String ctxText() { return "nick".equals(ctxId) ? Config.get().nick.name : "sbtitle".equals(ctxId) ? Config.get().sb.sbTitle : "sbip".equals(ctxId) ? Config.get().sb.sbIp :"preset".equals(ctxId) ? PresetsPanel.name : "pcode".equals(ctxId) ? PresetsPanel.code : itemQ; }
+    static String ctxText() {
+        if (ctxId.startsWith("chk")) {
+            try { return Config.get().chatKeys.list.get(Integer.parseInt(ctxId.substring(3))).text; } catch (Exception e) { return ""; }
+        }
+        return ctxText0();
+    }
+
+    private static String ctxText0() { return "nick".equals(ctxId) ? Config.get().nick.name : "sbtitle".equals(ctxId) ? Config.get().sb.sbTitle : "sbip".equals(ctxId) ? Config.get().sb.sbIp :"preset".equals(ctxId) ? PresetsPanel.name : "pcode".equals(ctxId) ? PresetsPanel.code : itemQ; }
 
     static void setCtx(String t) {
-        if ("nick".equals(ctxId)) Config.get().nick.name = t == null ? "" : t;
+        if (ctxId.startsWith("chk")) {
+            try { Config.get().chatKeys.list.get(Integer.parseInt(ctxId.substring(3))).text = t == null ? "" : t; } catch (Exception ignored) {}
+        }
+        else if ("nick".equals(ctxId)) Config.get().nick.name = t == null ? "" : t;
         else if ("sbtitle".equals(ctxId)) Config.get().sb.sbTitle = t == null ? "" : t;
         else if ("sbip".equals(ctxId)) Config.get().sb.sbIp = t == null ? "" : t;
         else if ("preset".equals(ctxId)) PresetsPanel.name = t == null ? "" : t;
@@ -208,7 +219,7 @@ final class ExtrasPanel {
                 y += 16;
             }
             String count = i == HUD ? hudOn + "/" + listedHud()
-                : i == FEATURES ? featuresOn() + "/2" : i == KILL ? (Config.get().kill.on ? "on" : "off") : i == POP ? (Config.get().cpvp.popCounter ? "on" : "off") : i == SKY ? String.valueOf(Skys.found.size()) : i == SPOTIFY ? ((Config.get().hud.get("spotify").on ? 1 : 0) + (Config.get().hud.get("lyrics").on ? 1 : 0)) + "/2" : i == TWEAKS ? tweaksOn() + "/5" : i == BLOCK ? blockOn() + "/4" : i == CROSS ? (Config.get().cross.on ? "on" : "off") : i == HIT ? (Config.get().hit.on ? "on" : "off") : i == NICK ? (Config.get().nick.on ? "on" : "off") : i == NAMES ? (Config.get().names.own ? "on" : "off") : i == SCORE ? (Config.get().sb.replace ? "on" : "off") : i == DURA ? (Config.get().dur.on ? "on" : "off") : i == ARMORT ? (Config.get().hud.get("armor").on ? "on" : "off") : i == GLOWT ? (Config.get().hud.get("glow").on ? "on" : "off") :i == PARTS ? String.valueOf(partsOff()) :i == ITEMHL ? (Config.get().ihl.on ? "on" : "off") : i == SHIELD ? (Config.get().shield.on ? "on" : "off") : i == PHYS ? (Config.get().phys.on ? "on" : "off") : i == BLUR ? (Config.get().post.blurOn ? "on" : "off") : i == SATU ? (Config.get().post.satOn ? "on" : "off") : i == CPVP ? cpvpOn() + "/7" : i == CHAMS ? (Config.get().cpvp.popChams ? "on" : "off") : i == SFIX ? (Config.get().shieldFix.on ? "on" : "off") : i == SHADE ? (Config.get().light.noShade ? "on" : "off") : i == FULLB ? (Config.get().light.fullbright ? "on" : "off") : i == HAND ? handOn() + "/6" : i == OPAC ? (Config.get().opac.any() ? "on" : "off") : i == VIEWMODEL ? (Config.get().vm.on ? "on" : "off") : "";
+                : i == FEATURES ? featuresOn() + "/2" : i == KILL ? (Config.get().kill.on ? "on" : "off") : i == POP ? (Config.get().cpvp.popCounter ? "on" : "off") : i == SKY ? String.valueOf(Skys.found.size()) : i == SPOTIFY ? ((Config.get().hud.get("spotify").on ? 1 : 0) + (Config.get().hud.get("lyrics").on ? 1 : 0)) + "/2" : i == TWEAKS ? tweaksOn() + "/5" : i == BLOCK ? blockOn() + "/4" : i == CROSS ? (Config.get().cross.on ? "on" : "off") : i == HIT ? (Config.get().hit.on ? "on" : "off") : i == NICK ? (Config.get().nick.on ? "on" : "off") : i == NAMES ? (Config.get().names.own ? "on" : "off") : i == SCORE ? (Config.get().sb.replace ? "on" : "off") : i == DURA ? (Config.get().dur.on ? "on" : "off") : i == ARMORT ? (Config.get().hud.get("armor").on ? "on" : "off") : i == CHATK ? Config.get().chatKeys.list.size() + "/10" :i == GLOWT ? (Config.get().hud.get("glow").on ? "on" : "off") :i == PARTS ? String.valueOf(partsOff()) :i == ITEMHL ? (Config.get().ihl.on ? "on" : "off") : i == SHIELD ? (Config.get().shield.on ? "on" : "off") : i == PHYS ? (Config.get().phys.on ? "on" : "off") : i == BLUR ? (Config.get().post.blurOn ? "on" : "off") : i == SATU ? (Config.get().post.satOn ? "on" : "off") : i == CPVP ? cpvpOn() + "/7" : i == CHAMS ? (Config.get().cpvp.popChams ? "on" : "off") : i == SFIX ? (Config.get().shieldFix.on ? "on" : "off") : i == SHADE ? (Config.get().light.noShade ? "on" : "off") : i == FULLB ? (Config.get().light.fullbright ? "on" : "off") : i == HAND ? handOn() + "/6" : i == OPAC ? (Config.get().opac.any() ? "on" : "off") : i == VIEWMODEL ? (Config.get().vm.on ? "on" : "off") : "";
             if (y + 19 > top - 2 && y < bot && navRow(i, x0 + 4, y, SIDE - 8, 19, count)) { setTab(i); query = ""; }
             y += 20;
         }
@@ -988,7 +999,17 @@ final class ExtrasPanel {
 
         y = section("Timing", x, y, w);
         s.words = togD("Word by word", "The words come one after another, the word sung right now has its own colour.", x, y, w, s.words); y += 30;
-        if (s.words) { s.speed = sl("lysp", "Word speed", s.speed + " %", x, y, w, s.speed, 50, 200); y += 28; }
+        if (s.words) {
+            Ui.text("Words per second", x, y + 1, Ui.text());
+            Ui.textR(s.wps == 0 ? "Auto (fits the song)" : s.wps + (s.wps == 1 ? " word" : " words") + " per second", x + w, y + 1, Ui.muted());
+            y += 13;
+            int bw = (w - 10 * 3) / 11;
+            if (Ui.button("Auto", x, y, bw, 16, s.wps == 0)) s.wps = 0;
+            for (int i = 1; i <= 10; i++)
+                if (Ui.button(String.valueOf(i), x + i * (bw + 3), y, bw, 16, s.wps == i)) s.wps = i;
+            y += 22;
+            if (s.wps == 0) { s.speed = sl("lysp", "Word speed", s.speed + " %", x, y, w, s.speed, 50, 200); y += 28; }
+        }
         s.offsetMs = sl("lyo", "Timing (if they are early / late)", (s.offsetMs > 0 ? "+" : "") + s.offsetMs + " ms", x, y, w, s.offsetMs, -1500, 1500); y += 28;
 
         y = section("Font", x, y, w);
@@ -1145,6 +1166,7 @@ final class ExtrasPanel {
         {"Shadows", "4", "Performance"}, {"Particles", "4", "Performance"}, {"Clouds", "4", "Performance"}, {"Cull entities", "4", "Performance"}, {"Engine boost", "4", "Performance"},
         {"Background FPS", "4", "Performance"}, {"Particle limit", "4", "Performance"}, {"Far particles", "4", "Performance"}, {"Hide far chests", "4", "Performance"}, {"Far players simple", "4", "Performance"}, {"Dropped items", "4", "Performance"},
         {"Names", "29", "Names"}, {"Own name in F5", "29", "Names"},
+        {"Chat Hotkeys", "34", "Chat Hotkeys"}, {"Hotkey", "34", "Chat Hotkeys"}, {"Command key", "34", "Chat Hotkeys"},
         {"Armor HUD", "32", "Armor HUD"}, {"Armor glint", "32", "Armor HUD"}, {"Armor trims", "32", "Armor HUD"}, {"Glow Items", "33", "Glow Items"},
         {"Durability Guard", "30", "Durability Guard"}, {"Durability", "30", "Durability Guard"}, {"Particles", "31", "Particles"}, {"Mace particles", "31", "Particles"}, {"Hit particles", "31", "Particles"}, {"Scoreboard", "12", "Scoreboard"}, {"Replace server scoreboard", "12", "Scoreboard"},
         {"Block Highlight outline", "6", "Block Highlight"}, {"Block Highlight layers", "6", "Block Highlight"}, {"Block Highlight fill", "6", "Block Highlight"},
@@ -1376,6 +1398,72 @@ final class ExtrasPanel {
         y = section("Look", x, y, w);
         y = hudLook("armor", x, y, w);
         return y + 6;
+    }
+
+    // ================================================================ CHAT HOTKEYS
+    private static int chkEdit = -1, chkListen = -1;
+    private static final String[] CHK_MODES = {"Mode: Send", "Mode: Type"};
+
+    private int chatKeysTab(int x, int y, int w) {
+        Config.ChatKeys c = Config.get().chatKeys;
+        Ui.text("Chat Hotkeys", x, y, Ui.text());
+        y += 16;
+        c.on = togD("Enable Chat Hotkeys", "A key sends a message or command, e.g. Z = /rtp (only when no menu or chat is open).", x, y, w, c.on); y += 32;
+
+        // waiting for a key for one row
+        if (chkListen >= 0) {
+            int k = ChatHotkeys.pressedKey(minecraft);
+            if (k == -2) chkListen = -1;
+            else if (k >= 0 && chkListen < c.list.size()) { c.list.get(chkListen).key = k; chkListen = -1; Config.save(); }
+        }
+
+        boolean full = c.list.size() >= ChatHotkeys.MAX;
+        int cbw = Math.min(w - 50, 190);
+        if (Ui.button("+  Create New Chat Hotkey", x, y, cbw, 20, !full) && !full) {
+            c.list.add(new Config.ChatKey());
+            chkEdit = c.list.size() - 1;
+            chkListen = -1;
+        }
+        Ui.text(c.list.size() + "/" + ChatHotkeys.MAX, x + cbw + 8, y + 6, Ui.muted());
+        y += 28;
+
+        int mw = 76, kw = 70, dw = 50, gap = 4;
+        int tw = w - mw - kw - dw - gap * 3;
+        int remove = -1;
+        for (int i = 0; i < c.list.size(); i++) {
+            Config.ChatKey k = c.list.get(i);
+            Ui.rrect(x - 2, y - 2, w + 4, 24, 3, Ui.alpha(Ui.accent(), 25));
+            int m = Math.max(0, Math.min(1, k.mode));
+            if (Ui.button(CHK_MODES[m], x, y, mw, 20, false)) k.mode = 1 - m;
+            boolean listening = chkListen == i;
+            if (Ui.button(listening ? "Press a key..." : ChatHotkeys.keyName(k.key), x + mw + gap, y, kw, 20, listening)) {
+                chkListen = listening ? -1 : i;
+            }
+            int tx = x + mw + kw + gap * 2;
+            if (chkEdit == i) {
+                ctx("chk" + i, "/command or message", tx, y + 2, tw);
+            } else {
+                boolean hv = Ui.hover(tx, y, tw, 20);
+                Ui.rrect(tx, y, tw, 20, 2, hv ? 0xFF1E1E2A : 0xFF14141C);
+                Ui.border(tx, y, tw, 20, 0x33FFFFFF);
+                boolean empty = k.text == null || k.text.isEmpty();
+                Ui.text(Ui.fit(empty ? "Click to type..." : k.text, tw - 10), tx + 5, y + 6, empty ? Ui.muted() : Ui.text());
+                if (hv && Ui.pressed) { Ui.pressed = false; chkEdit = i; }
+            }
+            if (Ui.button("Delete", x + w - dw, y, dw, 20, false)) remove = i;
+            y += 26;
+        }
+        if (remove >= 0) {
+            c.list.remove(remove);
+            chkEdit = -1; chkListen = -1;
+            Config.save();
+        }
+        if (c.list.isEmpty()) { Ui.text("No hotkeys yet - click \"Create New Chat Hotkey\".", x, y + 2, Ui.muted()); y += 18; }
+        y += 6;
+        Ui.text("Mode: Send = sent at once. Mode: Type = the chat opens with the text, you press Enter.", x, y, Ui.muted());
+        y += 12;
+        Ui.text("Click the key field and press a key (Esc = cancel). Click a text field to edit it.", x, y, Ui.muted());
+        return y + 24;
     }
 
     // ================================================================ GLOW ITEMS

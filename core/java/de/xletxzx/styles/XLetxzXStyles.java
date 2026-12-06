@@ -125,6 +125,7 @@ public class XLetxzXStyles implements ClientModInitializer {
         Stats.tick(mc);
         try { Scoreboard.tick(mc); } catch (Throwable ignored) {}
         Particles.tick();
+        try { ChatHotkeys.tick(mc); } catch (Throwable ignored) {}
         PostFx.tick(mc);
         Cpvp.tick(mc);
         Glow.tick(mc);

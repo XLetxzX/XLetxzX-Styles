@@ -189,6 +189,18 @@ public class Config {
     }
     public ArmorHud armorHud = new ArmorHud();
 
+    /** Chat Hotkeys: a key sends a chat message / command (or opens the chat with it). Up to 10. */
+    public static class ChatKey {
+        public int key = -1;        // GLFW key code, -1 = none yet
+        public String text = "";
+        public int mode = 0;        // 0 = send at once, 1 = open the chat with the text (you press Enter)
+    }
+    public static class ChatKeys {
+        public boolean on = false;
+        public List<ChatKey> list = new ArrayList<>();
+    }
+    public ChatKeys chatKeys = new ChatKeys();
+
     /** Custom scoreboard (sidebar). */
     public static class Sb {
         public boolean on = false, numbers = true, bg = true, shadow = true, title = true, customColor = false;
@@ -320,6 +332,7 @@ public class Config {
         public boolean rainbow = false;
         public int offsetMs = 0;          // earlier (-) or later (+) if the lyrics are not in time
         public int speed = 100;           // word speed in percent (higher = words come faster)
+        public int wps = 0;               // words per second: 0 = auto (fits the song), 1 - 10 = fixed
         // font
         public int font = 0;              // number in Ui.FONTS
         public boolean bold, italic, underline, upper;
@@ -620,6 +633,11 @@ public class Config {
         if (dur.items == null) dur.items = new LinkedHashMap<>();
         if (parts == null) parts = new Parts();
         if (armorHud == null) armorHud = new ArmorHud();
+        if (chatKeys == null) chatKeys = new ChatKeys();
+        if (chatKeys.list == null) chatKeys.list = new ArrayList<>();
+        chatKeys.list.removeIf(k -> k == null);
+        for (ChatKey k : chatKeys.list) if (k.text == null) k.text = "";
+        while (chatKeys.list.size() > 10) chatKeys.list.remove(chatKeys.list.size() - 1);
         if (armorHud.show == null || armorHud.show.length != 4) armorHud.show = new boolean[]{true, true, true, true};
         if (armorHud.ownColor == null || armorHud.ownColor.length != 4) armorHud.ownColor = new boolean[4];
         if (armorHud.color == null || armorHud.color.length != 4) armorHud.color = new int[]{0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF};
