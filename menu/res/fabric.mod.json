@@ -1,2 +1,2 @@
-{ "schemaVersion": 1, "id": "xletxzx_styles_menu", "version": "1.0", "environment": "client",
-  "entrypoints": { "client": ["de.xletxzx.visuals.XLetxzXVisuals"] } }
+{ "schemaVersion": 1, "id": "xletxzx_styles_menu", "version": "1.5", "environment": "client",
+  "entrypoints": { "client": ["de.xletxzx.styles.menu.XLetxzXStylesMenu"] } }
