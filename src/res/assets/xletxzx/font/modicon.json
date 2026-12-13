@@ -1,0 +1,4 @@
+{ "providers": [
+  { "type": "bitmap", "file": "xletxzx:font/modicon_tag.png", "ascent": 8, "height": 17, "chars": [""] },
+  { "type": "space", "advances": { "": 1, "\uE002": -1, "\uE003": 2 } }
+] }
