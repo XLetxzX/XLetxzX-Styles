@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
-  "id": "xletxzx_styles",
+  "id": "xletxzx_visuals",
+  "provides": ["xletxzx_styles"],
   "version": "${version}",
   "name": "XLetxzX Visual´s",
   "description": "All-in-one PvP client mod: menu with skin preview, 30 HUD modules, Spotify HUD and lyrics, PvP texture mixer, texture pack manager, tweaks and FPS boost.",
@@ -9,10 +10,10 @@
   "license": "All-Rights-Reserved",
   "icon": "assets/xletxzx/icon.png",
   "environment": "client",
-  "mixins": ["xletxzx_styles.mixins.json"],
+  "mixins": ["xletxzx_visuals.mixins.json"],
   "entrypoints": {
-    "client": ["de.xletxzx.styles.XLetxzXStyles", "de.xletxzx.styles.menu.XLetxzXStylesMenu"],
-    "modmenu": ["de.xletxzx.styles.menu.ModMenuEntry"]
+    "client": ["de.xletxzx.visuals.XLetxzXVisuals", "de.xletxzx.visuals.menu.XLetxzXVisualsMenu"],
+    "modmenu": ["de.xletxzx.visuals.menu.ModMenuEntry"]
   },
   "depends": {
     "minecraft": "${mcRange}",

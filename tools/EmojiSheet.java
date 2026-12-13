@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * Draws the mod's own emojis (all shapes are made here, no pictures from anywhere else) and writes
  *   <res>/assets/xletxzx/textures/emoji/emoji_128.png                 one big sheet; the game makes the exact screen size from it
- *   <java>/de/xletxzx/styles/EmojiNames.java                          the names in the order of the sheet
+ *   <java>/de/xletxzx/visuals/EmojiNames.java                          the names in the order of the sheet
  * Run: java EmojiSheet.java <res folder> <java folder> <preview png>
  * Every emoji is drawn on a 64 x 64 canvas.
  */
@@ -362,10 +362,10 @@ public class EmojiSheet {
         Files.createDirectories(dir);
         BufferedImage big = sheet(128);
         ImageIO.write(big, "png", dir.resolve("emoji_128.png").toFile());
-        StringBuilder b = new StringBuilder("package de.xletxzx.styles;\n\n/** Made by tools/EmojiSheet.java: the emojis in the order of the sheets. */\nfinal class EmojiNames {\n    private EmojiNames() {}\n    static final int COLS = " + COLS + ";\n    static final String[] ALL = {");
+        StringBuilder b = new StringBuilder("package de.xletxzx.visuals;\n\n/** Made by tools/EmojiSheet.java: the emojis in the order of the sheets. */\nfinal class EmojiNames {\n    private EmojiNames() {}\n    static final int COLS = " + COLS + ";\n    static final String[] ALL = {");
         int n = 0;
         for (String k : ALL.keySet()) b.append(n == 0 ? "" : ", ").append(n++ % 12 == 0 ? "\n        " : "").append('"').append(k).append('"');
-        Files.writeString(Path.of(args[1], "de/xletxzx/styles/EmojiNames.java"), b.append("\n    };\n}\n").toString());
+        Files.writeString(Path.of(args[1], "de/xletxzx/visuals/EmojiNames.java"), b.append("\n    };\n}\n").toString());
 
         // preview with names: big, and in the real sizes of GUI scale 1 - 3
         List<String> names = new ArrayList<>(ALL.keySet());

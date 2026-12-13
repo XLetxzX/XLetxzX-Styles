@@ -42,10 +42,10 @@ ScreenEvents\.afterRender\( => ScreenEvents.afterExtract(
 "renderLines\( => "extractLines(
 
 # ---- 26.3 only: keyboard, mouse and window use SDL, own class with the old names (GLFW key codes stay in the config)
-org\.lwjgl\.glfw\.GLFW\b => de.xletxzx.styles.sdl.GLFW
-\b(ev|e|input)\.key\(\) => de.xletxzx.styles.sdl.GLFW.fromSdl($1.key())
-\bev\.button\(\) => de.xletxzx.styles.sdl.GLFW.mouse(ev.button())
-InputConstants\.Type\.KEYSYM\.getOrCreate\((\w+)\) => InputConstants.Type.KEYBOARD.getOrCreate(de.xletxzx.styles.sdl.GLFW.toSdl($1))
+org\.lwjgl\.glfw\.GLFW\b => de.xletxzx.visuals.sdl.GLFW
+\b(ev|e|input)\.key\(\) => de.xletxzx.visuals.sdl.GLFW.fromSdl($1.key())
+\bev\.button\(\) => de.xletxzx.visuals.sdl.GLFW.mouse(ev.button())
+InputConstants\.Type\.KEYSYM\.getOrCreate\((\w+)\) => InputConstants.Type.KEYBOARD.getOrCreate(de.xletxzx.visuals.sdl.GLFW.toSdl($1))
 InputConstants\.Type\.KEYSYM, (GLFW\.\w+) => InputConstants.Type.KEYBOARD, GLFW.toSdl($1)
 \bKeyMappingHelper\.getBoundKeyOf\(openKey\)\.getValue\(\) => GLFW.fromSdl(KeyMappingHelper.getBoundKeyOf(openKey).getValue())
 # the graphics classes moved into an own library

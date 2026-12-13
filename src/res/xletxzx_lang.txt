@@ -70,6 +70,8 @@ Search|Suchen|Buscar|Szukaj|Rechercher|Cerca|Поиск
 Zoom|Zoom|Zoom|Zoom|Zoom|Zoom|Зум
 Zoom (hold key)|Zoom (Taste halten)|Zoom (mantener tecla)|Zoom (przytrzymaj klawisz)|Zoom (maintenir la touche)|Zoom (tieni premuto il tasto)|Зум (удерживать клавишу)
 Zoom FOV|Zoom-Sichtfeld|FOV del zoom|FOV zoomu|FOV du zoom|FOV dello zoom|Угол зума
+Zoom duration|Zoom-Dauer|Duración del zoom|Czas zoomu|Durée du zoom|Durata dello zoom|Длительность зума
+at once|sofort|al instante|od razu|immédiat|subito|сразу
 Zoom key|Zoom-Taste|Tecla de zoom|Klawisz zoomu|Touche de zoom|Tasto zoom|Клавиша зума
 Kill animation|Kill-Animation|Animación de kill|Animacja zabójstwa|Animation de kill|Animazione kill|Анимация убийства
 Press a key...|Taste drücken...|Pulsa una tecla...|Naciśnij klawisz...|Appuyez sur une touche...|Premi un tasto...|Нажмите клавишу...

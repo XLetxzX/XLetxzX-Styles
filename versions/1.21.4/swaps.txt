@@ -31,7 +31,7 @@ new net\.minecraft\.client\.gui\.screens\.ChatScreen\((\w+), false\) => new net.
 # player model package (1.21.9 moved it)
 net\.minecraft\.client\.model\.player\.PlayerModel\b => net.minecraft.client.model.PlayerModel
 # ---- 1.21.4: GUI still with a PoseStack and RenderType functions (1.21.6 brought 2D matrices and pipelines)
-\b(Ui\.g|ctx|g|gg)\.pose\(\) => de.xletxzx.styles.GuiPose.of($1)
+\b(Ui\.g|ctx|g|gg)\.pose\(\) => de.xletxzx.visuals.GuiPose.of($1)
 import net\.minecraft\.client\.renderer\.RenderPipelines; => 
 \bnet\.minecraft\.client\.renderer\.RenderPipelines\.GUI_TEXTURED\b => net.minecraft.client.renderer.RenderType::guiTextured
 \bRenderPipelines\.GUI_TEXTURED\b => net.minecraft.client.renderer.RenderType::guiTextured

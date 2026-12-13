@@ -1,0 +1,4 @@
+{"targets": {"swap": {}}, "passes": [
+  {"vertex_shader": "xletxzx_visuals:post/hand_quad", "fragment_shader": "xletxzx_visuals:post/hand_glow_h", "inputs": [{"sampler_name": "In", "target": "minecraft:main"}], "output": "swap"},
+  {"vertex_shader": "xletxzx_visuals:post/hand_quad", "fragment_shader": "xletxzx_visuals:post/hand_glow_v", "inputs": [{"sampler_name": "In", "target": "swap"}], "output": "minecraft:main"}
+]}
