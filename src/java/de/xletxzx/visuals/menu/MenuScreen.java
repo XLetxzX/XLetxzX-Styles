@@ -4017,6 +4017,8 @@ public class MenuScreen extends Screen {
             String[] log = {
                 "v" + VERSION + " - XLetxzX Visual´s",
                 "* Version 1.5",
+                "! Title screen: Singleplayer and Multiplayer are right there under each other now, without the Play button",
+                "+ Extras > Zoom: own page - zoom amount, time and movement for in and out, mouse wheel, slower mouse, less bobbing, cinematic camera, spyglass picture and sound, second zoom with its own key",
                 "+ Extras > Features > Zoom: \"Zoom duration\" - choose how slowly it zooms in and out (at once up to 3 seconds), smooth in every frame",
                 "! The old name of the mod is gone everywhere now, also inside: only XLetxzX Visual´s - all your settings are kept",
                 "! Updates: after an update only the new XLetxzX-Visuals file is left in your mods folder - old files of the mod are deleted by themselves, and the newest one is always loaded",

@@ -1,7 +1,7 @@
 # XLetxzX Visual´s 1.5 (Fabric)
 
 For Minecraft 26.3, 26.2, 1.21.11, 1.21.8 and 1.21.4. Needs Fabric API.
-Download: take ONE file `XLetxzX-Visuals-1.5-(your Minecraft version).jar` from the [newest release](https://github.com/XLetxzX/XLetxzX-Styles/releases/latest) and put it into your mods folder.
+Download: take ONE file `XLetxzX-Visuals-1.5-(your Minecraft version).jar` from the [newest release](https://github.com/XLetxzX/XLetxzX-Visuals/releases/latest) and put it into your mods folder.
 Menu key: Right Shift, zoom: C (change both under Options > Controls > Key Binds > XLetxzX Visual´s).
 
 ## Source code

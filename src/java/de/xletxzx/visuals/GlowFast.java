@@ -61,7 +61,7 @@ final class GlowFast {
         w = t.width; h = t.height;
         for (int s = 0; s < 2; s++) { BOX[s * 4] = BOX[s * 4 + 1] = Float.MAX_VALUE; BOX[s * 4 + 2] = BOX[s * 4 + 3] = -Float.MAX_VALUE; }
         // the projection of the hands: field of view 70, like Minecraft uses for them (small differences: the boxes have room)
-        M.setPerspective((float) Math.toRadians(70.0), w / (float) Math.max(1, h), 0.05f, 100f).mul(RenderSystem.getModelViewMatrix());
+        M.setPerspective((float) Math.toRadians(70.0 * Zoom.handFactor()), w / (float) Math.max(1, h), 0.05f, 100f).mul(RenderSystem.getModelViewMatrix());
     }
 
     /** The corners of one batch of item shapes. */

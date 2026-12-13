@@ -64,6 +64,7 @@ final class Previews {
                 case ExtrasPanel.AURA -> aura(x, y, w);
                 case ExtrasPanel.TITLE -> title(x, y, w);
                 case ExtrasPanel.CLEANF3 -> f3(x, y, w);
+                case ExtrasPanel.ZOOM -> zoom(x, y, w);
                 default -> { }
             }
         } catch (Throwable ignored) {}
@@ -115,7 +116,7 @@ final class Previews {
             || tab == ExtrasPanel.SCHAT || tab == ExtrasPanel.WAYPOINTS || tab == ExtrasPanel.ARMORT || tab == ExtrasPanel.CHATK
             || tab == ExtrasPanel.CPVP || tab == ExtrasPanel.SOUNDS || tab == ExtrasPanel.SKY || tab == ExtrasPanel.DURA
             || tab == ExtrasPanel.PARTS || tab == ExtrasPanel.SHADE || tab == ExtrasPanel.FULLB || tab == ExtrasPanel.SFIX
-            || tab == ExtrasPanel.AURA || tab == ExtrasPanel.TITLE || tab == ExtrasPanel.CLEANF3;
+            || tab == ExtrasPanel.AURA || tab == ExtrasPanel.TITLE || tab == ExtrasPanel.CLEANF3 || tab == ExtrasPanel.ZOOM;
     }
 
     // ---------------------------------------------------------------- helpers
@@ -214,16 +215,27 @@ final class Previews {
         int tx = sx + sw / 2, gy = sy + sh * 2 / 3;
         Ui.fill(tx - 1, gy - 8, 2, 8, 0xFF5A3A22);
         Ui.fill(tx - 5, gy - 16, 10, 9, 0xFF2F7A2A);
-        if (f.zoom) {   // the zoom circle shows it bigger
-            int r = 20, zx = sx + sw / 2, zy = sy + sh / 2;
-            float z = 70f / Math.max(30, f.zoomFov);
-            for (int dy = -r; dy <= r; dy++) { int dx = (int) Math.sqrt(r * r - dy * dy); Ui.fill(zx - dx, zy + dy, dx * 2, 1, 0x30FFFFFF); }
-            int big = (int) (10 * z * 1.6);
-            Ui.fill(zx - 2, zy + 4, 4, (int) (9 * z), 0xFF5A3A22);
-            Ui.fill(zx - big / 2, zy - big / 2, big, big, 0xFF2F7A2A);
-            tag("Zoom x" + String.format("%.1f", z * 1.0f), sx + 4, sy + sh - 15, 0xFFFFFFFF);
-        } else tag("Zoom off", sx + 4, sy + sh - 15, 0xFFAAAAAA);
         tag(f.noBob ? "No bobbing" : "Bobbing", sx + sw - 70, sy + 3, f.noBob ? 0xFF3DDC84 : 0xFFAAAAAA);
+    }
+
+    private static final Zoom.Glide ZOOM = new Zoom.Glide();
+
+    /** Zooms in and out by itself with your times and movements. */
+    private static void zoom(int x, int y, int w) {
+        Config.Zm c = Config.get().zm;
+        int sw = Math.min(w - 12, 220), sx = x + (w - sw) / 2, sy = y + 14, sh = H - 20;
+        long now = System.nanoTime(), in = c.inTime * 100L + 900, all = in + c.outTime * 100L + 900;
+        float t = ZOOM.get(now / 1_000_000L % all < in, now, c.inTime, c.outTime, c.inEase, c.outEase);
+        float z = 1f + (Math.min(6f, c.amount / 10f) - 1f) * t;
+        Ui.g.enableScissor(sx, sy, sx + sw, sy + sh);
+        Ui.g.fillGradient(sx, sy, sx + sw, sy + sh, 0xFF6FA8F5, 0xFFB9D9FF);
+        int mx = sx + sw / 2, my = sy + sh / 2;
+        int ground = my + Math.round(8 * z);
+        Ui.fill(sx, ground, sw, Math.max(0, sy + sh - ground), 0xFF5E9E3A);
+        Ui.fill(mx - Math.round(z), my, Math.max(2, Math.round(2 * z)), Math.round(8 * z), 0xFF5A3A22);
+        Ui.fill(mx - Math.round(5 * z), my - Math.round(8 * z), Math.round(10 * z), Math.round(9 * z), 0xFF2F7A2A);
+        Ui.g.disableScissor();
+        tag(c.on ? String.format(java.util.Locale.ROOT, "%.1fx", 1f + (c.amount / 10f - 1f) * t) : "Zoom off", sx + 4, sy + sh - 15, c.on ? 0xFFFFFFFF : 0xFFAAAAAA);
     }
 
     private static void tweaks(int x, int y, int w) {

@@ -14,7 +14,8 @@ final class SearchIndex {
     private static void o(int page, String... names) { OPTIONS.put(page, names); }
 
     static {
-        o(FEATURES, "No view bobbing", "No sprint FOV effect", "Slide buttons everywhere", "Your head in inventory and pause menu", "Zoom (hold key)", "Zoom FOV", "Zoom duration");
+        o(FEATURES, "No view bobbing", "No sprint FOV effect", "Slide buttons everywhere", "Your head in inventory and pause menu");
+        o(ZOOM, "Zoom", "Press once instead of holding", "Zoom amount", "Zoom in time", "Zoom out time", "Zoom in movement", "Zoom out movement", "Zoom the hand too", "Zoom with the mouse wheel", "Most steps", "Zoom per step", "Smooth wheel", "Remember the steps", "Slower mouse", "Less view bobbing", "Cinematic camera", "Zoom and spyglass", "Spyglass picture", "Spyglass sound", "Second zoom amount", "Second zoom in time", "Second zoom out time", "Hide the HUD");
         o(POP, "Pop counter", "Size", "Also my own pops", "Higher / lower", "Jump on a new pop", "Second colour from", "Third colour from", "Totems above the hotbar", "Totem size", "Left / right", "Up / down");
         o(SOUNDS, "Custom sounds", "Volume", "Pitch", "Also other players' hits");
         o(EFFECTS, "Effect enabled", "Second colour", "Any death", "Mob kills", "Only players", "Lowest fall height", "My own pops", "Only this close to me", "Volume", "Pitch", "Sound range", "Own mace sound", "Without Minecraft's mace sound", "Own totem pop sound");

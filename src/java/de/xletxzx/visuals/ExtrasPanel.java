@@ -15,7 +15,7 @@ import java.util.Set;
 
 /** EXTRAS content of the XLetxzX menu (drawn inside the menu window). */
 final class ExtrasPanel {
-    static final int HUD = 1, FEATURES = 2, TWEAKS = 3, PERF = 4, PACKLIST = 5, BLOCK = 6, FONTS = 7, CROSS = 8, HIT = 9, NICK = 10, ITEMHL = 11, SCORE = 12, SHIELD = 13, PHYS = 14, BLUR = 15, SATU = 16, CPVP = 17, OPAC = 18, VIEWMODEL = 19, SPOTIFY = 20, KILL = 21, POP = 22, SKY = 23, HAND = 24, CHAMS = 25, SFIX = 26, SHADE = 27, FULLB = 28, NAMES = 29, DURA = 30, PARTS = 31, ARMORT = 32, GLOWT = 33, CHATK = 34, COS = 35, AURA = 36, TITLE = 37, EFFECTS = 38, SOUNDS = 39, WAYPOINTS = 40, LOOT = 41, DISC = 42, SCHAT = 43, NEA = 44, DROPS = 45, CLEANF3 = 46, DROPT = 47, GLOWH = 48, INVSEE = 49;
+    static final int HUD = 1, FEATURES = 2, TWEAKS = 3, PERF = 4, PACKLIST = 5, BLOCK = 6, FONTS = 7, CROSS = 8, HIT = 9, NICK = 10, ITEMHL = 11, SCORE = 12, SHIELD = 13, PHYS = 14, BLUR = 15, SATU = 16, CPVP = 17, OPAC = 18, VIEWMODEL = 19, SPOTIFY = 20, KILL = 21, POP = 22, SKY = 23, HAND = 24, CHAMS = 25, SFIX = 26, SHADE = 27, FULLB = 28, NAMES = 29, DURA = 30, PARTS = 31, ARMORT = 32, GLOWT = 33, CHATK = 34, COS = 35, AURA = 36, TITLE = 37, EFFECTS = 38, SOUNDS = 39, WAYPOINTS = 40, LOOT = 41, DISC = 42, SCHAT = 43, NEA = 44, DROPS = 45, CLEANF3 = 46, DROPT = 47, GLOWH = 48, INVSEE = 49, ZOOM = 50;
     /** The order of the cards. */
     static final int[] SIDE_TABS = {
         HUD, ARMORT, WAYPOINTS, SPOTIFY, DURA, SCORE,                                   // HUD & Info
@@ -23,10 +23,10 @@ final class ExtrasPanel {
         BLOCK, SKY, DROPS, PHYS, PARTS, SHADE, FULLB, BLUR, SATU, FONTS,                // Look & World
         COS, AURA, NEA, NICK, NAMES, EFFECTS, SOUNDS,                                   // Player & Style
         CHATK, SCHAT, DISC, INVSEE,                                                             // Chat & Server
-        FEATURES, TWEAKS, DROPT, CLEANF3};                                                            // Game
-    static final String[] TABS = {"", "HUD Modules", "Features", "Tweaks", "Performance", "Pack list", "Block Highlight", "Fonts", "Crosshair", "Hit Color", "Nick", "Item Highlighter", "Scoreboard", "Shield Status", "Item Physics", "Motion Blur", "Colour Saturation", "CPvP", "Opacity Editor", "View Model", "Spotify HUD + Lyrics", "Kill Animation", "Pop Counter", "Skys", "Small Handheld Items", "Pop Chams", "Shield Fixes", "Simply No Shading", "Fullbright", "Names", "Durability Guard", "Particles", "Armor HUD", "Glow Items", "Chat Hotkeys", "Cosmetics", "Aura", "Title Screen", "Effects", "Sounds", "Waypoints", "Fancy Loot", "Disconnect Cooldown", "Second Chat", "Not Enough Animations", "Item drops", "Clean F3", "Drop Tweaks", "Glow Hands", "Invsee Counter"};
-    static final String[] GLYPH = {"","#grid","#star","#sliders","#rocket","#folder","#frame","#font","#crosshair","#impact","#cool","#marker","#board","#shield","#box","#wind","#palette","#swords","#eye","#camera","#note","#skull","#minus","#cloud","#hand","#ghost","#shieldcheck","#moon","#bulb","#tag","#hammer","#sparkles","#armor","#gem","#keycap","#crown","#comet","#monitor","#bomb","#speaker","#pin","#gift","#door","#chat","#dance","#drop","#code","#lock","#atom","#folder"};
-    private static final int[] GCOL = {0, 0xFF3D8BFF, 0xFFFFB02E, 0xFFFF5C5C, 0xFFFF8A3D, 0xFFB07CFF, 0xFF3DD5FF, 0xFFFF4FA3, 0xFF3DDC84, 0xFFFF5C5C, 0xFFFFB02E, 0xFF3DD5FF, 0xFFB07CFF, 0xFF3D8BFF, 0xFFFFB02E, 0xFF3DD5FF, 0xFFFF4FA3, 0xFFFF5C5C, 0xFFB07CFF, 0xFF3DDC84, 0xFF1DB954, 0xFFFF4040, 0xFFFFB02E, 0xFF3DD5FF, 0xFF3DDC84, 0xFFB07CFF, 0xFF3D8BFF, 0xFF9A9CB8, 0xFFFFC83D, 0xFF3DD5FF, 0xFFFF8A3D, 0xFFFFB02E, 0xFF3DD5FF, 0xFF3DDC84, 0xFFFFB02E, 0xFFFF4FA3, 0xFFB07CFF, 0xFFFFC84A, 0xFFB48CFF, 0xFF3DD5FF, 0xFFFF5C5C, 0xFF3DD5FF, 0xFFFF5C5C, 0xFF3DDC84, 0xFFFFB02E, 0xFFB07CFF, 0xFF7DD3FC, 0xFFFFC83D, 0xFFB07CFF, 0xFF3DDC84};
+        ZOOM, FEATURES, TWEAKS, DROPT, CLEANF3};                                                            // Game
+    static final String[] TABS = {"", "HUD Modules", "Features", "Tweaks", "Performance", "Pack list", "Block Highlight", "Fonts", "Crosshair", "Hit Color", "Nick", "Item Highlighter", "Scoreboard", "Shield Status", "Item Physics", "Motion Blur", "Colour Saturation", "CPvP", "Opacity Editor", "View Model", "Spotify HUD + Lyrics", "Kill Animation", "Pop Counter", "Skys", "Small Handheld Items", "Pop Chams", "Shield Fixes", "Simply No Shading", "Fullbright", "Names", "Durability Guard", "Particles", "Armor HUD", "Glow Items", "Chat Hotkeys", "Cosmetics", "Aura", "Title Screen", "Effects", "Sounds", "Waypoints", "Fancy Loot", "Disconnect Cooldown", "Second Chat", "Not Enough Animations", "Item drops", "Clean F3", "Drop Tweaks", "Glow Hands", "Invsee Counter", "Zoom"};
+    static final String[] GLYPH = {"","#grid","#star","#sliders","#rocket","#folder","#frame","#font","#crosshair","#impact","#cool","#marker","#board","#shield","#box","#wind","#palette","#swords","#eye","#camera","#note","#skull","#minus","#cloud","#hand","#ghost","#shieldcheck","#moon","#bulb","#tag","#hammer","#sparkles","#armor","#gem","#keycap","#crown","#comet","#monitor","#bomb","#speaker","#pin","#gift","#door","#chat","#dance","#drop","#code","#lock","#atom","#folder","#camera"};
+    private static final int[] GCOL = {0, 0xFF3D8BFF, 0xFFFFB02E, 0xFFFF5C5C, 0xFFFF8A3D, 0xFFB07CFF, 0xFF3DD5FF, 0xFFFF4FA3, 0xFF3DDC84, 0xFFFF5C5C, 0xFFFFB02E, 0xFF3DD5FF, 0xFFB07CFF, 0xFF3D8BFF, 0xFFFFB02E, 0xFF3DD5FF, 0xFFFF4FA3, 0xFFFF5C5C, 0xFFB07CFF, 0xFF3DDC84, 0xFF1DB954, 0xFFFF4040, 0xFFFFB02E, 0xFF3DD5FF, 0xFF3DDC84, 0xFFB07CFF, 0xFF3D8BFF, 0xFF9A9CB8, 0xFFFFC83D, 0xFF3DD5FF, 0xFFFF8A3D, 0xFFFFB02E, 0xFF3DD5FF, 0xFF3DDC84, 0xFFFFB02E, 0xFFFF4FA3, 0xFFB07CFF, 0xFFFFC84A, 0xFFB48CFF, 0xFF3DD5FF, 0xFFFF5C5C, 0xFF3DD5FF, 0xFFFF5C5C, 0xFF3DDC84, 0xFFFFB02E, 0xFFB07CFF, 0xFF7DD3FC, 0xFFFFC83D, 0xFFB07CFF, 0xFF3DDC84, 0xFF3D8BFF};
     private static final String[] MODES = {"Text", "Border", "Background"};
 
     static int tab = HUD;
@@ -128,6 +128,7 @@ final class ExtrasPanel {
                 case SCHAT: end = schatTab(cx, py, cw); break;
                 case DROPT: end = dropTweaksTab(cx, py, cw); break;
                 case INVSEE: end = invseeTab(cx, py, cw); break;
+                case ZOOM: end = zoomTab(cx, py, cw); break;
                 case GLOWH: end = glowHandsTab(cx, py, cw); break;
                 case BLUR: end = blurTab(cx, py, cw); break;
                 case SATU: end = satTab(cx, py, cw); break;
@@ -185,7 +186,7 @@ final class ExtrasPanel {
      * Config.seenNew). For a page that gets something new later, give it a NEW tag (e.g. "nea2") and it shows again.
      */
     static final java.util.Map<Integer, String> NEW_TAG = newTags(
-        AURA, "ego1", FEATURES, "zoom1", DROPT, "new1", GLOWH, "items1", INVSEE, "new1", EFFECTS, "snd1", POP, "set1", CROSS, "set1", ITEMHL, "set1", PHYS, "set1");
+        AURA, "ego1", ZOOM, "new1", DROPT, "new1", GLOWH, "items1", INVSEE, "new1", EFFECTS, "snd1", POP, "set1", CROSS, "set1", ITEMHL, "set1", PHYS, "set1");
 
     private static java.util.Map<Integer, String> newTags(Object... kv) {
         java.util.Map<Integer, String> m = new java.util.HashMap<>();
@@ -410,7 +411,7 @@ final class ExtrasPanel {
 
     /** Text on the right of a page in the list: on / off or how many are on. */
     private String count(int i, int hudOn) {
-        return i == HUD ? hudOn + "/" + listedHud()
+        return i == ZOOM ? (Config.get().zm.on ? "on" : "off") : i == HUD ? hudOn + "/" + listedHud()
                 : i == FEATURES ? featuresOn() + "/2" : i == KILL ? (Config.get().kill.on ? "on" : "off") : i == SOUNDS ? (Sounds.cfg().on ? (Sounds.cfg().hit.values().stream().filter(v -> v != null && !v.isEmpty()).count() + Sounds.cfg().ev.values().stream().filter(v -> v != null && !v.isEmpty()).count()) + " set" : "off") : i == EFFECTS ? ((Config.get().kill.on ? 1 : 0) + (KillFx.fx().mace.on ? 1 : 0) + (KillFx.fx().pop.on ? 1 : 0)) + "/3" : i == POP ? (Config.get().cpvp.popCounter ? "on" : "off") : i == SKY ? String.valueOf(Skys.found.size()) : i == SPOTIFY ? ((Config.get().hud.get("spotify").on ? 1 : 0) + (Config.get().hud.get("lyrics").on ? 1 : 0)) + "/2" : i == TWEAKS ? tweaksOn() + "/5" : i == BLOCK ? blockOn() + "/4" : i == CROSS ? (Config.get().cross.on ? "on" : "off") : i == HIT ? (Config.get().hit.on ? "on" : "off") : i == NICK ? (Config.get().nick.on ? "on" : "off") : i == NAMES ? (Config.get().names.own ? "on" : "off") : i == SCORE ? (Config.get().sb.replace ? "on" : "off") : i == DURA ? (Config.get().dur.on ? "on" : "off") : i == ARMORT ? (Config.get().hud.get("armor").on ? "on" : "off") : i == CHATK ? Config.get().chatKeys.list.size() + "/10" : i == WAYPOINTS ? (Waypoints.cfg().on ? String.valueOf(Waypoints.cfg().list.size()) : "off") : i == COS ? cosOn() : i == AURA ? (Config.get().trail.on ? "on" : "off") : i == TITLE ? (Config.get().cleanTitle ? "on" : "off") :i == GLOWT ? (Config.get().hud.get("glow").on ? "on" : "off") :i == PARTS ? String.valueOf(partsOff()) :i == ITEMHL ? (Config.get().ihl.on ? "on" : "off") : i == SHIELD ? (Config.get().shield.on ? "on" : "off") : i == PHYS ? (Config.get().phys.on ? "on" : "off") : i == LOOT ? (Config.get().loot.on ? "on" : "off") : i == DISC ? (Config.get().dc.on ? "on" : "off") : i == NEA ? (Config.get().nea.on ? "on" : "off") : i == GLOWH ? (Config.get().glowH.on ? "on" : "off") : i == INVSEE ? (Config.get().invsee.on ? String.valueOf(Config.get().invsee.items.size()) : "off") : i == DROPT ? (Config.get().dropT.on ? String.valueOf(Config.get().dropT.items.size()) : "off") : i == CLEANF3 ? (Config.get().f3.on ? "on" : "off") : i == DROPS ? ((Config.get().hud.get("glow").on ? 1 : 0) + (Config.get().loot.on ? 1 : 0)) + "/2" : i == SCHAT ? (Config.get().schat.on ? String.valueOf(Config.get().schat.wins.size()) : "off") : i == BLUR ? (Config.get().post.blurOn ? "on" : "off") : i == SATU ? (Config.get().post.satOn ? "on" : "off") : i == CPVP ? cpvpOn() + "/7" : i == CHAMS ? (Config.get().cpvp.popChams ? "on" : "off") : i == SFIX ? (Config.get().shieldFix.on ? "on" : "off") : i == SHADE ? (Config.get().light.noShade ? "on" : "off") : i == FULLB ? (Config.get().light.fullbright ? "on" : "off") : i == HAND ? handOn() + "/6" : i == OPAC ? (Config.get().opac.any() ? "on" : "off") : i == VIEWMODEL ? (Config.get().vm.on ? "on" : "off") : "";
     }
 
@@ -470,7 +471,7 @@ private void mark(String label, int x, int y, int w, int h) {
 
 private int featuresOn() {
         Config.Fx f = Config.get().fx;
-        return (f.zoom ? 1 : 0) + (f.noBob ? 1 : 0);
+        return (f.noSprintFov ? 1 : 0) + (f.noBob ? 1 : 0);
     }
 
     private int blockOn() {
@@ -556,8 +557,8 @@ private int featuresOn() {
      * Options > Controls > Key Binds (category "XLetxzX Visual´s").
      */
     private void keyButton(int which, int x, int y, int w) {
-        String name = Bridge.zoomKeyName;
-        if (name == null || name.isEmpty()) name = keyName(Config.get().fx.zoomKey);
+        String name = which == 2 ? Bridge.zoom2KeyName : Bridge.zoomKeyName;
+        if (name == null || name.isEmpty()) name = which == 2 ? "?" : keyName(Config.get().fx.zoomKey);
         if (Ui.button(name + "  - change", x, y, w, 16, false)) {
             Minecraft mc = Minecraft.getInstance();
             net.minecraft.client.gui.screens.Screen back = de.xletxzx.visuals.V.screen(mc);
@@ -894,18 +895,56 @@ private int featuresOn() {
         c.slideButtons = togD("Slide buttons everywhere", "Every button slides when the mouse goes over it. Off = nothing slides (start screen always stays).", x, y, w, c.slideButtons); y += 30;
         c.invIcon = togD("Your head in inventory and pause menu", "Left of the inventory, creative inventory and the first pause button - one click opens the mod.", x, y, w, c.invIcon); y += 34;
 
-        y = section("Zoom", x, y, w);
-        f.zoom = tog("Zoom (hold key)", x, y, w, f.zoom);
-        y += 20;
-        rowLabel("Zoom key", x, y);
-        keyButton(1, x + w - 110, y, 110);
-        y += 24;
-        f.zoomFov = sl("zfov", "Zoom FOV", String.valueOf(f.zoomFov), x, y, w, f.zoomFov, 30, 80);
-        y += 30;
-        f.zoomTime = sl("ztime", "Zoom duration", f.zoomTime <= 0 ? Tr.t("at once") : String.format(java.util.Locale.ROOT, "%.1f s", f.zoomTime / 10f), x, y, w, f.zoomTime, 0, 30);
-        y += 30;
-
         return y;
+    }
+
+    // ================================================================ ZOOM
+    private static String tenths(int v, String unit) { return String.format(java.util.Locale.ROOT, "%.1f", v / 10f) + unit; }
+    private static String secs(int v) { return v <= 0 ? Tr.t("at once") : tenths(v, " s"); }
+
+    private int zoomTab(int x, int y, int w) {
+        Config.Zm c = Config.get().zm;
+        y = header("#camera", "Zoom", "Hold the key and look closer - the mouse wheel zooms further in and out", x, y, w);
+        c.on = tog("Zoom", x, y, w, c.on); y += 22;
+        rowLabel("Zoom key", x, y); keyButton(1, x + w - 110, y, 110); y += 22;
+        c.toggle = togD("Press once instead of holding", "One press zooms in, the next one zooms out.", x, y, w, c.toggle); y += 32;
+
+        y = section("Zoom", x, y, w);
+        c.amount = sl("zma", "Zoom amount", tenths(c.amount, "x"), x, y, w, c.amount, 11, 200); y += 28;
+        c.inTime = sl("zmi", "Zoom in time", secs(c.inTime), x, y, w, c.inTime, 0, 50); y += 28;
+        c.outTime = sl("zmo", "Zoom out time", secs(c.outTime), x, y, w, c.outTime, 0, 50); y += 28;
+        c.inEase = cycle("Zoom in movement", Zoom.EASE, c.inEase, x, y, w); y += 28;
+        c.outEase = cycle("Zoom out movement", Zoom.EASE, c.outEase, x, y, w); y += 28;
+        c.hand = togD("Zoom the hand too", "Off = your hand keeps its size.", x, y, w, c.hand); y += 32;
+
+        y = section("Mouse wheel", x, y, w);
+        c.scroll = togD("Zoom with the mouse wheel", "While you zoom - the hotbar does not move then.", x, y, w, c.scroll); y += 30;
+        if (c.scroll) {
+            c.steps = sl("zms", "Most steps", String.valueOf(c.steps), x, y, w, c.steps, 1, 30); y += 28;
+            c.perStep = sl("zmp", "Zoom per step", tenths(c.perStep, "x"), x, y, w, c.perStep, 11, 30); y += 28;
+            c.smooth = sl("zmw", "Smooth wheel", c.smooth + " %", x, y, w, c.smooth, 0, 100); y += 28;
+            c.remember = togD("Remember the steps", "The next zoom starts where the last one ended.", x, y, w, c.remember); y += 32;
+        }
+
+        y = section("Mouse and camera", x, y, w);
+        c.sens = sl("zmm", "Slower mouse", c.sens + " %", x, y, w, c.sens, 0, 100); y += 28;
+        c.lessBob = togD("Less view bobbing", "The more you zoom, the less the picture shakes while walking.", x, y, w, c.lessBob); y += 30;
+        c.cinematic = togD("Cinematic camera", "The camera glides softly while you zoom.", x, y, w, c.cinematic); y += 32;
+
+        y = section("Spyglass", x, y, w);
+        c.spy = cycle("Zoom and spyglass", new String[]{"Combine", "Override", "Only while holding one", "Only while carrying one"}, c.spy, x, y, w); y += 28;
+        c.overlay = cycle("Spyglass picture", new String[]{"Holding", "Carrying", "Always", "Never"}, c.overlay, x, y, w); y += 28;
+        c.sound = cycle("Spyglass sound", new String[]{"With the picture", "Always", "Never"}, c.sound, x, y, w); y += 32;
+
+        y = section("Second zoom", x, y, w);
+        rowLabel("Second zoom key", x, y); keyButton(2, x + w - 110, y, 110); y += 24;
+        c.amount2 = sl("zm2a", "Second zoom amount", tenths(c.amount2, "x"), x, y, w, c.amount2, 11, 200); y += 28;
+        c.inTime2 = sl("zm2i", "Second zoom in time", secs(c.inTime2), x, y, w, c.inTime2, 0, 300); y += 28;
+        c.outTime2 = sl("zm2o", "Second zoom out time", secs(c.outTime2), x, y, w, c.outTime2, 0, 300); y += 28;
+        c.hideHud = togD("Hide the HUD", "While the second zoom is on - for pictures and videos.", x, y, w, c.hideHud); y += 34;
+
+        if (Ui.button("Reset Zoom", x, y, w, 16, false)) { Config.Zm n = new Config.Zm(); n.on = c.on; n.moved = true; Config.get().zm = n; toast("Zoom reset."); }
+        return y + 28;
     }
 
     /** "Copy code": the settings of the open page go to the clipboard (paste them on the Presets page). */
@@ -1718,7 +1757,7 @@ private int featuresOn() {
 
     // ================================================================ SEARCH
     static final String[][] ITEMS = {
-        {"Zoom", "2", "Features"}, {"Kill animation", "21", "Kill Animation"}, {"Shockwave", "38", "Effects"}, {"Effect saturation", "38", "Effects"}, {"Effect glow", "38", "Effects"}, {"Effect colour", "38", "Effects"}, {"Kill sound", "21", "Kill Animation"}, {"Spotify", "20", "Spotify HUD + Lyrics"}, {"Lyrics", "20", "Spotify HUD + Lyrics"},
+        {"Zoom", "50", "Zoom"}, {"Kill animation", "21", "Kill Animation"}, {"Shockwave", "38", "Effects"}, {"Effect saturation", "38", "Effects"}, {"Effect glow", "38", "Effects"}, {"Effect colour", "38", "Effects"}, {"Kill sound", "21", "Kill Animation"}, {"Spotify", "20", "Spotify HUD + Lyrics"}, {"Lyrics", "20", "Spotify HUD + Lyrics"},
         {"Opacity Editor", "18", "Extras"}, {"View Model", "19", "Extras"}, {"Hand position", "19", "View Model"}, {"Low Fire", "3", "Tweaks"}, {"Low Shield", "3", "Tweaks"}, {"Low Totem", "3", "Tweaks"}, {"Low Totem Pop", "17", "CPvP"}, {"Totem Pop Chams", "17", "CPvP"}, {"Pop Counter", "22", "Pop Counter"}, {"Shield Fixes", "26", "Shield Fixes"}, {"Simply No Shading", "27", "Simply No Shading"}, {"No shading", "27", "Simply No Shading"}, {"Fullbright", "28", "Fullbright"}, {"Brightness", "28", "Fullbright"}, {"Stuck shield", "26", "Shield Fixes"},
         {"No Pumpkin overlay", "3", "Tweaks"}, {"No fire in Ego", "3", "Tweaks"}, {"No fire", "17", "CPvP"}, {"Fire", "17", "CPvP"}, {"No Vignette", "3", "Tweaks"}, {"Hide my armor", "3", "Tweaks"},
         {"Render distance", "4", "Performance"}, {"Simulation distance", "4", "Performance"}, {"VSync", "4", "Performance"}, {"Unlimited FPS", "4", "Performance"},

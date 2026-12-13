@@ -149,6 +149,7 @@ public class XLetxzXVisuals implements ClientModInitializer {
 
     /** Everything the mod draws on the HUD (every frame). */
     private static void hud(net.minecraft.client.gui.GuiGraphics g) {
+        try { Zoom.drawOverlay(g); } catch (Throwable ignored) {}
         Tone.begin(ExtrasPanel.WAYPOINTS);
         try { Waypoints.renderHud(g); } catch (Throwable ignored) {}
         Tone.reset();
@@ -273,7 +274,7 @@ public class XLetxzXVisuals implements ClientModInitializer {
     // ---------------------------------------------------------------- zoom
     private static void zoom(Minecraft mc, long w, Config c) {
         // the key itself is a normal Minecraft key binding (Controls > Key Binds > XLetxzX Visual´s)
-        Zoom.on = c.fx.zoom && de.xletxzx.visuals.V.screen(mc) == null && Bridge.zoomDown;
+        Zoom.tick(mc);
     }
 
     // ---------------------------------------------------------------- fullbright

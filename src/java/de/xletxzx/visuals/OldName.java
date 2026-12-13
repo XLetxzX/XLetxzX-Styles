@@ -12,7 +12,7 @@ public final class OldName {
     static final String ID = "xletxzx_styles";
     static final String JAR = "XLetxzX-Styles-";
     static final String PACK = "XLetxzX Styles", TWEAKS_PACK = "XLetxzX_Styles_Tweaks";
-    /** Address of the releases: GitHub still has the old name, builds that are already out there only accept this one. */
+    /** Address of the releases before the repository was renamed (13.12.2026). */
     static final String REPO = "XLetxzX/XLetxzX-Styles";
 
     private OldName() {}

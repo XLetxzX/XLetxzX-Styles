@@ -64,7 +64,6 @@ public class Config {
         public boolean zoom = false;
         public int zoomKey = 67;     // GLFW_KEY_C
         public int zoomFov = 30;
-        public int zoomTime = 4;     // how long zooming in / out takes, in tenths of a second (0 = at once)
         public boolean killAnim;
         public int killType = 0;
         public boolean killSound = true;
@@ -230,6 +229,28 @@ public class Config {
         public int nameColor = 0xFFFFFFFF, countColor = 0xFF3DDC84, zeroColor = 0xFFFF5C5C;
     }
     public Invsee invsee = new Invsee();
+
+    /** Zoom (own page since 13.12.2026, before: Features). Times in tenths of a second, amounts in tenths (40 = 4x). */
+    public static class Zm {
+        public boolean on = false;
+        public boolean moved = false;        // the old settings of the Features page were taken over
+        public int amount = 40;
+        public int inTime = 10, outTime = 5;
+        public int inEase = 12, outEase = 12;   // Zoom.EASE
+        public boolean hand = true;          // the hand zooms, too
+        public boolean toggle = false;       // press once instead of holding the key
+        public boolean scroll = true;        // mouse wheel
+        public int steps = 10, perStep = 15, smooth = 70;
+        public boolean remember = false;
+        public int sens = 100;               // slower mouse: 0 = never, 100 = fits the zoom
+        public boolean lessBob = true, cinematic = false;
+        public int spy = 0;                  // 0 combine, 1 override, 2 only holding a spyglass, 3 only carrying one
+        public int overlay = 0;              // 0 holding, 1 carrying, 2 always, 3 never
+        public int sound = 0;                // 0 with the overlay, 1 always, 2 never
+        public int amount2 = 40, inTime2 = 100, outTime2 = 50;   // second zoom
+        public boolean hideHud = true;
+    }
+    public Zm zm = new Zm();
 
     /** Drop Tweaks: items that cannot be dropped. */
     public static class DropT {
@@ -988,6 +1009,11 @@ public class Config {
         if (names == null) names = new Names();
         if (glowH == null) glowH = new GlowH();
         if (glowH.ver < 1) { GlowH n = new GlowH(); glowH.color = n.color; glowH.width = n.width; glowH.glow = n.glow; glowH.ver = 1; }
+        if (zm == null) zm = new Zm();
+        if (!zm.moved) {
+            zm.moved = true;
+            if (fx.zoom) { zm.on = true; zm.amount = Math.max(11, Math.round(700f / Math.max(30, fx.zoomFov))); }
+        }
         if (invsee == null) invsee = new Invsee();
         if (invsee.items == null) invsee.items = new java.util.LinkedHashSet<>();
         if (glowH.items == null) glowH.items = new java.util.LinkedHashMap<>();

@@ -15,7 +15,7 @@ import org.lwjgl.glfw.GLFW;
  */
 public class XLetxzXVisualsMenu implements ClientModInitializer {
     public static final String MOD_ID = "xletxzx";
-    private static KeyMapping openKey, zoomKey, popResetKey;
+    private static KeyMapping openKey, zoomKey, zoom2Key, popResetKey;
     private static boolean prevTitleKey = true;
     private static boolean zoomMigrated;
 
@@ -50,6 +50,8 @@ public class XLetxzXVisualsMenu implements ClientModInitializer {
                 "key.xletxzx.open", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_RIGHT_SHIFT, cat));
         zoomKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.xletxzx.zoom", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_C, cat));
+        zoom2Key = KeyBindingHelper.registerKeyBinding(new KeyMapping(   // not bound at first
+                "key.xletxzx.zoom2", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, cat));
         // not bound at first - choose your key in Controls > Key Binds > XLetxzX Visual´s
         popResetKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
                 "key.xletxzx.popreset", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, cat));
@@ -67,6 +69,7 @@ public class XLetxzXVisualsMenu implements ClientModInitializer {
             Core.call("setMenuKey", code);
             migrateZoomKey(client);
             Core.call("setZoomState", zoomKey.isDown(), zoomKey.getTranslatedKeyMessage().getString());
+            Core.call("setZoom2State", zoom2Key.isDown(), zoom2Key.getTranslatedKeyMessage().getString());
             while (popResetKey.consumeClick()) Core.call("resetPopCounter");
             while (openKey.consumeClick()) {
                 if (de.xletxzx.visuals.V.screen(client) == null) de.xletxzx.visuals.V.setScreen(client, new MenuScreen(null));

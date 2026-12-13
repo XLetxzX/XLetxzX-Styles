@@ -31,8 +31,8 @@ import java.util.zip.ZipOutputStream;
  * At every start it only looks if there is a newer build; nothing is downloaded until the player presses the button.
  */
 public final class Updater {
-    private static final String API = "https://api.github.com/repos/" + OldName.REPO + "/releases/latest";
-    /** Downloads are only allowed from the release files of the own repository (its address now, and the one after it is renamed). */
+    private static final String API = "https://api.github.com/repos/XLetxzX/XLetxzX-Visuals/releases/latest";
+    /** Downloads are only allowed from the release files of the own repository (its old address and the new one). */
     private static final List<String> ALLOWED = List.of("https://github.com/" + OldName.REPO + "/releases/download/",
         "https://github.com/XLetxzX/XLetxzX-Visuals/releases/download/");
     private static final HttpClient CLIENT = HttpClient.newBuilder()
@@ -192,7 +192,7 @@ public final class Updater {
     }
 
     /** The page with all downloads. */
-    public static String page() { return "https://github.com/" + OldName.REPO + "/releases"; }
+    public static String page() { return "https://github.com/XLetxzX/XLetxzX-Visuals/releases"; }
 
     /** Opens the folder the mod jar is in (the mods folder). */
     public static void openModsFolder() {

@@ -15,7 +15,7 @@ import java.util.Map;
 
 /**
  * The clean XLetxzX Visual´s title screen: big animated title instead of the Minecraft logo,
- * "Play" opens Singleplayer / Multiplayer right below it, then Mods, Options, Quit; your head left of Play opens the
+ * Singleplayer, Multiplayer, then Mods, Options, Quit; your head left of Singleplayer opens the
  * XLetxzX menu; Discord bottom right, a plain black background. No Realms, no copyright, no version, no language / accessibility icons.
  * The name is fixed; its colour: the small colour button bottom left.
  */
@@ -39,9 +39,7 @@ public class XTitleScreen extends TitleScreen {
     static final String[] ANIMS = {"None", "Wave", "Rainbow", "Glow pulse", "Typewriter", "Bounce in", "Shine"};
 
     long opened;
-    private boolean playOpen;
     boolean prevDown = true;
-    private float sub;                                   // 0 = closed, 1 = Singleplayer / Multiplayer shown under Play
     private final Map<String, Float> hov = new HashMap<>();
     long last;
 
@@ -127,12 +125,12 @@ public class XTitleScreen extends TitleScreen {
         // ---------------- layout: the wide title near the top, the buttons in the middle of the screen
         float ts = fitTitle();
         boolean small = height < 250;
-        int bw = 200, bh = small ? 18 : 22, gap = small ? 4 : 6, block = 3 * bh + 2 * gap;
+        int bw = 200, bh = small ? 18 : 22, gap = small ? 4 : 6, block = 4 * bh + 3 * gap;
         int top = Math.max(10, (int) (height * 0.15f));
-        int under = top + Math.round(26 * ts) + 11 + 8;                        // title plus room for the small line above Play
+        int under = top + Math.round(26 * ts) + 11 + 8;                        // title plus room for the small line above the buttons
         int by = Math.max(under + (small ? 12 : 22), (height - block) / 2 + 16);
-        // Play is open and the window is low: everything moves up a little, so Quit Game stays visible
-        int up = (int) (ease(sub) * Math.max(0, by + block + bh + gap + 8 - height));
+        // low window: everything moves up a little, so Quit Game stays visible
+        int up = Math.max(0, by + block + 8 - height);
         top += (int) ((1 - in) * -14) - up;
         by -= up;
         int cx = width / 2, a = (int) (in * 255);
@@ -146,16 +144,15 @@ public class XTitleScreen extends TitleScreen {
         drawTitle(g, tc, (mx - cx) / ts, (my - ty) / ts, now, dt, in);
         g.pose().popMatrix();
 
-        // small line right above Play: version and Minecraft version
+        // small line right above the buttons: version and Minecraft version
         Component ic = btn("v" + OnlineCounter.VERSION + "  ·  Minecraft " + Updater.mcVersion());
         g.drawString(font, ic, cx - font.width(ic) / 2, by - (small ? 13 : 16) + (int) ((1 - in) * 30), Ui.alpha(0xFF767676, a), false);
 
-        // ---------------- buttons: Play opens Singleplayer / Multiplayer right under it
-        sub += ((playOpen ? 1f : 0f) - sub) * Math.min(1f, dt * 11f);
+        // ---------------- buttons: Singleplayer, Multiplayer right under it, then Mods / Options and Quit Game
         int bx = cx - bw / 2, y = by + (int) ((1 - in) * 30);
         boolean mods = net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("modmenu");
-        if (button(g, "Play", "Play", bx, y, bw, bh, a, mx, my, click, dt, playOpen, true)) act = "Play";
-        // your head left of Play, as high as the button, no box: opens the XLetxzX menu; it grows a little under the mouse
+        if (button(g, "Singleplayer", "Singleplayer", bx, y, bw, bh, a, mx, my, click, dt, false, true)) act = "Singleplayer";
+        // your head left of Singleplayer, as high as the button, no box: opens the XLetxzX menu; it grows a little under the mouse
         float hs = Math.max(1, bh * gs() / 8) * 8f / gs();                     // whole screen pixels, so its squares stay even
         float hx = bx - 8 - hs, hy = y + (bh - hs) / 2f;
         boolean hh = mx >= hx - 2 && mx < hx + hs + 2 && my >= y && my < y + bh;
@@ -167,14 +164,8 @@ public class XTitleScreen extends TitleScreen {
         g.pose().popMatrix();
         if (hh && click) act = "Mod";
         y += bh + gap;
-        float s = ease(sub);
-        if (s > 0.01f) {
-            // the two choices slide down out of the Play button, side by side
-            int sw = (bw - gap) / 2, sy = y - (int) ((1 - s) * (bh + gap)), sa = (int) (a * s);
-            if (button(g, "Singleplayer", "Singleplayer", bx, sy, sw, bh, sa, mx, my, click && s > 0.9f, dt, false, false)) act = "Singleplayer";
-            if (button(g, "Multiplayer", "Multiplayer", bx + sw + gap, sy, sw, bh, sa, mx, my, click && s > 0.9f, dt, false, false)) act = "Multiplayer";
-            y += (int) (s * (bh + gap));
-        }
+        if (button(g, "Multiplayer", "Multiplayer", bx, y, bw, bh, a, mx, my, click, dt, false, false)) act = "Multiplayer";
+        y += bh + gap;
         int half = mods ? (bw - gap) / 2 : bw;
         if (mods && button(g, "Mods", "Mods", bx, y, half, bh, a, mx, my, click, dt, false, false)) act = "Mods";
         if (button(g, "Options", "Options", bx + bw - half, y, half, bh, a, mx, my, click, dt, false, false)) act = "Options";
@@ -490,7 +481,6 @@ public class XTitleScreen extends TitleScreen {
             mc.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1f));
         } catch (Throwable ignored) {}
         switch (act) {
-            case "Play": playOpen = !playOpen; break;
             case "Singleplayer": de.xletxzx.visuals.V.setScreen(mc, new net.minecraft.client.gui.screens.worldselection.SelectWorldScreen(this)); break;
             case "Multiplayer":
                 de.xletxzx.visuals.V.setScreen(mc, mc.options.skipMultiplayerWarning ? new net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen(this)

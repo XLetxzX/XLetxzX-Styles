@@ -39,6 +39,14 @@ public final class V {
         //#endif
     }
 
+    public static void setHideGui(Minecraft mc, boolean hide) {
+        //#if MC >= 26.1
+        //$$ if (mc.gui.hud.isHidden() != hide) mc.gui.hud.toggle();
+        //#else
+        mc.options.hideGui = hide;
+        //#endif
+    }
+
     public static Camera camera(Minecraft mc) {
         //#if MC >= 26.1
         //$$ return mc.gameRenderer.mainCamera();

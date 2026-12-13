@@ -193,6 +193,15 @@ public final class Bridge {
     /** Display name of the zoom key binding, e.g. "C" or "Mouse Button 4". */
     public static volatile String zoomKeyName = "";
 
+    /** The same for the second zoom key. */
+    public static volatile boolean zoom2Down;
+    public static volatile String zoom2KeyName = "";
+
+    public static void setZoom2State(boolean down, String name) {
+        zoom2Down = down;
+        zoom2KeyName = name == null ? "" : name;
+    }
+
     public static void setZoomState(boolean down, String name) {
         zoomDown = down;
         zoomKeyName = name == null ? "" : name;
