@@ -1,56 +1,234 @@
-// XLetxzX Styles: two parts (core = Mojang names, menu = Yarn names) merged into ONE mod jar.
-// Build: gradlew mergeJars  ->  build/libs/XLetxzX-Styles-1.5-1.21.11.jar
+// XLetxzX Visuals - ONE source code for every Minecraft version.
+//
+//   src/java   all Java code (HUD, Extras, menu, mixins ...), Mojang names everywhere
+//   src/res    textures, fonts, fabric.mod.json ...
+//   stubs/     Mod Menu API stubs (compiled with the mod, never packed)
+//
+// Code that is different in one Minecraft version is marked right in the source:
+//
+//   //#if MC >= 1.21.9
+//   ... code for 1.21.9 and newer ...
+//   //#elif MC >= 1.21.6
+//   ... code for 1.21.6 - 1.21.8 ...
+//   //#else
+//   ... older ...
+//   //#endif
+//
+//   //#file MC >= 1.21.9      (first lines of a file: the whole file is only used in these versions)
+//
+// Before compiling, the preprocessor copies src/java into versions/<mc>/build/pp and blanks out the parts that
+// are not for this version (line numbers stay the same, so compile errors point to the right line in src/).
+//
+// Build all:   gradlew buildAll         -> build/libs/XLetxzX-Visuals-1.5-<mc>.jar for every version
+// Build one:   gradlew :1.21.4:modJar
 plugins {
-    id 'fabric-loom' version '1.14-SNAPSHOT' apply false
+    id 'net.fabricmc.fabric-loom' version '1.19-SNAPSHOT' apply false
+    id 'net.fabricmc.fabric-loom-remap' version '1.19-SNAPSHOT' apply false
 }
 
-String newest(String url, String prefix, String suffix, String fallback) {
-    try {
-        def xml = new URL(url).text
-        def all = (xml =~ /<version>([^<]+)<\/version>/).collect { it[1] }
-        def m = all.findAll { it.startsWith(prefix) && it.endsWith(suffix) }
-        if (!m.isEmpty()) return m.last()
-    } catch (Exception ignored) {}
-    return fallback
+// Minecraft version -> [Fabric API, "minecraft" range in fabric.mod.json, Java]
+ext.targets = [
+    '1.21.4' : ['0.119.4+1.21.4', '>=1.21.4 <1.21.5', 21],
+    '1.21.8' : ['0.136.1+1.21.8', '>=1.21.8 <1.21.9', 21],
+    '1.21.11': ['0.141.6+1.21.11', '~1.21.11', 21],
+    '26.2'   : ['0.161.1+26.2', '>=26.2 <26.3', 25],
+    '26.3'   : ['0.169.4+26.3', '>=26.3 <26.4', 25],
+]
+
+/** "1.21.4" -> 1021004, "26.2" -> 26002000 (so versions can be compared as numbers). */
+static long mcNum(String v) {
+    def p = v.tokenize('.').collect { it as long }
+    while (p.size() < 3) p << 0L
+    return p[0] * 1000000L + p[1] * 1000L + p[2]
 }
 
-// fixed versions: a brand-new Fabric API release can be listed before all its files are online,
-// which broke the build (2026-12-04). Change these two lines to update on purpose.
-ext.fabricApi = '0.141.6+1.21.11'
-ext.yarn = '1.21.11+build.6'
-println 'Fabric API: ' + ext.fabricApi + '   Yarn: ' + ext.yarn
+/** Is a condition like "MC >= 1.21.9 && MC < 26.1" true for this Minecraft version? */
+static boolean cond(String expr, long mc) {
+    return expr.split(/\|\|/).any { or ->
+        or.split(/&&/).every { atom ->
+            def m = atom.trim() =~ /^MC\s*(>=|<=|>|<|==|!=)\s*([0-9.]+)$/
+            if (!m.matches()) throw new GradleException("Preprocessor: cannot read condition '" + atom.trim() + "'")
+            long v = mcNum(m.group(2))
+            switch (m.group(1)) {
+                case '>=': return mc >= v
+                case '<=': return mc <= v
+                case '>': return mc > v
+                case '<': return mc < v
+                case '==': return mc == v
+                default: return mc != v
+            }
+        }
+    }
+}
 
-subprojects {
-    apply plugin: 'fabric-loom'
+/** Preprocesses one file. Returns null when the whole file is not for this version. */
+static String preprocess(String text, long mc, String name) {
+    def out = new StringBuilder()
+    def stack = []          // per open //#if: [parentActive, thisBranchActive, anyBranchTaken]
+    boolean active = true
+    int n = 0
+    for (String line : text.split('\n', -1)) {
+        n++
+        String t = line.trim()
+        if (t.startsWith('//#file ')) {
+            if (!cond(t.substring(8), mc)) return null
+            out.append('\n'); continue
+        }
+        if (t.startsWith('//#if ')) {
+            boolean c = active && cond(t.substring(6), mc)
+            stack.add([active, c, c]); active = c
+            out.append('\n'); continue
+        }
+        if (t.startsWith('//#elif ')) {
+            if (stack.isEmpty()) throw new GradleException("$name:$n //#elif without //#if")
+            def s = stack.last()
+            boolean c = s[0] && !s[2] && cond(t.substring(8), mc)
+            s[1] = c; if (c) s[2] = true; active = c
+            out.append('\n'); continue
+        }
+        if (t == '//#else') {
+            if (stack.isEmpty()) throw new GradleException("$name:$n //#else without //#if")
+            def s = stack.last()
+            boolean c = s[0] && !s[2]
+            s[1] = c; s[2] = true; active = c
+            out.append('\n'); continue
+        }
+        if (t == '//#endif') {
+            if (stack.isEmpty()) throw new GradleException("$name:$n //#endif without //#if")
+            def s = stack.remove(stack.size() - 1); active = s[0]
+            out.append('\n'); continue
+        }
+        if (!active) { out.append(line.endsWith('\r') ? '\r' : '').append('\n'); continue }
+        int i = line.indexOf('//$$ ')
+        if (i >= 0 && line.substring(0, i).trim().isEmpty()) line = line.substring(0, i) + line.substring(i + 5)
+        out.append(line).append('\n')
+    }
+    if (!stack.isEmpty()) throw new GradleException("$name: //#if without //#endif")
+    out.setLength(out.length() - 1)
+    return out.toString()
+}
+
+subprojects { p ->
+    String mc = p.name
+    def t = rootProject.targets[mc]
+    boolean remap = mcNum(mc) < mcNum('26.1')     // 26.x is not obfuscated any more
+    apply plugin: remap ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom'
     group = 'de.xletxzx'
     version = rootProject.mod_version
-    base { archivesName = 'xletxzx-styles-' + project.name }
-    tasks.withType(JavaCompile).configureEach { it.options.release = 21; it.options.encoding = 'UTF-8' }
+    base { archivesName = 'xletxzx-styles-' + mc }
+    int javaV = t[2]
+    tasks.withType(JavaCompile).configureEach {
+        it.options.release = javaV
+        it.options.encoding = 'UTF-8'
+        it.options.compilerArgs += ['-Xmaxerrs', '5000', '-nowarn', '-Xlint:none']
+    }
     java {
-        sourceCompatibility = JavaVersion.VERSION_21
-        targetCompatibility = JavaVersion.VERSION_21
+        sourceCompatibility = JavaVersion.toVersion(javaV)
+        targetCompatibility = JavaVersion.toVersion(javaV)
+    }
+
+    dependencies {
+        minecraft "com.mojang:minecraft:${mc}"
+        if (remap) {
+            mappings loom.officialMojangMappings()
+            modImplementation "net.fabricmc:fabric-loader:${rootProject.loader_version}"
+            modImplementation "net.fabricmc.fabric-api:fabric-api:${t[0]}"
+            // newer MixinExtras inside the jar (Fabric picks the newest one): 0.5.4 from Fabric Loader 0.19.3
+            // crashes with mods like Not Enough Animations 1.12.8 ("ArrayList cannot be cast to AnnotationNode")
+            include "io.github.llamalad7:mixinextras-fabric:0.5.5"
+        } else {
+            implementation "net.fabricmc:fabric-loader:${rootProject.loader_version}"
+            implementation "net.fabricmc.fabric-api:fabric-api:${t[0]}"
+        }
+    }
+
+    def ppDir = layout.buildDirectory.dir('pp')
+    def pp = tasks.register('preprocess') {
+        inputs.dir(rootProject.file('src/java'))
+        inputs.file(rootProject.file('build.gradle'))
+        inputs.dir(rootProject.file('src/res/assets/xletxzx_styles/shaders'))
+        if (project.file('swaps.txt').exists()) inputs.file(project.file('swaps.txt'))
+        outputs.dir(ppDir)
+        doLast {
+            def root = rootProject.file('src/java')
+            def outJ = ppDir.get().dir('java').asFile
+            def outR = ppDir.get().dir('res').asFile
+            project.delete(outJ, outR)
+            long num = mcNum(mc)
+            def mixins = []
+            // versions/<mc>/swaps.txt: simple renames for this version ("regex => replacement"), e.g. a class Mojang renamed
+            def swaps = []
+            def sf = project.file('swaps.txt')
+            if (sf.exists()) sf.eachLine('UTF-8') { l ->
+                if (l.trim().isEmpty() || l.trim().startsWith('#')) return
+                int k = l.indexOf(' => ')
+                if (k < 0) throw new GradleException("swaps.txt: missing ' => ' in: " + l)
+                swaps << [java.util.regex.Pattern.compile(l.substring(0, k).trim()), l.substring(k + 4).trim()]
+            }
+            root.eachFileRecurse(groovy.io.FileType.FILES) { f ->
+                if (!f.name.endsWith('.java')) return
+                String rel = root.toPath().relativize(f.toPath()).toString().replace('\\', '/')
+                String res = preprocess(f.getText('UTF-8'), num, rel)
+                if (res == null) return
+                for (def s : swaps) res = s[0].matcher(res).replaceAll(s[1])
+                def o = new File(outJ, rel)
+                o.parentFile.mkdirs()
+                o.setText(res, 'UTF-8')
+                if (rel.startsWith('de/xletxzx/styles/mixin/') && res.contains('@Mixin(')) mixins << f.name.replace('.java', '')
+            }
+            mixins.sort()
+            outR.mkdirs()
+            // 26.3 compiles shaders for Vulkan rules: every in / out needs a place, gl_VertexID is called gl_VertexIndex
+            if (num >= mcNum('26.3')) {
+                def resRoot = rootProject.file('src/res')
+                new File(resRoot, 'assets/xletxzx_styles/shaders').eachFileRecurse(groovy.io.FileType.FILES) { f ->
+                    if (!(f.name.endsWith('.fsh') || f.name.endsWith('.vsh'))) return
+                    String g = f.getText('UTF-8').replace('\r\n', '\n')
+                        .replaceFirst(/(?m)^#version 330.*$/, '#version 330\n#extension GL_ARB_separate_shader_objects : require')
+                        .replaceAll(/(?m)^(in|out) (vec\d \w+;)/, 'layout(location = 0) $1 $2')
+                        .replace('gl_VertexID', 'gl_VertexIndex')
+                    def o = new File(outR, resRoot.toPath().relativize(f.toPath()).toString())
+                    o.parentFile.mkdirs()
+                    o.setText(g, 'UTF-8')
+                }
+            }
+            new File(outR, 'xletxzx_target.txt').setText(mc, 'UTF-8')   // read by the in-game updater
+            new File(outR, 'xletxzx_styles.mixins.json').setText(
+                '{\n  "required": false,\n  "minVersion": "0.8",\n  "package": "de.xletxzx.styles.mixin",\n' +
+                '  "compatibilityLevel": "JAVA_' + javaV + '",\n  "client": [' + mixins.collect { '"' + it + '"' }.join(', ') + '],\n' +
+                '  "injectors": { "defaultRequire": 0 }\n}\n', 'UTF-8')
+        }
+    }
+
+    sourceSets.main.java.srcDirs = [ppDir.map { it.dir('java') }, rootProject.file('stubs')]
+    // src/res14: effect files in the format of 1.21.4, they come first there
+    // (the prepared files come before src/res: 26.3 gets its own shaders)
+    sourceSets.main.resources.srcDirs = (mc == '1.21.4' ? [rootProject.file('src/res14')] : []) + [ppDir.map { it.dir('res') }, rootProject.file('src/res')]
+    tasks.named('compileJava') { dependsOn pp }
+    tasks.named('processResources') {
+        dependsOn pp
+        duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+        // Fabric loads the highest version when two files are in the mods folder: 1.5.<yyMMdd>.<HHmm>, so the newest build wins
+        String bn = rootProject.file('src/res/xletxzx_build.txt').text.trim()
+        String modV = rootProject.mod_version + '.' + bn.substring(2, 8) + '.' + (bn.substring(8) as int)
+        inputs.property('v', modV)
+        inputs.property('mc', mc)
+        filesMatching('fabric.mod.json') {
+            expand 'version': modV, 'mcRange': t[1], 'java': javaV
+        }
+    }
+    jar { exclude 'com/terraformersmc/**' }
+
+    // the finished jar of this version -> Projekt/build/libs/XLetxzX-Visuals-1.5-<mc>.jar
+    tasks.register('modJar', Copy) {
+        def src = remap ? tasks.named('remapJar') : tasks.named('jar')
+        dependsOn src
+        from(src.map { it.archiveFile })
+        into(rootProject.layout.buildDirectory.dir('libs'))
+        rename { "XLetxzX-Visuals-${rootProject.mod_version}-${mc}.jar" }
     }
 }
 
-tasks.register('mergeJars', Jar) {
-    dependsOn ':core:remapJar', ':menu:remapJar'
-    archiveFileName = "XLetxzX-Styles-${project.mod_version}-${project.minecraft_version}.jar"
-    destinationDirectory = layout.buildDirectory.dir('libs')
-    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-    inputs.property('v', project.mod_version)
-    from('merge') {
-        filesMatching('fabric.mod.json') { expand 'version': project.mod_version }
-    }
-    from({ zipTree(project(':core').tasks.named('remapJar').get().archiveFile.get().asFile) }) {
-        exclude 'fabric.mod.json', 'META-INF/MANIFEST.MF'
-    }
-    from({ zipTree(project(':menu').tasks.named('remapJar').get().archiveFile.get().asFile) }) {
-        exclude 'fabric.mod.json', 'META-INF/MANIFEST.MF'
-    }
-}
-
-// short source folders: core/java, core/res, menu/java, menu/res
-subprojects {
-    sourceSets.main.java.srcDirs = ['java']
-    sourceSets.main.resources.srcDirs = ['res']
+tasks.register('buildAll') {
+    dependsOn subprojects.collect { it.path + ':modJar' }
 }
