@@ -115,7 +115,7 @@ subprojects { p ->
     apply plugin: remap ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom'
     group = 'de.xletxzx'
     version = rootProject.mod_version
-    base { archivesName = 'xletxzx-styles-' + mc }
+    base { archivesName = 'xletxzx-visuals-' + mc }
     int javaV = t[2]
     tasks.withType(JavaCompile).configureEach {
         it.options.release = javaV
@@ -146,7 +146,7 @@ subprojects { p ->
     def pp = tasks.register('preprocess') {
         inputs.dir(rootProject.file('src/java'))
         inputs.file(rootProject.file('build.gradle'))
-        inputs.dir(rootProject.file('src/res/assets/xletxzx_styles/shaders'))
+        inputs.dir(rootProject.file('src/res/assets/xletxzx_visuals/shaders'))
         if (project.file('swaps.txt').exists()) inputs.file(project.file('swaps.txt'))
         outputs.dir(ppDir)
         doLast {
@@ -174,14 +174,14 @@ subprojects { p ->
                 def o = new File(outJ, rel)
                 o.parentFile.mkdirs()
                 o.setText(res, 'UTF-8')
-                if (rel.startsWith('de/xletxzx/styles/mixin/') && res.contains('@Mixin(')) mixins << f.name.replace('.java', '')
+                if (rel.startsWith('de/xletxzx/visuals/mixin/') && res.contains('@Mixin(')) mixins << f.name.replace('.java', '')
             }
             mixins.sort()
             outR.mkdirs()
             // 26.3 compiles shaders for Vulkan rules: every in / out needs a place, gl_VertexID is called gl_VertexIndex
             if (num >= mcNum('26.3')) {
                 def resRoot = rootProject.file('src/res')
-                new File(resRoot, 'assets/xletxzx_styles/shaders').eachFileRecurse(groovy.io.FileType.FILES) { f ->
+                new File(resRoot, 'assets/xletxzx_visuals/shaders').eachFileRecurse(groovy.io.FileType.FILES) { f ->
                     if (!(f.name.endsWith('.fsh') || f.name.endsWith('.vsh'))) return
                     String g = f.getText('UTF-8').replace('\r\n', '\n')
                         .replaceFirst(/(?m)^#version 330.*$/, '#version 330\n#extension GL_ARB_separate_shader_objects : require')
@@ -193,8 +193,8 @@ subprojects { p ->
                 }
             }
             new File(outR, 'xletxzx_target.txt').setText(mc, 'UTF-8')   // read by the in-game updater
-            new File(outR, 'xletxzx_styles.mixins.json').setText(
-                '{\n  "required": false,\n  "minVersion": "0.8",\n  "package": "de.xletxzx.styles.mixin",\n' +
+            new File(outR, 'xletxzx_visuals.mixins.json').setText(
+                '{\n  "required": false,\n  "minVersion": "0.8",\n  "package": "de.xletxzx.visuals.mixin",\n' +
                 '  "compatibilityLevel": "JAVA_' + javaV + '",\n  "client": [' + mixins.collect { '"' + it + '"' }.join(', ') + '],\n' +
                 '  "injectors": { "defaultRequire": 0 }\n}\n', 'UTF-8')
         }
