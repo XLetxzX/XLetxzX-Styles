@@ -1,0 +1,32 @@
+# Renames for Minecraft 1.21.4 - 1.21.10 (used by the build on the whole source code: regex => replacement)
+# 1.21.11 renamed ResourceLocation to Identifier
+\bIdentifier\b => ResourceLocation
+# 1.21.11 moved RenderType into renderer.rendertype and split the factories into RenderTypes
+net\.minecraft\.client\.renderer\.rendertype\.RenderTypes\b => net.minecraft.client.renderer.RenderType
+net\.minecraft\.client\.renderer\.rendertype\.RenderType\b => net.minecraft.client.renderer.RenderType
+\bRenderTypes\. => RenderType.
+# no line width per vertex before 1.21.11
+\.setLineWidth\(\w+\) => 
+# 1.21.9 renamed the player render state; authlib GameProfile became a record
+\bAvatarRenderState\b => PlayerRenderState
+getGameProfile\(\)\.name\(\) => getGameProfile().getName()
+getGameProfile\(\)\.id\(\) => getGameProfile().getId()
+# Camera getters were renamed in 1.21.11
+\b(cam|camera)\.yRot\(\) => $1.getYRot()
+\b(cam|camera)\.xRot\(\) => $1.getXRot()
+\.forwardVector\(\) => .getLookVector()
+\.upVector\(\) => .getUpVector()
+\.leftVector\(\) => .getLeftVector()
+# Util moved in 1.21.11
+net\.minecraft\.util\.Util\b => net.minecraft.Util
+# sounds: getIdentifier() was getLocation()
+\.getIdentifier\(\)\.getPath\(\) => .getLocation().getPath()
+# authlib GameProfile getters (record in 1.21.9+)
+getProfile\(\)\.id\(\) => getProfile().getId()
+getProfile\(\)\.name\(\) => getProfile().getName()
+# chat screen without the 'draft' flag
+new net\.minecraft\.client\.gui\.screens\.ChatScreen\((\w+), false\) => new net.minecraft.client.gui.screens.ChatScreen($1)
+# before 1.21.9 entities / items were drawn right away into a MultiBufferSource (no submit nodes)
+\bSubmitNodeCollector\b => MultiBufferSource
+# player model package (1.21.9 moved it)
+net\.minecraft\.client\.model\.player\.PlayerModel\b => net.minecraft.client.model.PlayerModel

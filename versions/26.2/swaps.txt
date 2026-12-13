@@ -1,0 +1,42 @@
+# Renames for Minecraft 26.x (used by the build on the whole source code: regex => replacement)
+# Screens: render -> extractRenderState and friends
+public void render\(GuiGraphics\b => public void extractRenderState(GuiGraphics
+\bsuper\.render\((\w+), => super.extractRenderState($1,
+\brenderBackground\( => extractBackground(
+\brenderTransparentBackground\b => extractTransparentBackground
+\brenderMenuBackground\b => extractMenuBackground
+\brenderBlurredBackground\b => extractBlurredBackground
+\brenderPanorama\b => extractPanorama
+# GuiGraphics -> GuiGraphicsExtractor (same job, new names)
+\bGuiGraphics\b => GuiGraphicsExtractor
+\.drawString\((?!s,) => .text(
+\.drawCenteredString\( => .centeredText(
+\.drawWordWrap\( => .textWithWordWrap(
+\.drawStringWithBackdrop\( => .textWithBackdrop(
+\.renderOutline\( => .outline(
+\.hLine\( => .horizontalLine(
+\.vLine\( => .verticalLine(
+\.renderItem\( => .item(
+\.renderFakeItem\( => .fakeItem(
+\.renderItemDecorations\( => .itemDecorations(
+\.submitEntityRenderState\( => .entity(
+\.submitSkinRenderState\( => .skin(
+# Fabric API 26.x names
+\bKeyBindingHelper\b => KeyMappingHelper
+\bkeybinding\.v1\b => keymapping.v1
+\bregisterKeyBinding\( => registerKeyMapping(
+\bClientCommandManager\b => ClientCommands
+
+# render types
+\bentityCutoutNoCull\( => entityCutout(
+net\.minecraft\.client\.renderer\.state\.(CameraRenderState|BlockOutlineRenderState)\b => net.minecraft.client.renderer.state.level.$1
+ScreenEvents\.afterRender\( => ScreenEvents.afterExtract(
+\brenderEntityInInventoryFollowsMouse\b => extractEntityInInventoryFollowsMouse
+# widgets: render -> extractRenderState
+\.render\(ctx, => .extractRenderState(ctx, 
+# HUD hooks moved from Gui to Hud in 26.x
+@Mixin\(Gui\.class\) => @Mixin(net.minecraft.client.gui.Hud.class)
+"renderTextureOverlay" => "extractTextureOverlay"
+"renderItemHotbar" => "extractItemHotbar"
+# F3 screen (Clean F3)
+"renderLines\( => "extractLines(
