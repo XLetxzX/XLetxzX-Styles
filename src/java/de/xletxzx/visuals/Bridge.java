@@ -300,6 +300,18 @@ public final class Bridge {
 
     public static boolean modIcons() { return Config.get().privacy.icons; }
 
+    /** True while the "everything in Protection is on" tip still has to be confirmed. */
+    public static boolean protectTip() { return Config.get().privacy.tipVer < 3; }
+
+    /** Confirm on the tip: Discord status, online counter and mod icons on. */
+    public static void confirmProtect() {
+        Config c = Config.get();
+        c.privacy.icons = true;
+        c.fx.discord = true;
+        c.privacy.tipVer = 3;
+        setOnlineCounter(true);   // also saves
+    }
+
     /** Title screen: true = the XLetxzX one, false = Minecraft's own. */
     public static boolean cleanTitle() { return Config.get().cleanTitle; }
     public static void setCleanTitle(boolean on) { Config.get().cleanTitle = on; Config.save(); }
@@ -322,6 +334,7 @@ public final class Bridge {
     public static boolean ownerBuild() { return OnlineCounter.ownerBuild(); }
     public static int onlineCount() { return OnlineCounter.online(); }
     public static int onlineTotal() { return OnlineCounter.total(); }
+    public static int onlineAllTime() { return OnlineCounter.allTime(); }
     public static String onlineNames() { return String.join(", ", OnlineCounter.names()); }
 
     public static boolean discord() { return Config.get().fx.discord; }

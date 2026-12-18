@@ -15,18 +15,18 @@ import java.util.Set;
 
 /** EXTRAS content of the XLetxzX menu (drawn inside the menu window). */
 final class ExtrasPanel {
-    static final int HUD = 1, FEATURES = 2, TWEAKS = 3, PERF = 4, PACKLIST = 5, BLOCK = 6, FONTS = 7, CROSS = 8, HIT = 9, NICK = 10, ITEMHL = 11, SCORE = 12, SHIELD = 13, PHYS = 14, BLUR = 15, SATU = 16, CPVP = 17, OPAC = 18, VIEWMODEL = 19, SPOTIFY = 20, KILL = 21, POP = 22, SKY = 23, HAND = 24, CHAMS = 25, SFIX = 26, SHADE = 27, FULLB = 28, NAMES = 29, DURA = 30, PARTS = 31, ARMORT = 32, GLOWT = 33, CHATK = 34, COS = 35, AURA = 36, TITLE = 37, EFFECTS = 38, SOUNDS = 39, WAYPOINTS = 40, LOOT = 41, DISC = 42, SCHAT = 43, NEA = 44, DROPS = 45, CLEANF3 = 46, DROPT = 47, GLOWH = 48, INVSEE = 49, ZOOM = 50, ICONT = 51;
+    static final int HUD = 1, FEATURES = 2, TWEAKS = 3, PERF = 4, PACKLIST = 5, BLOCK = 6, FONTS = 7, CROSS = 8, HIT = 9, NICK = 10, ITEMHL = 11, SCORE = 12, SHIELD = 13, PHYS = 14, BLUR = 15, SATU = 16, CPVP = 17, OPAC = 18, VIEWMODEL = 19, SPOTIFY = 20, KILL = 21, POP = 22, SKY = 23, HAND = 24, CHAMS = 25, SFIX = 26, SHADE = 27, FULLB = 28, NAMES = 29, DURA = 30, PARTS = 31, ARMORT = 32, GLOWT = 33, CHATK = 34, COS = 35, AURA = 36, TITLE = 37, EFFECTS = 38, SOUNDS = 39, WAYPOINTS = 40, LOOT = 41, DISC = 42, SCHAT = 43, NEA = 44, DROPS = 45, CLEANF3 = 46, DROPT = 47, GLOWH = 48, INVSEE = 49, ZOOM = 50, ICONT = 51, GAMES = 52, CHATH = 53, CHIT = 54;
     /** The order of the cards. */
     static final int[] SIDE_TABS = {
         HUD, ARMORT, WAYPOINTS, SPOTIFY, DURA, SCORE,                                   // HUD & Info
-        CPVP, HAND, GLOWH, POP, CHAMS, SHIELD, SFIX, HIT, CROSS, VIEWMODEL, OPAC, ITEMHL,      // PvP
+        CPVP, HAND, GLOWH, POP, CHAMS, SHIELD, SFIX, HIT, CHIT, CROSS, VIEWMODEL, OPAC, ITEMHL,      // PvP
         BLOCK, SKY, DROPS, PHYS, PARTS, SHADE, FULLB, BLUR, SATU, FONTS,                // Look & World
         COS, ICONT, AURA, NEA, NICK, NAMES, EFFECTS, SOUNDS,                                   // Player & Style
-        CHATK, SCHAT, DISC, INVSEE,                                                             // Chat & Server
-        ZOOM, FEATURES, TWEAKS, DROPT, CLEANF3};                                                            // Game
-    static final String[] TABS = {"", "HUD Modules", "Features", "Tweaks", "Performance", "Pack list", "Block Highlight", "Fonts", "Crosshair", "Hit Color", "Nick", "Item Highlighter", "Scoreboard", "Shield Status", "Item Physics", "Motion Blur", "Colour Saturation", "CPvP", "Opacity Editor", "View Model", "Spotify HUD + Lyrics", "Kill Animation", "Pop Counter", "Skys", "Small Handheld Items", "Pop Chams", "Shield Fixes", "Simply No Shading", "Fullbright", "Names", "Durability Guard", "Particles", "Armor HUD", "Glow Items", "Chat Hotkeys", "Cosmetics", "Aura", "Title Screen", "Effects", "Sounds", "Waypoints", "Fancy Loot", "Disconnect Cooldown", "Second Chat", "Not Enough Animations", "Item drops", "Clean F3", "Drop Tweaks", "Glow outline", "Invsee Counter", "Zoom", "Icon"};
-    static final String[] GLYPH = {"","#grid","#star","#sliders","#rocket","#folder","#frame","#font","#crosshair","#impact","#cool","#marker","#board","#shield","#box","#wind","#palette","#swords","#eye","#camera","#note","#skull","#minus","#cloud","#hand","#ghost","#shieldcheck","#moon","#bulb","#tag","#hammer","#sparkles","#armor","#gem","#keycap","#crown","#comet","#monitor","#bomb","#speaker","#pin","#gift","#door","#chat","#dance","#drop","#code","#lock","#atom","#folder","#camera","#star"};
-    private static final int[] GCOL = {0, 0xFF3D8BFF, 0xFFFFB02E, 0xFFFF5C5C, 0xFFFF8A3D, 0xFFB07CFF, 0xFF3DD5FF, 0xFFFF4FA3, 0xFF3DDC84, 0xFFFF5C5C, 0xFFFFB02E, 0xFF3DD5FF, 0xFFB07CFF, 0xFF3D8BFF, 0xFFFFB02E, 0xFF3DD5FF, 0xFFFF4FA3, 0xFFFF5C5C, 0xFFB07CFF, 0xFF3DDC84, 0xFF1DB954, 0xFFFF4040, 0xFFFFB02E, 0xFF3DD5FF, 0xFF3DDC84, 0xFFB07CFF, 0xFF3D8BFF, 0xFF9A9CB8, 0xFFFFC83D, 0xFF3DD5FF, 0xFFFF8A3D, 0xFFFFB02E, 0xFF3DD5FF, 0xFF3DDC84, 0xFFFFB02E, 0xFFFF4FA3, 0xFFB07CFF, 0xFFFFC84A, 0xFFB48CFF, 0xFF3DD5FF, 0xFFFF5C5C, 0xFF3DD5FF, 0xFFFF5C5C, 0xFF3DDC84, 0xFFFFB02E, 0xFFB07CFF, 0xFF7DD3FC, 0xFFFFC83D, 0xFFB07CFF, 0xFF3DDC84, 0xFF3D8BFF, 0xFFFFC83D};
+        CHATK, CHATH, SCHAT, DISC, INVSEE,                                                            // Chat & Server
+        ZOOM, GAMES, FEATURES, TWEAKS, DROPT, CLEANF3};                                                            // Game
+    static final String[] TABS = {"", "HUD Modules", "Features", "Tweaks", "Performance", "Pack list", "Block Highlight", "Fonts", "Crosshair", "Hit Color", "Nick", "Item Highlighter", "Scoreboard", "Shield Status", "Item Physics", "Motion Blur", "Colour Saturation", "CPvP", "Opacity Editor", "View Model", "Spotify HUD + Lyrics", "Kill Animation", "Pop Counter", "Skys", "Small Handheld Items", "Pop Chams", "Shield Fixes", "Simply No Shading", "Fullbright", "Names", "Durability Guard", "Particles", "Armor HUD", "Glow Items", "Chat Hotkeys", "Cosmetics", "Aura", "Title Screen", "Effects", "Sounds", "Waypoints", "Fancy Loot", "Disconnect Cooldown", "Second Chat", "Not Enough Animations", "Item drops", "Clean F3", "Drop Tweaks", "Glow outline", "Invsee Counter", "Zoom", "Icon", "Games", "Chat Heads", "Cleaner Hit"};
+    static final String[] GLYPH = {"","#grid","#star","#sliders","#rocket","#folder","#frame","#font","#crosshair","#impact","#cool","#marker","#board","#shield","#box","#wind","#palette","#swords","#eye","#camera","#note","#skull","#minus","#cloud","#hand","#ghost","#shieldcheck","#moon","#bulb","#tag","#hammer","#sparkles","#armor","#gem","#keycap","#crown","#comet","#monitor","#bomb","#speaker","#pin","#gift","#door","#chat","#dance","#drop","#code","#lock","#atom","#folder","#camera","#star","#hammer","#smile","#swords"};
+    private static final int[] GCOL = {0, 0xFF3D8BFF, 0xFFFFB02E, 0xFFFF5C5C, 0xFFFF8A3D, 0xFFB07CFF, 0xFF3DD5FF, 0xFFFF4FA3, 0xFF3DDC84, 0xFFFF5C5C, 0xFFFFB02E, 0xFF3DD5FF, 0xFFB07CFF, 0xFF3D8BFF, 0xFFFFB02E, 0xFF3DD5FF, 0xFFFF4FA3, 0xFFFF5C5C, 0xFFB07CFF, 0xFF3DDC84, 0xFF1DB954, 0xFFFF4040, 0xFFFFB02E, 0xFF3DD5FF, 0xFF3DDC84, 0xFFB07CFF, 0xFF3D8BFF, 0xFF9A9CB8, 0xFFFFC83D, 0xFF3DD5FF, 0xFFFF8A3D, 0xFFFFB02E, 0xFF3DD5FF, 0xFF3DDC84, 0xFFFFB02E, 0xFFFF4FA3, 0xFFB07CFF, 0xFFFFC84A, 0xFFB48CFF, 0xFF3DD5FF, 0xFFFF5C5C, 0xFF3DD5FF, 0xFFFF5C5C, 0xFF3DDC84, 0xFFFFB02E, 0xFFB07CFF, 0xFF7DD3FC, 0xFFFFC83D, 0xFFB07CFF, 0xFF3DDC84, 0xFF3D8BFF, 0xFFFFC83D, 0xFFFFD24A, 0xFF3DDC84, 0xFF3DD5FF};
     private static final String[] MODES = {"Text", "Border", "Background"};
 
     static int tab = HUD;
@@ -130,6 +130,9 @@ final class ExtrasPanel {
                 case INVSEE: end = invseeTab(cx, py, cw); break;
                 case ZOOM: end = zoomTab(cx, py, cw); break;
                 case ICONT: end = iconTab(cx, py, cw); break;
+                case GAMES: end = gamesTab(cx, py, cw); break;
+                case CHATH: end = chatHeadsTab(cx, py, cw); break;
+                case CHIT: end = cleanerHitTab(cx, py, cw); break;
                 case GLOWH: end = glowHandsTab(cx, py, cw); break;
                 case BLUR: end = blurTab(cx, py, cw); break;
                 case SATU: end = satTab(cx, py, cw); break;
@@ -187,7 +190,7 @@ final class ExtrasPanel {
      * Config.seenNew). For a page that gets something new later, give it a NEW tag (e.g. "nea2") and it shows again.
      */
     static final java.util.Map<Integer, String> NEW_TAG = newTags(
-        AURA, "ego1", ICONT, "new1", ZOOM, "new1", DROPT, "new1", GLOWH, "items1", INVSEE, "new1", EFFECTS, "snd1", POP, "set1", CROSS, "set1", ITEMHL, "set1", PHYS, "set1");
+        AURA, "ego1", ICONT, "new1", GAMES, "new1", CHATH, "new1", ZOOM, "new1", DROPT, "lock1", CHIT, "new1", GLOWH, "items1", INVSEE, "new1", EFFECTS, "snd1", POP, "set1", CROSS, "set1", ITEMHL, "set1", PHYS, "set1");
 
     private static java.util.Map<Integer, String> newTags(Object... kv) {
         java.util.Map<Integer, String> m = new java.util.HashMap<>();
@@ -413,7 +416,7 @@ final class ExtrasPanel {
     /** Text on the right of a page in the list: on / off or how many are on. */
     private String count(int i, int hudOn) {
         return i == ZOOM ? (Config.get().zm.on ? "on" : "off") : i == HUD ? hudOn + "/" + listedHud()
-                : i == FEATURES ? featuresOn() + "/2" : i == KILL ? (Config.get().kill.on ? "on" : "off") : i == SOUNDS ? (Sounds.cfg().on ? (Sounds.cfg().hit.values().stream().filter(v -> v != null && !v.isEmpty()).count() + Sounds.cfg().ev.values().stream().filter(v -> v != null && !v.isEmpty()).count()) + " set" : "off") : i == EFFECTS ? ((Config.get().kill.on ? 1 : 0) + (KillFx.fx().mace.on ? 1 : 0) + (KillFx.fx().pop.on ? 1 : 0)) + "/3" : i == POP ? (Config.get().cpvp.popCounter ? "on" : "off") : i == SKY ? String.valueOf(Skys.found.size()) : i == SPOTIFY ? ((Config.get().hud.get("spotify").on ? 1 : 0) + (Config.get().hud.get("lyrics").on ? 1 : 0)) + "/2" : i == TWEAKS ? tweaksOn() + "/5" : i == BLOCK ? blockOn() + "/4" : i == CROSS ? (Config.get().cross.on ? "on" : "off") : i == HIT ? (Config.get().hit.on ? "on" : "off") : i == NICK ? (Config.get().nick.on ? "on" : "off") : i == NAMES ? (Config.get().names.own ? "on" : "off") : i == SCORE ? (Config.get().sb.replace ? "on" : "off") : i == DURA ? (Config.get().dur.on ? "on" : "off") : i == ARMORT ? (Config.get().hud.get("armor").on ? "on" : "off") : i == CHATK ? Config.get().chatKeys.list.size() + "/10" : i == WAYPOINTS ? (Waypoints.cfg().on ? String.valueOf(Waypoints.cfg().list.size()) : "off") : i == COS ? cosOn() : i == AURA ? (Config.get().trail.on ? "on" : "off") : i == TITLE ? (Config.get().cleanTitle ? "on" : "off") :i == GLOWT ? (Config.get().hud.get("glow").on ? "on" : "off") :i == PARTS ? String.valueOf(partsOff()) :i == ITEMHL ? (Config.get().ihl.on ? "on" : "off") : i == SHIELD ? (Config.get().shield.on ? "on" : "off") : i == PHYS ? (Config.get().phys.on ? "on" : "off") : i == LOOT ? (Config.get().loot.on ? "on" : "off") : i == DISC ? (Config.get().dc.on ? "on" : "off") : i == NEA ? (Config.get().nea.on ? "on" : "off") : i == GLOWH ? (Config.get().glowH.on ? "on" : "off") : i == INVSEE ? (Config.get().invsee.on ? String.valueOf(Config.get().invsee.items.size()) : "off") : i == DROPT ? (Config.get().dropT.on ? String.valueOf(Config.get().dropT.items.size()) : "off") : i == CLEANF3 ? (Config.get().f3.on ? "on" : "off") : i == DROPS ? ((Config.get().hud.get("glow").on ? 1 : 0) + (Config.get().loot.on ? 1 : 0)) + "/2" : i == SCHAT ? (Config.get().schat.on ? String.valueOf(Config.get().schat.wins.size()) : "off") : i == BLUR ? (Config.get().post.blurOn ? "on" : "off") : i == SATU ? (Config.get().post.satOn ? "on" : "off") : i == CPVP ? cpvpOn() + "/7" : i == CHAMS ? (Config.get().cpvp.popChams ? "on" : "off") : i == SFIX ? (Config.get().shieldFix.on ? "on" : "off") : i == SHADE ? (Config.get().light.noShade ? "on" : "off") : i == FULLB ? (Config.get().light.fullbright ? "on" : "off") : i == HAND ? handOn() + "/6" : i == OPAC ? (Config.get().opac.any() ? "on" : "off") : i == VIEWMODEL ? (Config.get().vm.on ? "on" : "off") : i == ICONT ? (Config.get().icon == 1 ? "hat" : "star") : "";
+                : i == FEATURES ? featuresOn() + "/2" : i == KILL ? (Config.get().kill.on ? "on" : "off") : i == SOUNDS ? (Sounds.cfg().on ? (Sounds.cfg().hit.values().stream().filter(v -> v != null && !v.isEmpty()).count() + Sounds.cfg().ev.values().stream().filter(v -> v != null && !v.isEmpty()).count()) + " set" : "off") : i == EFFECTS ? ((Config.get().kill.on ? 1 : 0) + (KillFx.fx().mace.on ? 1 : 0) + (KillFx.fx().pop.on ? 1 : 0)) + "/3" : i == POP ? (Config.get().cpvp.popCounter ? "on" : "off") : i == SKY ? String.valueOf(Skys.found.size()) : i == SPOTIFY ? ((Config.get().hud.get("spotify").on ? 1 : 0) + (Config.get().hud.get("lyrics").on ? 1 : 0)) + "/2" : i == TWEAKS ? tweaksOn() + "/5" : i == BLOCK ? blockOn() + "/4" : i == CROSS ? (Config.get().cross.on ? "on" : "off") : i == HIT ? (Config.get().hit.on ? "on" : "off") : i == NICK ? (Config.get().nick.on ? "on" : "off") : i == NAMES ? (Config.get().names.own ? "on" : "off") : i == SCORE ? (Config.get().sb.replace ? "on" : "off") : i == DURA ? (Config.get().dur.on ? "on" : "off") : i == ARMORT ? (Config.get().hud.get("armor").on ? "on" : "off") : i == CHATK ? Config.get().chatKeys.list.size() + "/10" : i == WAYPOINTS ? (Waypoints.cfg().on ? String.valueOf(Waypoints.cfg().list.size()) : "off") : i == COS ? cosOn() : i == AURA ? (Config.get().trail.on ? "on" : "off") : i == TITLE ? (Config.get().cleanTitle ? "on" : "off") :i == GLOWT ? (Config.get().hud.get("glow").on ? "on" : "off") :i == PARTS ? String.valueOf(partsOff()) :i == ITEMHL ? (Config.get().ihl.on ? "on" : "off") : i == SHIELD ? (Config.get().shield.on ? "on" : "off") : i == PHYS ? (Config.get().phys.on ? "on" : "off") : i == LOOT ? (Config.get().loot.on ? "on" : "off") : i == DISC ? (Config.get().dc.on ? "on" : "off") : i == NEA ? (Config.get().nea.on ? "on" : "off") : i == GLOWH ? (Config.get().glowH.on ? "on" : "off") : i == INVSEE ? (Config.get().invsee.on ? String.valueOf(Config.get().invsee.items.size()) : "off") : i == DROPT ? (Config.get().dropT.on ? String.valueOf(Config.get().dropT.items.size()) : "off") : i == CLEANF3 ? (Config.get().f3.on ? "on" : "off") : i == DROPS ? ((Config.get().hud.get("glow").on ? 1 : 0) + (Config.get().loot.on ? 1 : 0)) + "/2" : i == SCHAT ? (Config.get().schat.on ? String.valueOf(Config.get().schat.wins.size()) : "off") : i == BLUR ? (Config.get().post.blurOn ? "on" : "off") : i == SATU ? (Config.get().post.satOn ? "on" : "off") : i == CPVP ? cpvpOn() + "/7" : i == CHAMS ? (Config.get().cpvp.popChams ? "on" : "off") : i == SFIX ? (Config.get().shieldFix.on ? "on" : "off") : i == SHADE ? (Config.get().light.noShade ? "on" : "off") : i == FULLB ? (Config.get().light.fullbright ? "on" : "off") : i == HAND ? handOn() + "/6" : i == OPAC ? (Config.get().opac.any() ? "on" : "off") : i == VIEWMODEL ? (Config.get().vm.on ? "on" : "off") : i == ICONT ? (Config.get().icon == 1 ? "hat" : "star") : i == GAMES ? (Auction.state == Auction.State.RUNNING ? "live" : "") : i == CHATH ? ((Config.get().chatHeads.star ? 1 : 0) + (Config.get().chatHeads.ownHead ? 1 : 0)) + "/2" : i == CHIT ? (Config.get().chit.on ? "on" : "off") : "";
     }
 
 /** Everything that is switched on right now: "name TAB page TAB HUD key" (for the modules list in the menu). */
@@ -922,7 +925,7 @@ private int featuresOn() {
         c.scroll = togD("Zoom with the mouse wheel", "While you zoom - the hotbar does not move then.", x, y, w, c.scroll); y += 30;
         if (c.scroll) {
             c.steps = sl("zms", "Most steps", String.valueOf(c.steps), x, y, w, c.steps, 1, 30); y += 28;
-            c.perStep = sl("zmp", "Zoom per step", tenths(c.perStep, "x"), x, y, w, c.perStep, 11, 30); y += 28;
+            c.perStep = sl("zmp", "Zoom per step", "+" + tenths(c.perStep, "x"), x, y, w, c.perStep, 5, 30); y += 28;
             c.smooth = sl("zmw", "Smooth wheel", c.smooth + " %", x, y, w, c.smooth, 0, 100); y += 28;
             c.remember = togD("Remember the steps", "The next zoom starts where the last one ended.", x, y, w, c.remember); y += 32;
         }
@@ -2737,6 +2740,63 @@ private int featuresOn() {
     }
 
     // ================================================================ GLOW HANDS
+    private static final long[] PRICES = {0, 10, 50, 100, 250, 500, 1_000, 2_500, 5_000, 10_000, 25_000, 50_000, 100_000, 250_000, 500_000,
+        1_000_000, 2_500_000, 5_000_000, 10_000_000, 25_000_000, 50_000_000, 100_000_000, 250_000_000, 500_000_000, 1_000_000_000};
+    private static final int[] TIMES = {10, 15, 20, 30, 45, 60, 90, 120, 180, 300, 600, 900, 1800};
+
+    private static int nearest(long[] a, long v) { int b = 0; for (int i = 0; i < a.length; i++) if (Math.abs(a[i] - v) < Math.abs(a[b] - v)) b = i; return b; }
+    private static int nearest(int[] a, int v) { int b = 0; for (int i = 0; i < a.length; i++) if (Math.abs(a[i] - v) < Math.abs(a[b] - v)) b = i; return b; }
+    private static String auSecs(int s) { return s < 60 ? s + " s" : s % 60 == 0 ? (s / 60) + " min" : (s / 60) + " min " + (s % 60) + " s"; }
+
+    /** Extras > Games: things to do with other players. Auction: players pay you with /pay, the mod reads the chat. */
+    private int gamesTab(int x, int y, int w) {
+        Config.Auction a = Config.get().auction;
+        y = header("#hammer", "Games", "Auction: auction the item in your hand - players pay you with /pay", x, y, w);
+        boolean run = Auction.state == Auction.State.RUNNING;
+        if (Ui.button(run ? "Open auction" : "Start auction with the item in your hand", x, y, w, 18, true)) {
+            if (run || Auction.begin(minecraft)) after = () -> de.xletxzx.visuals.V.setScreen(minecraft, new AuctionScreen(0));
+            else { toast = "Hold the item you want to auction in your hand"; toastUntil = System.currentTimeMillis() + 2000; }
+        }
+        y += 24;
+        int hw = (w - 6) / 2;
+        if (Ui.button("Giveaway", x, y, hw, 18, false)) after = () -> de.xletxzx.visuals.V.setScreen(minecraft, new AuctionScreen(1));
+        if (Ui.button("Chat minigames", x + hw + 6, y, w - hw - 6, 18, false)) after = () -> de.xletxzx.visuals.V.setScreen(minecraft, new AuctionScreen(2));
+        y += 24;
+        if (Auction.state == Auction.State.ENDED) {
+            if (Ui.button("Show the last auction", x, y, w, 16, false)) after = () -> de.xletxzx.visuals.V.setScreen(minecraft, new AuctionScreen(0));
+            y += 22;
+        }
+        Ui.text(Ui.fit("Works on every server: the payment messages in the chat are read, whatever colours or letters they use.", w), x, y, Ui.muted()); y += 14;
+
+        y = section("Auction", x, y, w);
+        int si = sl("aust", "Start price", Auction.money(a.start), x, y, w, nearest(PRICES, a.start), 0, PRICES.length - 1); a.start = PRICES[si]; y += 28;
+        int ri = sl("aust2", "Raise at least", Auction.money(a.step), x, y, w, nearest(PRICES, a.step), 1, PRICES.length - 1); a.step = PRICES[Math.max(1, ri)]; y += 28;
+        int ti = sl("autime", "Time", auSecs(a.seconds), x, y, w, nearest(TIMES, a.seconds), 0, TIMES.length - 1); a.seconds = TIMES[ti]; y += 28;
+        a.snipe = sl("ausn", "Anti-Snipe", a.snipe == 0 ? "off" : "+" + a.snipe + " s", x, y, w, a.snipe, 0, 30); y += 30;
+        a.stack = togD("Stacking", "Several payments of one player are added up. Off: only the biggest payment counts.", x, y, w, a.stack); y += 34;
+        a.hud = togD("Show on screen", "A small line at the top with the time and the highest bid while the window is closed.", x, y, w, a.hud); y += 34;
+        return y + 6;
+    }
+
+    /** Extras > Chat Heads: the mod icon in the chat on / off, your own Minecraft head in front of your chat lines. */
+    private int chatHeadsTab(int x, int y, int w) {
+        Config.ChatHeads c = Config.get().chatHeads;
+        y = header("#smile", "Chat Heads", "What stands in front of names in the chat", x, y, w);
+        c.star = togD("Mod icon in the chat", "The star in front of chat lines of players who use the mod (you too).", x, y, w, c.star); y += 34;
+        c.ownHead = togD("Your own head", "Your Minecraft head in front of your own chat lines - only on your screen.", x, y, w, c.ownHead); y += 34;
+        return y + 6;
+    }
+
+    /** Extras > Cleaner Hit: the hit swing of Bedrock Edition in first person. */
+    private int cleanerHitTab(int x, int y, int w) {
+        Config.CleanerHit c = Config.get().chit;
+        y = header("#swords", "Cleaner Hit", "The hit swing of Bedrock Edition", x, y, w);
+        c.on = togD("Enable Cleaner Hit", "The selected items swing like in Bedrock: the flat side turns to you and the tip goes up, no Java chop.", x, y, w, c.on); y += 34;
+        if (!c.on) return y + 6;
+        c.strength = twSlider("chs", "  Strength", " %", x, y, w, c.strength, 20, 200); y += 26;
+        return itemPicker("chit", c.items, x, y, w);
+    }
+
     /** Extras > Icon: pick the mod icon - it is used everywhere in your game (menu, title screen, window, next to names). */
     private int iconTab(int x, int y, int w) {
         y = header("#star", "Icon", "Pick your mod icon - it is used everywhere in your game", x, y, w);
@@ -3037,6 +3097,8 @@ private int featuresOn() {
         y += 16;
         d.on = togD("Picked items cannot be dropped", "The drop key does nothing while you hold one of them.", x, y, w, d.on); y += 30;
         d.everywhere = togD("Also in an open inventory", "Off = in the inventory you can drop everything, also out of the hotbar.", x, y, w, d.everywhere); y += 30;
+        d.lockInv = togD("Red lock in the inventory", "A small red lock on picked items in every open inventory.", x, y, w, d.lockInv); y += 30;
+        d.lockHotbar = togD("Red lock in the hotbar", "A small red lock on picked items in your hotbar.", x, y, w, d.lockHotbar); y += 30;
 
         String tip = null;
         int cell = 22, cols = Math.max(1, w / cell);
@@ -3044,7 +3106,7 @@ private int featuresOn() {
             y = section("Your hotbar", x, y, w);
             for (int i = 0; i < 9; i++) {
                 ItemStack s = minecraft.player.getInventory().getItem(i);
-                if (dropCell(s, x + i * cell, y, d)) tip = s.getHoverName().getString();
+                if (dropCell(s, x + i * cell, y, d.items)) tip = s.getHoverName().getString();
             }
             y += cell + 8;
         }
@@ -3054,7 +3116,7 @@ private int featuresOn() {
             int i = 0;
             for (DropTweaks.Entry e : all) {
                 if (!d.items.contains(e.id())) continue;
-                if (dropCell(e.stack(), x + (i % cols) * cell, y + (i / cols) * cell, d)) tip = e.name();
+                if (dropCell(e.stack(), x + (i % cols) * cell, y + (i / cols) * cell, d.items)) tip = e.name();
                 i++;
             }
             y += (i + cols - 1) / cols * cell + 4;
@@ -3077,7 +3139,7 @@ private int featuresOn() {
             int cy = y + (i / cols) * cell;
             if (cy + cell < viewTop || cy > viewBot) continue;   // only what is on the screen
             DropTweaks.Entry e = dropHits.get(i);
-            if (dropCell(e.stack(), x + (i % cols) * cell, cy, d)) tip = e.name();
+            if (dropCell(e.stack(), x + (i % cols) * cell, cy, d.items)) tip = e.name();
         }
         y += (dropHits.size() + cols - 1) / cols * cell + 10;
         if (tip != null) {   // name of the item under the mouse
@@ -3088,15 +3150,75 @@ private int featuresOn() {
         return y;
     }
 
+    private static List<DropTweaks.Entry> chitHits = List.of();
+    private static String chitQ = null, chitLang = "";
+    private static boolean chitOnlySel = false;
+
+    private static int countSel(java.util.Set<String> set, String q) {
+        int n = 0;
+        for (DropTweaks.Entry e : DropTweaks.all()) if (set.contains(e.id()) && e.find().contains(q)) n++;
+        return n;
+    }
+
+    /** Your hotbar, the picked items and every item of the game with a search: click an item to pick it or not. */
+    private int itemPicker(String id, java.util.Set<String> set, int x, int y, int w) {
+        String tip = null;
+        int cell = 22, cols = Math.max(1, w / cell);
+        List<DropTweaks.Entry> all = DropTweaks.all();
+        y = section("Cleaner Hit Items", x, y, w);
+        Ui.textR(set.size() + " selected", x + w, y - 14, Ui.muted());
+        ctx(id, "Search an item...", x, y, w);
+        y += 24;
+        String q = id.equals(ctxId) ? itemQ.trim().toLowerCase(java.util.Locale.ROOT).replace('_', ' ') : "";
+        // Select All / Select None / Show Selected
+        int bw = Math.min(110, (w - 8) / 3);
+        boolean changed = false;
+        if (Ui.button("Select All", x, y, bw, 16, false)) {
+            if (q.isEmpty()) for (DropTweaks.Entry e : all) set.add(e.id());
+            else for (DropTweaks.Entry e : chitHits) set.add(e.id());   // with a search: only what was found
+            changed = true;
+        }
+        if (Ui.button("Select None", x + bw + 4, y, bw, 16, false)) {
+            if (q.isEmpty()) set.clear();
+            else for (DropTweaks.Entry e : chitHits) set.remove(e.id());
+            changed = true;
+        }
+        if (Ui.button("Show Selected", x + 2 * (bw + 4), y, bw, 16, chitOnlySel)) { chitOnlySel = !chitOnlySel; changed = true; }
+        y += 22;
+        String lang = minecraft.options.languageCode;
+        if (changed || !q.equals(chitQ) || !lang.equals(chitLang) || chitOnlySel && chitHits.size() != countSel(set, q)) {
+            chitQ = q; chitLang = lang;
+            List<DropTweaks.Entry> l = new ArrayList<>();
+            for (DropTweaks.Entry e : all) if (e.find().contains(q) && (!chitOnlySel || set.contains(e.id()))) l.add(e);
+            chitHits = l;
+        }
+        Ui.text(set.size() + " of " + all.size() + " selected  |  Results: " + chitHits.size(), x, y, Ui.muted());
+        y += 14;
+        if (chitHits.isEmpty()) { Ui.text("Nothing found.", x, y + 2, Ui.muted()); y += 20; }
+        for (int i = 0; i < chitHits.size(); i++) {
+            int cy = y + (i / cols) * cell;
+            if (cy + cell < viewTop || cy > viewBot) continue;   // only what is on the screen
+            DropTweaks.Entry e = chitHits.get(i);
+            if (dropCell(e.stack(), x + (i % cols) * cell, cy, set)) tip = e.name();
+        }
+        y += (chitHits.size() + cols - 1) / cols * cell + 10;
+        if (tip != null) {   // name of the item under the mouse
+            int tw = Ui.w(tip) + 10, tx = Math.max(x, Math.min(x + w - tw, Ui.mx - tw / 2)), ty = Ui.my - 20 < viewTop ? Ui.my + 14 : Ui.my - 20;
+            Ui.rrect(tx, ty, tw, 15, 4, 0xF00B0D14);
+            Ui.text(tip, tx + 5, ty + 4, 0xFFFFFFFF);
+        }
+        return y;
+    }
+
     /** One item to click on or off. Returns true while the mouse is on it. */
-    private boolean dropCell(ItemStack s, int x, int y, Config.DropT d) {
+    private boolean dropCell(ItemStack s, int x, int y, java.util.Set<String> set) {
         boolean hv = Ui.hover(x, y, 20, 20);
         String id = s.isEmpty() ? null : DropTweaks.key(s);
-        boolean on = id != null && d.items.contains(id);
+        boolean on = id != null && set.contains(id);
         Ui.rrect(x, y, 20, 20, Ui.corner(5), on ? Ui.alpha(Ui.accent(), hv ? 130 : 95) : hv && id != null ? Ui.alpha(0xFFFFFFFF, 46) : Ui.surface2());
         if (id == null) return false;
         Ui.g.renderItem(s, x + 2, y + 2);
-        if (hv && Ui.pressed) { Ui.pressed = false; if (on) d.items.remove(id); else d.items.add(id); }
+        if (hv && Ui.pressed) { Ui.pressed = false; if (on) set.remove(id); else set.add(id); }
         return hv;
     }
 

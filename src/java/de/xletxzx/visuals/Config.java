@@ -212,6 +212,25 @@ public class Config {
     public GlowH glowH = new GlowH();
     /** Extras > Icon: 0 = star, 1 = star with Christmas hat (used everywhere in this player's game). */
     public int icon = 0;
+    /** Extras > Games > Auction */
+    public Auction auction = new Auction();
+    /** Extras > Chat Heads: star in the chat (on) and your own head in front of your chat lines (off) */
+    public ChatHeads chatHeads = new ChatHeads();
+    public static class ChatHeads { public boolean star = true, ownHead = false; }
+    public static class Auction {
+        public long start = 1000, step = 1000;
+        public int seconds = 60, snipe = 7;
+        public boolean stack = true, hud = true;
+        // look of the window (gear button): colour theme, see-through, round corners, heads, dark behind
+        public int theme = 0, opacity = 62, round = 6;
+        public boolean heads = true, dim = true;
+        // giveaway: players write the keyword in the chat
+        public String keyword = "join";
+        public int gaSeconds = 60;
+        // chat minigames
+        public int game = 0, gameSeconds = 60;
+        public boolean announce = true;
+    }
 
     /** Invsee Counter: how many of the picked items another player has (after /invsee). */
     public static class Invsee {
@@ -258,9 +277,20 @@ public class Config {
     public static class DropT {
         public boolean on = false;
         public boolean everywhere = false;   // false = only while playing, an open inventory is free
+        public boolean lockInv = true;       // small red lock on locked items in an open inventory
+        public boolean lockHotbar = true;    // small red lock on locked items in the hotbar
         public java.util.Set<String> items = new java.util.LinkedHashSet<>();
     }
     public DropT dropT = new DropT();
+
+    /** Extras > Cleaner Hit: the hit swing of Bedrock Edition in first person. */
+    public static class CleanerHit {
+        public boolean on = false;
+        public int strength = 100;   // how far the item swings down, in percent
+        public boolean all = true;   // every item; off = only the picked items
+        public java.util.Set<String> items = new java.util.LinkedHashSet<>();   // picked items (DropTweaks.key)
+    }
+    public CleanerHit chit = new CleanerHit();
 
     /** Clean F3: the debug screen (F3) tidy, in your colours. */
     public static class F3 {
@@ -823,6 +853,7 @@ public class Config {
         public boolean asked = false;     // the first-start question was answered
         public boolean online = false;    // send "I am playing" (your Minecraft name) to the counter
         public int askedVer = 0;          // 2 = the "show your icon?" question (v1.5) was answered
+        public int tipVer = 0;            // 3 = the "Protection is on" tip was confirmed
     }
     public Privacy privacy = new Privacy();
     public Sb sb = new Sb();
@@ -850,6 +881,8 @@ public class Config {
     /** Updates page: look for a new version once when the menu is opened (off at the start). */
     public boolean updAutoCheck = false;    public int presetStart = 0;                 // 0 nothing, 1 last, 2 default
     public String presetLast = "", presetDefault = "";
+    /** OwnerDefaults.DEF_VER = the owner's start settings were taken over (see OwnerDefaults). */
+    public int defVer = 0;
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static Config inst;
@@ -886,6 +919,20 @@ public class Config {
             inst.markAll = true;   // for a new player everything is new: no mark anywhere (see NewMarks.isNew)
             save();
             Waypoints.firstStart();
+        }
+        // new players and everyone after this update: the owner's settings once (not Protection / online counter)
+        if (inst.defVer < OwnerDefaults.DEF_VER) {
+            OwnerDefaults.apply(inst, "main.json", GSON);
+            inst.fix();
+            inst.defVer = OwnerDefaults.DEF_VER;
+            save();
+        }
+        // new players and everyone after this update: everything in Protection on. The online counter (sends the
+        // Minecraft name) starts when the player presses Confirm on the tip that says so (see Bridge.confirmProtect).
+        if (inst.privacy.tipVer < 3) {
+            inst.privacy.icons = true;
+            inst.fx.discord = true;
+            save();
         }
         System.out.println("[XLetxzX] settings loaded - " + handInfo());
         // also save when the game is ended hard (launcher stop, task manager ...): nothing you set is lost
@@ -1020,6 +1067,8 @@ public class Config {
         if (invsee.items == null) invsee.items = new java.util.LinkedHashSet<>();
         if (glowH.items == null) glowH.items = new java.util.LinkedHashMap<>();
         if (dropT == null) dropT = new DropT();
+        if (chit == null) chit = new CleanerHit();
+        if (chit.items == null) chit.items = new java.util.LinkedHashSet<>();
         if (dropT.items == null) dropT.items = new java.util.LinkedHashSet<>();
         if (dur == null) dur = new DurGuard();
         if (dur.items == null) dur.items = new LinkedHashMap<>();

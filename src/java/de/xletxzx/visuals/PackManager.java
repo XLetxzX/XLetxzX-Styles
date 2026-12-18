@@ -33,6 +33,8 @@ final class PackManager {
         String prefix = "";
         /** From another folder / profile, or extracted from a zip: Minecraft cannot switch it on directly. */
         boolean external, virtual;
+        /** Comes with the mod (see Preinstalled): only its textures are offered in TXT, it is no pack in the list. */
+        boolean pre;
 
         /** Minecraft cannot switch this pack on where it is. */
         boolean nested() { return file.contains("/") || external || virtual || !prefix.isEmpty(); }
@@ -81,9 +83,15 @@ final class PackManager {
         out.sort(Comparator.comparing(p -> p.name.toLowerCase(Locale.ROOT)));
         Map<String, Pack> m = new HashMap<>();
         for (Pack p : out) m.put(p.file, p);
+        List<Pack> own = Preinstalled.packs();   // not in "packs": they are no packs, only textures for TXT
+        for (Pack p : own) m.put(p.file, p);
         byId = m;
+        pre = own;
         packs = out;
     }
+
+    /** The textures that come with the mod (see Preinstalled). */
+    static volatile List<Pack> pre = new ArrayList<>();
 
     /** Other resourcepacks folders: the normal .minecraft and the other profiles / instances of this launcher. */
     private static List<Path[]> extraRoots() {

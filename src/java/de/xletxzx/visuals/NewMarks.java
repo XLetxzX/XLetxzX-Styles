@@ -24,7 +24,8 @@ public final class NewMarks {
         OPTIONS.put(ExtrasPanel.POP, List.of("Higher / lower", "Jump on a new pop", "Second colour from", "Third colour from", "Totem size", "Left / right", "Up / down"));
         OPTIONS.put(ExtrasPanel.CROSS, List.of("Also in F5", "Other colour when you aim at someone", "Dot size"));
         OPTIONS.put(ExtrasPanel.ITEMHL, List.of("Frame width", "Pulse", "Rainbow", "Own colour for the frame"));
-        OPTIONS.put(ExtrasPanel.PHYS, List.of("Size", "Every item turned differently", "Blocks stand upright"));
+        OPTIONS.put(ExtrasPanel.DROPT, List.of("Red lock in the inventory", "Red lock in the hotbar"));
+        OPTIONS.put(ExtrasPanel.PHYS,List.of("Size", "Every item turned differently", "Blocks stand upright"));
     }
 
     /** Keys of everything that has a mark right now. */

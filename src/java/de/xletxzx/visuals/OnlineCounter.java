@@ -17,8 +17,8 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * Online counter. Only when the player allowed it (Settings > Protection): every 20 seconds while in a
- * world, the Minecraft name and the mod version are sent to the counter. Switching it off removes the name.
+ * Online counter. Only when the player allowed it (Settings > Protection): at game start and then every
+ * 20 seconds while the game is open, the Minecraft name and the mod version are sent to the counter. Switching it off removes the name.
  * The owner (with the owner key in the local config) can see how many players are online and who.
  */
 public final class OnlineCounter {
@@ -27,26 +27,28 @@ public final class OnlineCounter {
     static final String URL = "https://xletxzx-online.xletxzx-xletxzx.workers.dev";
     static final String VERSION = "1.5";
     /** every 20 s "I am still here" - the server counts you as offline 60 s after the last one ("live" versions) */
-    private static final long PING_MS = 20 * 1000L, OWNER_MS = 20 * 1000L;
+    private static final long PING_MS = 5 * 1000L, OWNER_MS = 1000L;
     private static boolean inWorld;
+    /** true from the first report after the game started until the game is closed */
+    private static volatile boolean reported;
 
     private static final HttpClient CLIENT = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(6)).build();
     private static final AtomicBoolean busy = new AtomicBoolean();
     private static long lastPing, lastOwner;
-    private static volatile int online = -1, total = -1;
+    private static volatile int online = -1, total = -1, allTime = -1;
     private static volatile List<String> names = new ArrayList<>();
 
     static void tick(Minecraft mc) {
         Config.Privacy p = Config.get().privacy;
         long now = System.currentTimeMillis();
         boolean world = mc.player != null && mc.level != null;
-        if (world && !inWorld) lastPing = 0;               // joined a world: report at once
-        if (!world && inWorld && p.online) bye();          // left the world: offline at once
+        if (world && !inWorld) { lastPing = 0; lastCheck = 0; }   // joined a world: report and look for mod users at once
         inWorld = world;
-        if (p.online && world && now - lastPing > PING_MS) {
+        // online from the moment Minecraft is started (also in the main menu) until the game is closed
+        if (p.online && now - lastPing > PING_MS) {
             lastPing = now;
             String name = mc.getUser().getName();
-            if (!async(() -> post("/ping", "{\"name\":\"" + clean(name) + "\",\"version\":\"" + VERSION + " " + Updater.mcVersion() + " live\"}"))) lastPing = 0;   // busy: try again next tick
+            if (!async(() -> { post("/ping", "{\"name\":\"" + clean(name) + "\",\"version\":\"" + VERSION + " " + Updater.mcVersion() + " live\"}"); reported = true; })) lastPing = 0;   // busy: try again next tick
         }
     }
 
@@ -61,10 +63,10 @@ public final class OnlineCounter {
     }
 
     static {
-        // game closed while in a world
+        // game closed: offline at once
         try {
             Runtime.getRuntime().addShutdownHook(new Thread(() -> {
-                if (inWorld && Config.get().privacy.online) {
+                if (reported && Config.get().privacy.online) {
                     try { post("/bye", "{\"name\":\"" + clean(Minecraft.getInstance().getUser().getName()) + "\"}"); } catch (Throwable ignored) {}
                 }
             }, "XLetxzX-Online-Exit"));
@@ -128,6 +130,9 @@ public final class OnlineCounter {
 
     static int total() { return total; }
 
+    /** Everyone who ever played with the mod (server number, -1 = the server does not know it yet). */
+    static int allTime() { return allTime; }
+
     static List<String> names() { return names; }
 
     private static void fetchOnline(String key) {
@@ -143,6 +148,7 @@ public final class OnlineCounter {
             if (a != null) for (JsonElement e : a) n.add(e.getAsString());
             names = n;
             total = o.has("total") ? o.get("total").getAsInt() : -1;
+            allTime = o.has("alltime") ? o.get("alltime").getAsInt() : -1;
             online = o.has("online") ? o.get("online").getAsInt() : n.size();
         } catch (Exception e) {
             online = -1;
@@ -182,7 +188,7 @@ public final class OnlineCounter {
     static void checkUsers(Minecraft mc) {
         if (!Config.get().privacy.icons || mc.getConnection() == null) return;
         long now = System.currentTimeMillis();
-        if (now - lastCheck < 20_000) return;   // every 20 seconds
+        if (now - lastCheck < 15_000) return;   // every 15 seconds (5 s cost CPU in the background, measured 2026-12-18)
         lastCheck = now;
         // yourself and the players you can see first (many servers put fake entries into the tab list),
         // then the tab list

@@ -43,17 +43,35 @@ public final class Zoom {
     /** One zoom that glides between 0 (off) and 1 (fully zoomed). Changing the direction on the way never jumps. */
     static final class Glide {
         private boolean want;
-        private float from, val;
-        private long start;
+        /** progress 0..1 that moves at a steady speed (like Zoomify), val = the eased zoom */
+        private float p, val;
+        private long lastT;
 
         float get(boolean on, long now, int inTime, int outTime, int inEase, int outEase) {
-            if (on != want) { want = on; from = val; start = now; }
-            float goal = on ? 1f : 0f;
-            if (val == goal) return val;
+            float dt = lastT == 0 ? 0f : Math.min(0.1f, (now - lastT) / 1.0e9f);
+            lastT = now;
+            // direction changed on the way: go on from the zoom you see right now (no jump, only the rest of the time)
+            if (on != want) { want = on; p = invert(on, val, inEase, outEase); }
             int time = on ? inTime : outTime;   // tenths of a second
-            float k = time <= 0 ? 1f : Math.min(1f, (now - start) / 1.0e8f / time);
-            val = k >= 1f ? goal : from + (goal - from) * ease(on ? inEase : outEase, k);
+            float step = time <= 0 ? 1f : dt / (time / 10f);
+            p = on ? Math.min(1f, p + step) : Math.max(0f, p - step);
+            val = p <= 0f ? 0f : p >= 1f ? 1f : curve(on, p, inEase, outEase);
             return val;
+        }
+
+        private static float curve(boolean on, float p, int inEase, int outEase) {
+            return on ? ease(inEase, p) : 1f - ease(outEase, 1f - p);
+        }
+
+        private static float invert(boolean on, float v, int inEase, int outEase) {
+            if (v <= 0f) return 0f;
+            if (v >= 1f) return 1f;
+            float lo = 0f, hi = 1f;
+            for (int i = 0; i < 30; i++) {
+                float mid = (lo + hi) / 2f;
+                if (curve(on, mid, inEase, outEase) < v) lo = mid; else hi = mid;
+            }
+            return (lo + hi) / 2f;
         }
     }
 
@@ -61,7 +79,7 @@ public final class Zoom {
     private static boolean active, second;      // zooming right now (worked out every tick)
     private static boolean prevKey, toggled, prevKey2, toggled2;
     private static int steps;                   // mouse wheel
-    private static float wheel = 1f;            // what the wheel makes of it, glides
+    private static float wheel = 0f;            // what the wheel adds to the zoom, glides
     private static long last;
     private static Boolean smoothBefore;        // Minecraft's own setting before the cinematic camera
     private static boolean hudHidden;
@@ -128,17 +146,18 @@ public final class Zoom {
             wheel = z.smooth <= 0 ? goal : wheel + (goal - wheel) * (1f - (float) Math.exp(-dt / (z.smooth * 0.0018f)));
         }
         if (a == 0f && b == 0f) return 1f;
-        float m = 1f + (Math.max(1f, z.amount / 10f * wheel) - 1f) * a;
+        float m = 1f + (Math.max(1f, z.amount / 10f + wheel) - 1f) * a;
         return Math.min(500f, m * (1f + (z.amount2 / 10f - 1f) * b));
     }
 
-    private static float wheelGoal(Config.Zm z) { return z.scroll ? (float) Math.pow(z.perStep / 10.0, steps) : 1f; }
+    /** Like Zoomify: every wheel step adds the same amount of zoom. */
+    private static float wheelGoal(Config.Zm z) { return z.scroll ? steps * z.perStep / 10f : 0f; }
 
     /** Mouse wheel while zooming. True = used here, the hotbar stays as it is. */
     public static boolean scroll(double dir) {
         Config.Zm z = Config.get().zm;
         if (!active || !z.scroll || dir == 0 || V.screen(Minecraft.getInstance()) != null) return false;
-        int least = -(int) Math.ceil(Math.log(Math.max(1.0, z.amount / 10.0)) / Math.log(Math.max(1.01, z.perStep / 10.0)));
+        int least = -(int) Math.floor(Math.max(0.0, z.amount / 10.0 - 1.0) / Math.max(0.1, z.perStep / 10.0));
         steps = Math.max(least, Math.min(z.steps, steps + (dir > 0 ? 1 : -1)));
         return true;
     }

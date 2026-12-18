@@ -305,10 +305,10 @@ public final class ModIcons {
         boolean drawn = false;
         g.pose().pushMatrix();
         try {   // the icon picture itself (does not depend on fonts); the owner gets the purple head
-            // head (54x54 texture) drawn 8.5x8.5: it grows to the left and evenly up / down, the gap to the name stays 2 pixels
+            // icon (same 256x256 picture as the menu icon) drawn 8.5x8.5: it grows to the left and evenly up / down
             g.pose().translate(x - 0.5f, y - 0.25f);
             g.pose().scale(8.5f / 8f, 8.5f / 8f);
-            g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, ModLogo.small(), 0, 0, 0f, 0f, 8, 8, 54, 54, 54, 54);
+            g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, ModLogo.small(), 0, 0, 0f, 0f, 8, 8, 256, 256, 256, 256);
             drawn = true;
         } catch (Throwable ignored) {
         } finally {

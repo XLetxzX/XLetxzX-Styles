@@ -71,6 +71,18 @@ final class PacksPanel {
         t("diamond_armor", "Diamond Armor", Items.DIAMOND_CHESTPLATE, "item/diamond_chestplate", "item/diamond_helmet",
             "item/diamond_leggings", "item/diamond_boots", "entity/equipment/humanoid/diamond",
             "entity/equipment/humanoid_leggings/diamond");
+        // every armour piece on its own: the item picture + only its part of the worn armour (see copyPiece)
+        for (String m : new String[]{"diamond", "netherite"}) {
+            String M = m.substring(0, 1).toUpperCase(Locale.ROOT) + m.substring(1);
+            t(m + "_helmet", M + " Helmet", m.equals("diamond") ? Items.DIAMOND_HELMET : Items.NETHERITE_HELMET,
+                "item/" + m + "_helmet", "entity/equipment/humanoid/" + m);
+            t(m + "_chestplate", M + " Chestplate", m.equals("diamond") ? Items.DIAMOND_CHESTPLATE : Items.NETHERITE_CHESTPLATE,
+                "item/" + m + "_chestplate", "entity/equipment/humanoid/" + m);
+            t(m + "_leggings", M + " Leggings", m.equals("diamond") ? Items.DIAMOND_LEGGINGS : Items.NETHERITE_LEGGINGS,
+                "item/" + m + "_leggings", "entity/equipment/humanoid_leggings/" + m);
+            t(m + "_boots", M + " Boots", m.equals("diamond") ? Items.DIAMOND_BOOTS : Items.NETHERITE_BOOTS,
+                "item/" + m + "_boots", "entity/equipment/humanoid/" + m);
+        }
         t("gapple", "Gapple", Items.GOLDEN_APPLE, "item/golden_apple");
         // enchanted gapple: vanilla uses the gapple picture, so it gets its own texture + model (pack's own one, else its gapple)
         t("egapple", "Enchanted Gapple", Items.ENCHANTED_GOLDEN_APPLE, "item/enchanted_golden_apple", "item/golden_apple");
@@ -98,7 +110,7 @@ final class PacksPanel {
         t("potion", "Potions", Items.SPLASH_POTION, "item/splash_potion", "item/potion", "item/potion_overlay", "item/lingering_potion");
         t("steak", "Steak", Items.COOKED_BEEF, "item/cooked_beef");
         t("golden_carrot", "Golden Carrot", Items.GOLDEN_CARROT, "item/golden_carrot");
-        t("elytra", "Elytra", Items.ELYTRA, "item/elytra", "entity/equipment/wings/elytra");
+        t("elytra", "Elytra", Items.ELYTRA, "item/elytra", "entity/equipment/wings/elytra", "item/elytra_broken");
         t("firework", "Firework", Items.FIREWORK_ROCKET, "item/firework_rocket");
         t("shield", "Shield", Items.SHIELD, "entity/shield_base", "entity/shield_base_nopattern");
         t("bow", "Bow", Items.BOW, "item/bow", "item/bow_pulling_0", "item/bow_pulling_1", "item/bow_pulling_2");
@@ -193,7 +205,9 @@ final class PacksPanel {
         new Cat("Swords & axes", "Swords, axes and the mace", Items.NETHERITE_SWORD,
             "netherite_sword", "diamond_sword", "netherite_axe", "diamond_axe", "mace"),
         new Cat("Armor", "Netherite, diamond, elytra, shield and glint", Items.NETHERITE_CHESTPLATE,
-            "netherite_armor", "diamond_armor", "elytra", "shield", "glint_item", "glint_armor"),
+            "netherite_armor", "netherite_helmet", "netherite_chestplate", "netherite_leggings", "netherite_boots",
+            "diamond_armor", "diamond_helmet", "diamond_chestplate", "diamond_leggings", "diamond_boots",
+            "elytra", "shield", "glint_item", "glint_armor"),
         new Cat("Bows", "Bow, crossbow and arrows", Items.BOW,
             "bow", "crossbow", "arrow"),
         new Cat("Cart PvP", "TNT carts, rails and fire", Items.TNT_MINECART,
@@ -312,6 +326,7 @@ final class PacksPanel {
             try { PackManager.scan(); } catch (Throwable t) { System.err.println("[XLetxzX] Pack scan failed: " + t); }
             Gfx.forget();
             List<PackManager.Pack> list = new ArrayList<>(PackManager.packs);
+            list.addAll(PackManager.pre);   // textures that come with the mod
             scanTotal = list.size();
             Map<String, Map<String, List<String>>> out = new HashMap<>();
             for (PackManager.Pack p : list) {
@@ -376,7 +391,11 @@ final class PacksPanel {
         return out;
     }
 
-    private static String packName(String file) { String n = names.get(file); return n != null ? n : Tr.fileName(file); }   // never the path
+    private static String packName(String file) {   // never the path
+        String n = names.get(file);
+        if (n == null) return Tr.fileName(file);
+        return Preinstalled.is(file) ? Preinstalled.display(n) : n;
+    }
 
     // ---------------------------------------------------------------- drawing helpers
     private void drawItem(ItemStack st, int cx, int cy, float scale) {
@@ -692,7 +711,7 @@ final class PacksPanel {
 
     private void status(int x, int y, int w) {
         String s = scanning ? "Reading packs " + scanDone + "/" + scanTotal
-            : PackManager.packs.size() + " packs  ·  " + index.size() + " with textures for TXT";
+            : PackManager.packs.size() + " packs  ·  " + index.keySet().stream().filter(f -> !Preinstalled.is(f)).count() + " with textures for TXT";
         int sw = font.width(s);
         Ui.text(s, x + w - sw, y, Ui.dim());
         if (scanning && scanTotal > 0) {
@@ -751,9 +770,10 @@ final class PacksPanel {
         tools(x + w - 52 - 6, y + 21, x + 21 + Ui.w("Pick a style") + 10);
 
         String q = search.toLowerCase(Locale.ROOT).trim();
-        List<String> packs = new ArrayList<>();
+        // the player's own packs first (with Vanilla), then the textures that come with the mod (same grid, yellow badge)
+        List<String> packs = new ArrayList<>(), pre = new ArrayList<>();
         packs.add(null);
-        for (String f : offering(t.id)) if (q.isEmpty() || packName(f).toLowerCase(Locale.ROOT).contains(q)) packs.add(f);
+        for (String f : offering(t.id)) if (q.isEmpty() || packName(f).toLowerCase(Locale.ROOT).contains(q)) (Preinstalled.is(f) ? pre : packs).add(f);
 
         int top = y + 42, gh = h - 42 - 14, gap = 7;
         int sideW = w >= 330 ? Math.max(120, Math.min(170, w * 26 / 100)) : 0;
@@ -761,8 +781,9 @@ final class PacksPanel {
         if (sideW > 0) skinPreview(t, x, top, sideW, gh);
         int cols = Math.max(2, Math.min(6, (gw + gap) / (100 + gap)));
         int cw = (gw - gap * (cols - 1) - 4) / cols, chh = Math.max(84, Math.min(104, cw));
-        int rows = (packs.size() + cols - 1) / cols;
-        pickMax = Math.max(0, rows * (chh + gap) - gap - gh);
+        packs.addAll(pre);                                  // one list: the preinstalled ones get a yellow badge on their card
+        int total = (packs.size() + cols - 1) / cols * (chh + gap) - gap;
+        pickMax = Math.max(0, total - gh);
         pickScroll = Math.max(0, Math.min(pickMax, pickScroll));
         Ui.clip(x - 2, top - 2, w + 4, gh + 4);
         for (int i = 0; i < packs.size(); i++) {
@@ -774,6 +795,7 @@ final class PacksPanel {
             int size = Math.max(24, Math.min(chh - 38, cw - 30));
             int cx = px + cw / 2, cy = py + 6 + (chh - 30) / 2;
             drawPreview(t, f, cx, cy, size);
+            if (f != null && Preinstalled.is(f)) preBadge(px + cw - 4, py + 4);
             Ui.text(Ui.fit(f == null ? "Vanilla" : packName(f), cw - 12), px + 7, py + chh - 24, 0xFFFFFFFF);
             boolean used = Objects.equals(f, mix().get(t.id));
             String st = sel ? (used ? "In use" : "Preview - not applied") : (used ? "In use" : (f == null ? "Default" : "Click to preview"));
@@ -787,6 +809,19 @@ final class PacksPanel {
         if (packs.size() == 1) Ui.textC(scanning ? "Reading packs..." : "No pack has this texture", gx + gw / 2, top + 110, Ui.dim());
         pickScroll = Ui.vbar("txtp", x + w - 1, top, gh, pickScroll, pickMax);
         status(x, y + h - 11, w);
+    }
+
+    /** Small yellow "PREINSTALLED" badge; (right, y) = its top right corner. Drawn over the preview. */
+    private static void preBadge(int right, int y) {
+        String s = "PREINSTALLED";
+        float k = 0.6f;
+        int tw = Math.round(Ui.w(s) * k), bw = tw + 6, bh = 8, bx = right - bw;
+        Ui.g.fill(bx, y, bx + bw, y + bh, 0xFFFFC107);
+        Ui.g.pose().pushMatrix();
+        Ui.g.pose().translate(bx + 3f, y + 1.6f);
+        Ui.g.pose().scale(k, k);
+        Ui.g.drawString(Minecraft.getInstance().font, s, 0, 0, 0xFF1A1A1A, false);
+        Ui.g.pose().popMatrix();
     }
 
     // ---------------------------------------------------------------- texture pack manager
@@ -987,10 +1022,12 @@ final class PacksPanel {
     static void copyMix(Path out) throws Exception {
         // the old combined "glint" tile first, so the single glints (item / armor) win
         List<Map.Entry<String, String>> order = new ArrayList<>(currentMix().entrySet());
-        order.sort(Comparator.comparingInt(e -> e.getKey().equals("glint") ? 0 : 1));
+        // and the whole armour sets before the single pieces, so a piece wins over its set
+        order.sort(Comparator.comparingInt(e -> e.getKey().equals("glint") ? 0 : PIECE.containsKey(e.getKey()) ? 2 : 1));
         for (Map.Entry<String, String> e : order) {
             Tile t = TILES.get(e.getKey());
             if (t == null) continue;
+            if (PIECE.containsKey(t.id)) { copyPiece(t, e.getValue(), out); continue; }
             if (t.id.equals("egapple")) { copyEgapple(e.getValue(), out); continue; }
             if (t.id.equals("half_snow")) { copyHalfSnow(e.getValue(), out); continue; }
             for (String p : t.paths) {
@@ -1003,6 +1040,53 @@ final class PacksPanel {
                 }
             }
         }
+    }
+
+    /** Armour pieces: their part of the worn armour picture (64 x 32 layout: x, y, w, h); null = the whole leggings picture. */
+    private static final Map<String, int[]> PIECE = new HashMap<>();
+    static {
+        for (String m : new String[]{"diamond", "netherite"}) {
+            PIECE.put(m + "_helmet", new int[]{0, 0, 64, 16});       // head + hat layer
+            PIECE.put(m + "_chestplate", new int[]{16, 16, 40, 16}); // body + arms
+            PIECE.put(m + "_leggings", null);
+            PIECE.put(m + "_boots", new int[]{0, 16, 16, 16});      // feet
+        }
+    }
+
+    /** One armour piece: its item picture, and only its part of the worn armour on top of what is there already. */
+    private static void copyPiece(Tile t, String pack, Path out) throws Exception {
+        String item = "assets/minecraft/" + t.paths[0], sheet = "assets/minecraft/" + t.paths[1];
+        for (String q : new String[]{item, item + ".mcmeta"}) {
+            byte[] b = PackFiles.read(pack, q);
+            if (b == null) continue;
+            Path dst = out.resolve(q);
+            Files.createDirectories(dst.getParent());
+            Files.write(dst, b);
+        }
+        byte[] src = PackFiles.read(pack, sheet);
+        if (src == null) return;
+        Path dst = out.resolve(sheet);
+        Files.createDirectories(dst.getParent());
+        int[] r = PIECE.get(t.id);
+        if (r == null) { Files.write(dst, src); return; }
+        byte[] baseB = Files.exists(dst) ? Files.readAllBytes(dst) : PackFiles.read(PackFiles.VANILLA, sheet);
+        java.awt.image.BufferedImage s = javax.imageio.ImageIO.read(new java.io.ByteArrayInputStream(src));
+        java.awt.image.BufferedImage b = baseB == null ? null : javax.imageio.ImageIO.read(new java.io.ByteArrayInputStream(baseB));
+        if (s == null) return;
+        int sw = s.getWidth(), bw = b == null ? 0 : b.getWidth();
+        int W = Math.max(sw, bw), H = W / 2, k = W / 64;
+        if (k < 1) return;
+        java.awt.image.BufferedImage o = new java.awt.image.BufferedImage(W, H, java.awt.image.BufferedImage.TYPE_INT_ARGB);
+        java.awt.Graphics2D g = o.createGraphics();
+        g.setRenderingHint(java.awt.RenderingHints.KEY_INTERPOLATION, java.awt.RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
+        if (b != null) g.drawImage(b, 0, 0, W, H, null);                 // the rest stays as it was
+        g.setComposite(java.awt.AlphaComposite.Src);                     // the piece replaces its part completely
+        int fs = sw / 64;                                                // pixels per unit in the pack's picture
+        if (fs < 1) { g.dispose(); return; }
+        g.drawImage(s, r[0] * k, r[1] * k, (r[0] + r[2]) * k, (r[1] + r[3]) * k,
+            r[0] * fs, r[1] * fs, (r[0] + r[2]) * fs, (r[1] + r[3]) * fs, null);
+        g.dispose();
+        javax.imageio.ImageIO.write(o, "png", dst.toFile());
     }
 
     /** Enchanted gapple: the pack's own picture (or its normal gapple) as its own texture, and a model that uses it. */

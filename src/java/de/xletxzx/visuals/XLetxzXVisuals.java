@@ -118,6 +118,7 @@ public class XLetxzXVisuals implements ClientModInitializer {
         //#endif
         Crosshair.register();
         ItemHighlighter.register();
+        DropLock.register();
         InvseeCounter.register();
         ChatMove.register();
         InvIcon.register();
@@ -150,10 +151,12 @@ public class XLetxzXVisuals implements ClientModInitializer {
     /** Everything the mod draws on the HUD (every frame). */
     private static void hud(net.minecraft.client.gui.GuiGraphics g) {
         try { Zoom.drawOverlay(g); } catch (Throwable ignored) {}
+        try { AuctionScreen.hud(g); } catch (Throwable ignored) {}
         Tone.begin(ExtrasPanel.WAYPOINTS);
         try { Waypoints.renderHud(g); } catch (Throwable ignored) {}
         Tone.reset();
         HudRenderer.render(g);
+        try { DropLock.hotbar(g); } catch (Throwable ignored) {}
         HudCache.draw(g, XLetxzXVisuals::hudStill);
         Tone.reset();
     }
@@ -192,6 +195,9 @@ public class XLetxzXVisuals implements ClientModInitializer {
 
     private static void tick(Minecraft mc) {
         HudRenderer.newTick();
+        try { Auction.tick(); } catch (Throwable ignored) {}
+        try { Giveaway.tick(); } catch (Throwable ignored) {}
+        try { ChatGames.tick(); } catch (Throwable ignored) {}
         Tps.tick(mc);
         HitColor.tick(mc);
         Stats.tick(mc);

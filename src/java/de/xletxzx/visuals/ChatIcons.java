@@ -24,25 +24,43 @@ public final class ChatIcons {
     /** The message with the icon in front, or the same message. */
     public static Component decorate(Component msg) {
         try {
-            if (msg == null || !Config.get().privacy.icons) return msg;
+            Config.ChatHeads ch = Config.get().chatHeads;
+            boolean star = Config.get().privacy.icons && ch.star;
+            if (msg == null || !star && !ch.ownHead) return msg;
             String plain = msg.getString();
             if (plain.isEmpty() || plain.charAt(0) == '\n' || plain.charAt(0) == '') return msg;   // boxes of the server / has it already
             Minecraft mc = Minecraft.getInstance();
-            String who = writer(plain, mc.player == null ? "" : mc.player.getGameProfile().name());
-            return who == null ? msg : OnlineCounter.withIcon(msg, OnlineCounter.isOwnerName(who));
+            String self = mc.player == null ? "" : mc.player.getGameProfile().name();
+            String who = writer(plain, self, star);
+            if (who == null) return msg;
+            Component out = star ? OnlineCounter.withIcon(msg, OnlineCounter.isOwnerName(who)) : msg;
+            if (ch.ownHead && who.equalsIgnoreCase(self) && mc.player != null) out = withHead(out, mc);
+            return out;
         } catch (Throwable t) {
             return msg;
         }
     }
 
+    /** Chat Heads: your own Minecraft head in front of your own chat lines (needs Minecraft 1.21.9 or newer). */
+    private static Component withHead(Component msg, Minecraft mc) {
+        //#if MC >= 1.21.9
+        return Component.empty()
+            .append(Component.object(new net.minecraft.network.chat.contents.objects.PlayerSprite(
+                net.minecraft.world.item.component.ResolvableProfile.createResolved(mc.player.getGameProfile()), true)))
+            .append(Component.literal(" ")).append(msg);
+        //#else
+        //$$ return msg;
+        //#endif
+    }
+
     /** Name of the mod player who wrote this line, or null. */
-    private static String writer(String raw, String self) {
+    private static String writer(String raw, String self, boolean others) {
         String p = raw.replaceAll("§.", "");
         Matcher m = NAME.matcher(p);
         while (m.find() && m.start() < HEAD) {
             if (DONE.matcher(p.substring(0, m.start())).find()) return null;
             String n = m.group();
-            if (!n.equalsIgnoreCase(self) && !OnlineCounter.isModUser(n)) continue;
+            if (!n.equalsIgnoreCase(self) && (!others || !OnlineCounter.isModUser(n))) continue;
             if (!AFTER.matcher(p.substring(m.end())).find()) continue;
             if (m.start() == 1 && p.charAt(0) == '[' && p.endsWith("]")) return null;   // "[Name: Set own game mode ...]"
             return n;
