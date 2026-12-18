@@ -914,7 +914,7 @@ public class MenuScreen extends Screen {
         ctx.pose().pushMatrix();
         ctx.pose().translate((float) x0, (float) L[4]);
         ctx.pose().scale(ts, ts);
-        ctx.blit(RenderPipelines.GUI_TEXTURED, LOGO, 0, 0, 0f, 0f, 8, 8, 256, 256, 256, 256);
+        ctx.blit(RenderPipelines.GUI_TEXTURED, de.xletxzx.visuals.ModLogo.icon(), 0, 0, 0f, 0f, 8, 8, 256, 256, 256, 256);
         ctx.pose().popMatrix();
         drawName(ctx, x0 + Math.round(13 * ts), L[4], ts, mx, my);
 
@@ -2577,7 +2577,7 @@ public class MenuScreen extends Screen {
             case 3 -> {
                 fa(ctx, 0, 0, W, H, 0xFF000000);
                 int sz = Math.min(W, H);
-                ctx.blit(RenderPipelines.GUI_TEXTURED, LOGO, (W - sz) / 2, (H - sz) / 2,
+                ctx.blit(RenderPipelines.GUI_TEXTURED, de.xletxzx.visuals.ModLogo.icon(), (W - sz) / 2, (H - sz) / 2,
                         0f, 0f, sz, sz, 256, 256, 256, 256, ((int) (255 * bgA) << 24) | 0xFFFFFF);
                 fa(ctx, 0, 0, W, H, 0xC0000000);
             }
@@ -3967,7 +3967,7 @@ public class MenuScreen extends Screen {
                 }
                 if (!ok) {
                     int ls = Math.min(img, boxH);
-                    ctx.blit(RenderPipelines.GUI_TEXTURED, LOGO, 20 + (img - ls) / 2, top, 0f, 0f, ls, ls, 256, 256, 256, 256);
+                    ctx.blit(RenderPipelines.GUI_TEXTURED, de.xletxzx.visuals.ModLogo.icon(), 20 + (img - ls) / 2, top, 0f, 0f, ls, ls, 256, 256, 256, 256);
                 }
                 try { who = mc.getUser().getName(); } catch (Throwable ignored) {}
             }
@@ -4017,6 +4017,9 @@ public class MenuScreen extends Screen {
             String[] log = {
                 "v" + VERSION + " - XLetxzX Visual´s",
                 "* Version 1.5",
+                "! Star next to names (name tag, tab list, chat) is a bit smaller and sits exactly on the letters",
+                "! Sword stays in its normal place in first person while right click is held (no more old block pose)",
+                "! New star icon everywhere: mod icon, menu, title screen, window, chat and tab list (also the Owner icon)",
                 "! Title screen: Singleplayer and Multiplayer are right there under each other now, without the Play button",
                 "+ Extras > Zoom: own page - zoom amount, time and movement for in and out, mouse wheel, slower mouse, less bobbing, cinematic camera, spyglass picture and sound, second zoom with its own key",
                 "+ Extras > Features > Zoom: \"Zoom duration\" - choose how slowly it zooms in and out (at once up to 3 seconds), smooth in every frame",
