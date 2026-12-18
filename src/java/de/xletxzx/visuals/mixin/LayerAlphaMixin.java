@@ -84,7 +84,9 @@ public abstract class LayerAlphaMixin {
                               int[] tints, List<BakedQuad> quads, RenderType type, ItemStackRenderState.FoilType foil,
                               com.llamalad7.mixinextras.injector.wrapoperation.Operation<Void> original) {
         if (ThirdItem.alpha < 100 && ThirdItem.outside() && !quads.isEmpty())
-            nodes.order(ThirdItem.LAST).submitItem(pose, ctx, light, overlay, outline, tints, quads,
+            // outline 0: entityNoOutline has no outline, a glowing player's outline colour made Minecraft crash
+            // ("Can't render an outline for this rendertype!", 4 crashes on 2026-12-18)
+            nodes.order(ThirdItem.LAST).submitItem(pose, ctx, light, overlay, 0, tints, quads,
                 net.minecraft.client.renderer.rendertype.RenderTypes.entityNoOutline(quads.get(0).sprite().atlasLocation()), ItemStackRenderState.FoilType.NONE);
         else original.call(nodes, pose, ctx, light, overlay, outline, tints, quads, type, foil);
     }

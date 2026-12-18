@@ -110,7 +110,7 @@ public abstract class ShieldMixin {
             if (xletxzx$logs++ < 3) System.out.println("[XLetxzX] shield opacity error: " + ex);
         }
         // a see-through shield of a player: after everybody's body and armour, and it never hides what is behind it
-        if (last) nodes.order(ThirdItem.LAST).submitModelPart(part, pose, rt, light, overlay, sprite, sheeted, false, col, crumbling, outline);
+        if (last) nodes.order(ThirdItem.LAST).submitModelPart(part, pose, rt, light, overlay, sprite, sheeted, false, col, crumbling, 0);   // no outline: entityNoOutline would crash
         else original.call(nodes, part, pose, rt, light, overlay, sprite, sheeted, foil, col, crumbling, outline);
     }
     //#endif
