@@ -52,7 +52,7 @@ final class DropLock {
         if (!active() || !Config.get().dropT.lockHotbar) return;
         Minecraft mc = Minecraft.getInstance();
         Player p = mc.player;
-        if (p == null || p.isSpectator() || mc.options.hideGui) return;
+        if (p == null || p.isSpectator() || V.hideGui(mc)) return;
         int x0 = g.guiWidth() / 2 - 91 + 3, y = g.guiHeight() - 19;
         begin(g);
         for (int i = 0; i < 9; i++) {
