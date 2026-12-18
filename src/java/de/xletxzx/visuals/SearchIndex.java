@@ -43,7 +43,7 @@ final class SearchIndex {
         o(NEA, "Item poses", "Still hands while walking", "Smooth", "Also on other players", "Eating and drinking", "Climbing ladders", "Rowing a boat", "Riding (reins)", "Falling");
         o(CLEANF3, "Clean F3", "Colour bar", "Text shadow", "Compact", "Only the left side", "Size", "Background", "Rainbow");
         o(DISC, "Disconnect Cooldown", "Time for the second click", "Click sound", "Countdown");
-        o(GLOWH, "Glow Hands", "Main hand", "Other hand (totem ...)", "The shield too", "Own look for this item", "Line width", "Glow around the line", "Rainbow", "Rainbow speed", "Own colour for the other hand");
+        o(GLOWH, "Glow outline", "Main hand", "Other hand (totem ...)", "The shield too", "Own look for this item", "Line width", "Glow around the line", "Rainbow", "Rainbow speed", "Own colour for the other hand");
         o(INVSEE, "Invsee Counter", "Size", "Left / right", "Up / down", "Item pictures", "Item names", "Also items with 0", "Show stacks", "Look into shulker boxes", "Ender chests too", "In every chest", "Never cover the window", "Background", "Text shadow");
         o(DROPT, "Picked items cannot be dropped", "Also in an open inventory");
         o(SCHAT, "Width", "Lines", "Background", "Messages fade after", "Remove from normal chat", "Show time [12:34]");

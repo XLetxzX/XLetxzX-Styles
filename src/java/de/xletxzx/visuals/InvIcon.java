@@ -88,7 +88,7 @@ final class InvIcon {
         // just the icon (your head) - no box, no border lines; it grows a little on hover
         int x = p[0] - Math.round(hover * 2), y = p[1];
         int ls = S + Math.round(hover * 2);
-        g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, LOGO, x + (S - ls) / 2, y + (S - ls) / 2, 0f, 0f, ls, ls, 256, 256, 256, 256);
+        g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, de.xletxzx.visuals.ModLogo.icon(), x + (S - ls) / 2, y + (S - ls) / 2, 0f, 0f, ls, ls, 256, 256, 256, 256);
         if (h) {
             var f = net.minecraft.client.Minecraft.getInstance().font;
             String t = "XLetxzX Visual´s";

@@ -259,7 +259,7 @@ public final class OnlineCounter {
     public static net.minecraft.network.chat.MutableComponent icon(boolean owner) {
         return net.minecraft.network.chat.Component.literal("").withStyle(net.minecraft.network.chat.Style.EMPTY
             .withColor(0xFFFFFF).withFont(de.xletxzx.visuals.V.font(
-                net.minecraft.resources.Identifier.fromNamespaceAndPath("xletxzx", owner ? "modicon_owner" : "modicon"))));
+                net.minecraft.resources.Identifier.fromNamespaceAndPath("xletxzx", de.xletxzx.visuals.ModLogo.font()))));
     }
 
     /** Name with the icon in front (for name tags and the tab list). */

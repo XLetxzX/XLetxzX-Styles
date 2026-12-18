@@ -210,6 +210,8 @@ public class Config {
         public int color = 0xFFFF2BD6, speed = 60, width = 3, glow = 9;
     }
     public GlowH glowH = new GlowH();
+    /** Extras > Icon: 0 = star, 1 = star with Christmas hat (used everywhere in this player's game). */
+    public int icon = 0;
 
     /** Invsee Counter: how many of the picked items another player has (after /invsee). */
     public static class Invsee {

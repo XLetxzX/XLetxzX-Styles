@@ -81,7 +81,7 @@ final class Tweaks {
                 // "Simply No Shading" changes light.glsl for entities only - tell Sodium that is fine (no warning)
                 + "\"sodium\":{\"ignored_shaders\":[\"light.glsl\",\"rendertype_clouds.vsh\"]}}");
             if (!Files.exists(dir().resolve("pack.png"))) {
-                try (InputStream in = Tweaks.class.getResourceAsStream("/assets/xletxzx/icon.png")) {
+                try (InputStream in = Tweaks.class.getResourceAsStream(ModLogo.path())) {
                     if (in != null) Files.write(dir().resolve("pack.png"), in.readAllBytes());
                 }
             }

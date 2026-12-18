@@ -57,7 +57,7 @@ final class UpdateScreen extends XTitleScreen {
         // card
         rr(g, cx - cw / 2, top - 14, cw, total + 28, 10, Ui.alpha(0xFF0C0C0C, (int) (a * 0.80f)));
         border(g, cx - cw / 2, top - 14, cw, total + 28, 10, Ui.alpha(0xFFFFFFFF, (int) (a * 0.22f)));
-        g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, ICON, cx - hs / 2, y, 0f, 0f, hs, hs, 256, 256, 256, 256, Ui.alpha(0xFFFFFFFF, a));
+        g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, de.xletxzx.visuals.ModLogo.icon(), cx - hs / 2, y, 0f, 0f, hs, hs, 256, 256, 256, 256, Ui.alpha(0xFFFFFFFF, a));
         y += hs + 22 + 12;
         String head = st == Updater.READY ? Tr.t("DOWNLOADED") : Tr.t("NEW UPDATE");
         g.pose().pushMatrix();

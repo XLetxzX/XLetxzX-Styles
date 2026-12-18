@@ -160,7 +160,7 @@ public class XTitleScreen extends TitleScreen {
         g.pose().pushMatrix();
         g.pose().translate(Math.round((hx + (hs - hsc) / 2f) * gs()) / (float) gs(), Math.round((hy + (hs - hsc) / 2f) * gs()) / (float) gs());
         g.pose().scale(hsc / 256f, hsc / 256f);
-        g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, ICON, 0, 0, 0f, 0f, 256, 256, 256, 256, 256, 256, Ui.alpha(0xFFFFFFFF, a));
+        g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, de.xletxzx.visuals.ModLogo.icon(), 0, 0, 0f, 0f, 256, 256, 256, 256, 256, 256, Ui.alpha(0xFFFFFFFF, a));
         g.pose().popMatrix();
         if (hh && click) act = "Mod";
         y += bh + gap;
@@ -341,7 +341,7 @@ public class XTitleScreen extends TitleScreen {
         float px = (mx / (float) Math.max(1, w) - 0.5f) * -14f, py = (my / (float) Math.max(1, h) - 0.5f) * -14f;
         g.pose().pushMatrix();
         g.pose().translate((w - size) / 2f + px, (h - size) / 2f + py);
-        g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, ICON, 0, 0, 0f, 0f, size, size, 256, 256, 256, 256, 0x1AFFFFFF);
+        g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, de.xletxzx.visuals.ModLogo.icon(), 0, 0, 0f, 0f, size, size, 256, 256, 256, 256, 0x1AFFFFFF);
         g.pose().popMatrix();
         g.fillGradient(0, 0, w, h / 2, 0xB0000000, 0x00000000);
         g.fillGradient(0, h / 2, w, h, 0x00000000, 0xC8000000);

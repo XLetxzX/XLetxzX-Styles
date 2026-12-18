@@ -308,7 +308,7 @@ public final class ModIcons {
             // head (54x54 texture) drawn 8.5x8.5: it grows to the left and evenly up / down, the gap to the name stays 2 pixels
             g.pose().translate(x - 0.5f, y - 0.25f);
             g.pose().scale(8.5f / 8f, 8.5f / 8f);
-            g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, owner ? TEX_OWNER : TEX, 0, 0, 0f, 0f, 8, 8, 54, 54, 54, 54);
+            g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, ModLogo.small(), 0, 0, 0f, 0f, 8, 8, 54, 54, 54, 54);
             drawn = true;
         } catch (Throwable ignored) {
         } finally {
