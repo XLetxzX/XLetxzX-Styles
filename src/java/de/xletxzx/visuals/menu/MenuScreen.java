@@ -485,7 +485,7 @@ public class MenuScreen extends Screen {
         b.kind = kind; b.x = x; b.y = y; b.w = w; b.h = h; b.label = label; b.selected = sel;
         btns.add(b);
         // during the tour only the tour bubble can be clicked
-        if (tourStep < 0) addRenderableWidget(Button.builder(Component.empty(), btn -> r.run()).bounds(x + OX, y + OY, w, h).build());
+        if (tourStep < 0 && !Core.bool("protectTip")) addRenderableWidget(Button.builder(Component.empty(), btn -> r.run()).bounds(x + OX, y + OY, w, h).build());
         return b;
     }
 
@@ -529,7 +529,7 @@ public class MenuScreen extends Screen {
         int w = Math.min(420, W - 40);
         ctx.drawString(font, lit("Protection"), 90, 40, tc(0xFFFFFFFF), false);
         para(ctx, "Shows your Discord friends that you play Minecraft with XLetxzX Visual´s (with a DOWNLOAD button to the XLetxzX Discord). Only works with the Discord app on this PC.", 20, 62, w, 0xFF9EA0B8);
-        int y = para(ctx, "Counts how many people play with the mod. Sends your Minecraft name and the mod version every 20 seconds while you are in a world (leaving the world shows you as offline at once). Nothing else - no IP addresses are stored, no chat, no worlds. Turning it off removes your name at once; names not seen for 30 days are deleted.", 20, 118 - 2 + 46, w, 0xFF9EA0B8);
+        int y = para(ctx, "Counts how many people play with the mod. Sends your Minecraft name and the mod version as soon as Minecraft starts and then every few seconds while the game is open (closing the game shows you as offline at once). Nothing else - no IP addresses are stored, no chat, no worlds. Turning it off removes your name at once; names not seen for 30 days are deleted. Only one number is kept: how many players there ever were.", 20, 118 - 2 + 46, w, 0xFF9EA0B8);
         y = para(ctx, "Only the creator of the mod can see the list. Other XLetxzX Visual´s players on the same server see the mod icon next to your name while this is on.", 20, y + 2, w, 0xFF6F7290);
         y = para(ctx, "Shows the XLetxzX Visual´s icon next to the names of players who use the mod (above their head, in the tab list and in the chat). To find them, the names in your tab list are sent to the counter - they are only compared, not saved.", 20, y + 40, w, 0xFF9EA0B8);
         // who you can see
@@ -648,15 +648,17 @@ public class MenuScreen extends Screen {
         List<String> names = new ArrayList<>();
         for (String s : all.split(",\\s*")) if (!s.isBlank()) names.add(s.trim());
         int total = Core.num("onlineTotal");
+        int allTime = Core.num("onlineAllTime");
         int cols = names.size() > 12 ? 2 : 1, colW = 110;
         int rows = Math.max(1, (names.size() + cols - 1) / cols);
-        int bw = Math.max(200, cols * colW + 20), bh = 46 + Math.min(rows, 16) * 12 + 22;
+        int bw = Math.max(Math.max(200, tw("● LIVE") + tw("shows players as soon as they start Minecraft") + 26), cols * colW + 20), bh = 46 + Math.min(rows, 16) * 12 + 22;
         int bx = 28, by = 30;
         ctx.fill(bx + 3, by + 3, bx + bw + 3, by + bh + 3, 0x66000000);
         box(ctx, bx, by, bw, bh, acc, 0xF2141722, true);
         for (int k = 1; k < bw - 1; k++) ctx.fill(bx + k, by + 1, bx + k + 1, by + 3, lerpCol(0xFFFF7EC8, 0xFFB47CFF, k / (double) bw));   // pink -> purple
         ctx.drawString(font, lit("Playing right now: " + names.size()), bx + 10, by + 10, tc(0xFFFFFFFF), true);
-        ctx.drawString(font, lit("refreshed every 20 seconds"), bx + 10, by + 22, tc(0xFF8F91A8), false);
+        ctx.drawString(font, lit("● LIVE"), bx + 10, by + 22, 0xFF3DDC84, false);
+        ctx.drawString(font, lit("shows players as soon as they start Minecraft"), bx + 10 + tw("● LIVE") + 6, by + 22, tc(0xFF8F91A8), false);
         int y0 = by + 38;
         if (names.isEmpty()) ctx.drawString(font, lit("Nobody is online right now."), bx + 10, y0, tc(0xFFC8CAD8), false);
         for (int i = 0; i < names.size() && i / cols < 16; i++) {
@@ -667,7 +669,8 @@ public class MenuScreen extends Screen {
             ctx.drawString(font, lit(nm), cx + 8, cy, tc(0xFFE6E6F2), false);
         }
         if (names.size() > cols * 16) ctx.drawString(font, lit("+ " + (names.size() - cols * 16) + " more"), bx + 10, by + bh - 30, tc(0xFF8F91A8), false);
-        if (total >= 0) ctx.drawString(font, lit(total + " players in the last 30 days"), bx + 10, by + bh - 16, tc(0xFF8F91A8), false);
+        if (allTime > 0) ctx.drawString(font, lit(allTime + " players all time"), bx + 10, by + bh - 16, tc(0xFF8F91A8), false);
+        else if (total >= 0) ctx.drawString(font, lit(total + " players in the last 30 days"), bx + 10, by + bh - 16, tc(0xFF8F91A8), false);
         // a click outside the list closes it
         if (click && !inRect(mx, my, bx, by, bw, bh)) ownerListOpen = false;
     }
@@ -1049,6 +1052,56 @@ public class MenuScreen extends Screen {
         }
     }
 
+    /** First start / after the update: "these 3 things are on, you find them in Settings > Protection" - only Confirm. */
+    private void drawProtectTip(GuiGraphics ctx, int mx, int my, boolean click, int acc) {
+        boolean de = false;
+        try { String lc = minecraft.options.languageCode; de = lc != null && lc.startsWith("de"); } catch (Throwable ignored) {}
+        String title = "Tip";
+        String intro = de ? "Diese 3 Sachen sind jetzt an:" : "These 3 things are now on:";
+        String[][] items = de ? new String[][]{
+            {"Discord-Status", "Deine Discord-Freunde sehen, dass du mit XLetxzX Visual´s spielst."},
+            {"Online-Zähler", "Dein Minecraft-Name und die Mod-Version werden direkt beim Start von Minecraft und dann alle paar Sekunden gesendet, solange das Spiel offen ist. Sonst nichts."},
+            {"Mod-Icons", "Du siehst das XLetxzX-Icon neben Spielern, die die Mod auch haben - und sie deins."}}
+            : new String[][]{
+            {"Discord status", "Your Discord friends see that you play with XLetxzX Visual´s."},
+            {"Online counter", "Your Minecraft name and the mod version are sent right when Minecraft starts and then every few seconds while the game is open. Nothing else."},
+            {"Mod icons", "You see the XLetxzX icon next to players who also use the mod - and they see yours."}};
+        String where = de ? "Du findest sie in Settings > Protection." : "You find them in Settings > Protection.";
+        String ok = "Confirm";
+
+        int bw = Math.min(280, W - 40), tw2 = bw - 24;
+        List<List<net.minecraft.util.FormattedCharSequence>> texts = new ArrayList<>();
+        int bh = 30 + 14;
+        for (String[] it : items) { List<net.minecraft.util.FormattedCharSequence> l = font.split(lit(it[1]), tw2 - 10); texts.add(l); bh += 12 + l.size() * 10 + 6; }
+        bh += 16 + 28;
+        int bx = (W - bw) / 2, by = Math.max(10, (H - bh) / 2);
+
+        ctx.fill(-3, -3, W + 3, H + 3, 0x99000000);
+        ctx.fill(bx + 2, by + 3, bx + bw + 2, by + bh + 3, 0x66000000);
+        box(ctx, bx, by, bw, bh, acc, 0xF2141722, true);
+        ctx.fill(bx + 1, by + 1, bx + bw - 1, by + 3, acc);
+        ctx.drawString(font, lit(title), bx + 12, by + 10, acc, true);
+        int y = by + 26;
+        ctx.drawString(font, lit(intro), bx + 12, y, tc(0xFFFFFFFF), false);
+        y += 16;
+        for (int i = 0; i < items.length; i++) {
+            ctx.fill(bx + 12, y + 2, bx + 16, y + 6, 0xFF3DDC84);
+            ctx.drawString(font, lit(items[i][0] + "  ·  " + (de ? "AN" : "ON")), bx + 22, y, tc(0xFFFFFFFF), false);
+            y += 12;
+            for (net.minecraft.util.FormattedCharSequence l : texts.get(i)) { ctx.drawString(font, l, bx + 22, y, tc(0xFFB7B9CC), false); y += 10; }
+            y += 6;
+        }
+        ctx.drawString(font, lit(where), bx + 12, y + 2, tc(0xFFFFC857), false);
+        int nw = Math.max(70, tw(ok) + 24), nx = bx + (bw - nw) / 2, ny = by + bh - 24;
+        boolean hn = inRect(mx, my, nx, ny, nw, 16);
+        box(ctx, nx, ny, nw, 16, acc, hn ? (acc | 0xFF303030) : acc, true);
+        ctx.drawString(font, lit(ok), nx + (nw - tw(ok)) / 2, ny + 4, tc(0xFFFFFFFF), true);
+        if (click && hn) {
+            Core.call("confirmProtect");
+            rebuildWidgets();
+        }
+    }
+
     private void openModsFolder() {
         try {
             Files.createDirectories(modsDir());
@@ -1328,7 +1381,7 @@ public class MenuScreen extends Screen {
 
         Core.call("updAutoCheck");   // once per game start, only when "check when the menu opens" is on
         // the tutorial starts by itself the first time, until it was finished or skipped (Settings > Tuto)
-        if (page == HOME && tourStep < 0 && !tourOffered && c.tourAuto && !c.tutoDone) {
+        if (page == HOME && tourStep < 0 && !tourOffered && c.tourAuto && !c.tutoDone && !Core.bool("protectTip")) {
             tourOffered = true;
             tourStep = 0;
         }
@@ -3898,6 +3951,11 @@ public class MenuScreen extends Screen {
         final boolean lclick = designClick && !used;
         if (used) designClick = false;
         if (modListOpen || ownerListOpen) { designClick = false; rawMx = rawMy = mouseX = mouseY = -9999; }
+        // the Protection tip is open: only its Confirm button reacts
+        final boolean tipOpen = Core.bool("protectTip");
+        final int tipMx = mouseX, tipMy = mouseY;
+        final boolean tipClick = designClick;
+        if (tipOpen) { designClick = false; rawMx = rawMy = mouseX = mouseY = -9999; }
 
         // bottom: the same soft shade
         ctx.fillGradient(0, H - 34, W, H, 0x00000000, shade);
@@ -4017,6 +4075,27 @@ public class MenuScreen extends Screen {
             String[] log = {
                 "v" + VERSION + " - XLetxzX Visual´s",
                 "* Version 1.5",
+                "! Cleaner Hit: new swing (flat side to you, tip up to the middle), item list with search, Select All, Select None and Show Selected",
+                "+ Cleaner Hit: all items or only the items you pick (hotbar, picked list and search like Drop Tweaks)",
+                "! Fix: crash \"Can't render an outline for this rendertype\" when a glowing player held a see-through item or shield",
+                "+ New Extra: Cleaner Hit - the hit swing of Bedrock Edition in first person, with a strength slider",
+                "! Drop Tweaks: the red lock is smaller now",
+                "! Less work in the background: the mod icons of other players are checked every 15 s instead of every 5 s",
+                "+ Drop Tweaks: a small red lock on items that cannot be dropped, in the inventory and / or the hotbar (both can be switched on and off)",
+                "! New start settings for everyone: all settings are set once like the mod owner's (Protection, language, menu key, own packs and pictures stay yours)",
+                "! TXT Preinstalled: the old sets are gone, now 1950 new sets (also crystal, obsidian, anchor, glowstone, diamond + netherite armour, horse and nautilus armour)",
+                "! TXT: preinstalled textures are in the same list as all others, with a small yellow PREINSTALLED badge, names in English when the language is English",
+                "+ TXT > Armor: change every diamond and netherite piece on its own (helmet, chestplate, leggings, boots)",
+                "! The mod file is much smaller (preinstalled textures packed without losing any pixel)",
+                "+ TXT: 572 preinstalled textures (totem, pearl, swords, axes, spears, mace, bow, crossbow, armour, elytra, shield, gapple, TNT, cobweb and more) in many colours, also animated - pick a style, they are under \"Preinstalled\"",
+                "+ Extras > Chat Heads: switch the mod icon in the chat off, and show your own Minecraft head in front of your chat lines",
+                "+ Extras > Games > Auction: auction the item in your hand on any server - players pay you with /pay, the mod reads the chat (any colours and letters), shows earnings, timer, highest bid, all payments, Anti-Snipe and Stacking, with TPA and Copy for the leader",
+                "! Icon next to names is 8.5 x 8.5 (both stars)",
+                "! Icon next to names uses the same sharp picture as the menu icon (8 x 8)",
+                "! Owner: the player count shows everyone who ever played with the mod (all time) instead of the last 30 days",
+                "! Icon next to names: back to the smooth star pictures, now bigger (8 x 8) and sharp",
+                "! Icon next to names: both stars are real 8 x 8 pixel pictures now, like the old head",
+                "! Icon next to names is exactly 8 x 8 now (for everyone with the mod)",
                 "! Star next to names (name tag, tab list, chat) is a bit smaller and sits exactly on the letters",
                 "! Sword stays in its normal place in first person while right click is held (no more old block pose)",
                 "! New star icon everywhere: mod icon, menu, title screen, window, chat and tab list (also the Owner icon)",
@@ -4496,8 +4575,9 @@ public class MenuScreen extends Screen {
 
         for (Btn b : new ArrayList<>(btns)) drawBtn(ctx, b, mouseX, mouseY);
         drawSearch(ctx, mouseX, mouseY, acc);
-        if (tourStep >= 0 && page == HOME) drawTour(ctx, mouseX, mouseY, designClick, acc);
+        if (tourStep >= 0 && page == HOME && !tipOpen) drawTour(ctx, mouseX, mouseY, designClick, acc);
         if (page == PRIVACY) drawPrivacyPage(ctx, acc);
+        if (tipOpen) drawProtectTip(ctx, tipMx, tipMy, tipClick, acc);
         if (page == SETTINGS) {
             for (int i = 0; i < LANG_CODES.length; i++) drawFlag(ctx, i, 23 + (i % 3) * 57, 247 + (i / 3) * 22);
         }

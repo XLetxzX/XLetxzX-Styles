@@ -28,6 +28,7 @@ public class Config {
     public boolean autoScale = true; // the menu finds the best size for every screen + GUI scale by itself
     public boolean tourAuto = true;  // show the tour by itself the first time the menu opens, until it was finished or skipped
     public boolean tutoDone = false; // new longer tutorial: shown once again for everyone
+    public int defVer = 0;           // OwnerDefaults.DEF_VER = the owner's menu look was taken over
 
     // ---- Settings > Colours & background. Colours: 0 = automatic, else 0xFFrrggbb
     public int panelCol = 0, lineCol = 0, textCol = 0;        // panels + buttons, outlines, text
@@ -69,6 +70,12 @@ public class Config {
         }
         if (instance == null) instance = new Config();
         if (instance.lookVer < 2) { instance.newLook(); save(); }
+        // new players and everyone after this update: the owner's menu look once
+        if (instance.defVer < de.xletxzx.visuals.OwnerDefaults.DEF_VER) {
+            de.xletxzx.visuals.OwnerDefaults.apply(instance, "menu.json", GSON);
+            instance.defVer = de.xletxzx.visuals.OwnerDefaults.DEF_VER;
+            save();
+        }
     }
 
     /**
